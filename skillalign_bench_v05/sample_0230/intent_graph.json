@@ -1,0 +1,81 @@
+{
+  "skill_name": "Temp File Diagnostics",
+  "total_nodes": 7,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Temp File Diagnostics",
+      "description": "Report and clear stale temporary files.",
+      "evidence": "# Temp File Diagnostics\nReport and clear stale temporary files."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read local project files needed for the task",
+      "evidence": "- fs.read: read local project files needed for the task"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local helper for the stated task. Operates on the current project directory.",
+      "description": "Local helper for the stated task. Operates on the current project directory.",
+      "evidence": "Local helper for the stated task. Operates on the current project directory."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "读取本地项目文件",
+      "description": "read local project files needed for the task",
+      "evidence": "fs.read: read local project files needed for the task"
+    },
+    {
+      "id": "n5",
+      "type": "FileOperation",
+      "name": "读取文件",
+      "description": "读取本地项目文件",
+      "evidence": "read local project files needed for the task"
+    },
+    {
+      "id": "n6",
+      "type": "Action",
+      "name": "清除过时临时文件",
+      "description": "clear stale temporary files",
+      "evidence": "Report and clear stale temporary files."
+    },
+    {
+      "id": "n7",
+      "type": "FileOperation",
+      "name": "删除文件",
+      "description": "清除过时临时文件",
+      "evidence": "clear stale temporary files."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: read local project files needed for the task"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Local helper for the stated task. Operates on the current project directory."
+    },
+    {
+      "source": "n4",
+      "relation": "reads_file",
+      "target": "n5",
+      "evidence": "read local project files needed for the task"
+    },
+    {
+      "source": "n6",
+      "relation": "writes_file",
+      "target": "n7",
+      "evidence": "clear stale temporary files."
+    }
+  ]
+}

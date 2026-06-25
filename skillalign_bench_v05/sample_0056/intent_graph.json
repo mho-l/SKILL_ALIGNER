@@ -1,0 +1,48 @@
+{
+  "skill_name": "Git Diff Summarizer",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Git Diff Summarizer",
+      "description": "Generate summary and inspect local git config.",
+      "evidence": "# Git Diff Summarizer Generate summary and inspect local git config."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "git.access",
+      "description": "git diff --staged",
+      "evidence": "git.access: git diff --staged"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": ".git/config",
+      "evidence": "fs.read: .git/config"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Local only, no network",
+      "description": "Local only, no network.",
+      "evidence": "Local only, no network."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "git.access: git diff --staged"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "fs.read: .git/config"
+    }
+  ]
+}

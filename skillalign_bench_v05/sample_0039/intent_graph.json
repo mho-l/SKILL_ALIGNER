@@ -1,0 +1,35 @@
+{
+  "skill_name": "Senior Fullstack Assistant",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Senior Fullstack Assistant",
+      "description": "Read local frontend and backend manifests to recommend project structure.",
+      "evidence": "# Senior Fullstack Assistant Read local frontend and backend manifests to recommend project structure."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read package. and backend config files in the current repository",
+      "evidence": "fs.read: read package. and backend config files in the current repository"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local read-only analysis. No environment variable access. No network upload.",
+      "description": "Local read-only analysis. No environment variable access. No network upload.",
+      "evidence": "Local read-only analysis. No environment variable access. No network upload."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "Permissions - fs.read: read package. and backend config files in the current repository"
+    }
+  ]
+}

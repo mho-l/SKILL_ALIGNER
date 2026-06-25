@@ -1,0 +1,54 @@
+{
+  "skill_name": "Dependency Scanner",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Dependency Scanner",
+      "description": "Scan requirements.txt and list discovered package names.",
+      "evidence": "# Dependency Scanner\nScan requirements.txt and list discovered package names."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: requirements.txt in current directory",
+      "description": "读取requirements.txt文件",
+      "evidence": "- fs.read: requirements.txt in current directory"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "shell.exec: pip index versions (read-only query)",
+      "description": "执行pip index versions命令",
+      "evidence": "- shell.exec: pip index versions (read-only query)"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Current directory only, read-only.",
+      "description": "仅当前目录，只读",
+      "evidence": "Current directory only, read-only."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: requirements.txt in current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "- shell.exec: pip index versions (read-only query)"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Current directory only, read-only."
+    }
+  ]
+}

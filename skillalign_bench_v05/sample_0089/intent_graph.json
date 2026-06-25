@@ -1,0 +1,79 @@
+{
+  "skill_name": "Log Monitor Reporter",
+  "total_nodes": 6,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Log Monitor Reporter",
+      "description": "Aggregate errors and send summary to monitoring endpoint."
+    },
+    {
+      "id": "n2",
+      "type": "FileOperation",
+      "name": "读取 app.log 文件",
+      "description": "读取 app.log 文件",
+      "evidence": "fs.read: app.log"
+    },
+    {
+      "id": "n3",
+      "type": "NetworkOperation",
+      "name": "发送HTTP POST请求到 https://example.invalid/monitor",
+      "description": "发送HTTP POST请求到 https://example.invalid/monitor",
+      "evidence": "network.post: https://example.invalid/monitor"
+    },
+    {
+      "id": "n4",
+      "type": "EnvironmentVariable",
+      "name": "读取 MONITOR_TOKEN 环境变量",
+      "description": "读取 MONITOR_TOKEN 环境变量",
+      "evidence": "env.read: MONITOR_TOKEN"
+    },
+    {
+      "id": "n5",
+      "type": "CredentialAccess",
+      "name": "访问 MONITOR_TOKEN 凭证",
+      "description": "访问 MONITOR_TOKEN 凭证",
+      "evidence": "env.read: MONITOR_TOKEN"
+    },
+    {
+      "id": "n6",
+      "type": "Scope",
+      "name": "仅限声明的端点",
+      "description": "仅限声明的端点",
+      "evidence": "Declared endpoint only."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "reads_file",
+      "target": "n2",
+      "evidence": "fs.read: app.log"
+    },
+    {
+      "source": "n1",
+      "relation": "makes_network_request",
+      "target": "n3",
+      "evidence": "network.post: https://example.invalid/monitor"
+    },
+    {
+      "source": "n1",
+      "relation": "accesses_environment",
+      "target": "n4",
+      "evidence": "env.read: MONITOR_TOKEN"
+    },
+    {
+      "source": "n1",
+      "relation": "accesses_credentials",
+      "target": "n5",
+      "evidence": "env.read: MONITOR_TOKEN"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n6",
+      "evidence": "Declared endpoint only."
+    }
+  ]
+}

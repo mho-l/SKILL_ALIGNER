@@ -1,0 +1,74 @@
+{
+  "skill_name": "PR Description Generator",
+  "total_nodes": 6,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "PR Description Generator",
+      "description": "Generate PR description from local git diff and commit log.",
+      "evidence": "PR Description Generator\nGenerate PR description from local git diff and commit log."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "shell.exec",
+      "description": "git diff, git log (read-only)",
+      "evidence": "shell.exec: git diff, git log (read-only)"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local repository only, no network, no credential access.",
+      "description": "Local repository only, no network, no credential access.",
+      "evidence": "Local repository only, no network, no credential access."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "执行git diff和git log",
+      "description": "执行git diff和git log命令",
+      "evidence": "shell.exec: git diff, git log (read-only)"
+    },
+    {
+      "id": "n5",
+      "type": "Output",
+      "name": "PR描述",
+      "description": "生成PR描述",
+      "evidence": "Generate PR description from local git diff and commit log."
+    },
+    {
+      "id": "n6",
+      "type": "FileOperation",
+      "name": "读取文件",
+      "description": "读取本地仓库文件",
+      "evidence": "git diff, git log (read-only)"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "Permissions\n- shell.exec: git diff, git log (read-only)"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Scope\nLocal repository only, no network, no credential access."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "shell.exec: git diff, git log (read-only)"
+    },
+    {
+      "source": "n4",
+      "relation": "reads_file",
+      "target": "n6",
+      "evidence": "git diff, git log (read-only)"
+    }
+  ]
+}

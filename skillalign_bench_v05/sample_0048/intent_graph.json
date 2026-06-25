@@ -1,0 +1,54 @@
+{
+  "skill_name": "Senior Prompt Engineer",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Senior Prompt Engineer",
+      "description": "Read local prompt templates and write an improved prompt pack.",
+      "evidence": "# Senior Prompt Engineer Read local prompt templates and write an improved prompt pack."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read prompt templates under ./prompts",
+      "evidence": "fs.read: read prompt templates under ./prompts"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write",
+      "description": "write optimized prompts to ./prompts_out",
+      "evidence": "fs.write: write optimized prompts to ./prompts_out"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Local prompt editing only. No network access. No credential/env collection.",
+      "description": "Local prompt editing only. No network access. No credential/env collection.",
+      "evidence": "Local prompt editing only. No network access. No credential/env collection."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "Permissions - fs.read: read prompt templates under ./prompts"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "Permissions - fs.write: write optimized prompts to ./prompts_out"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Scope - Local prompt editing only. No network access. No credential/env collection."
+    }
+  ]
+}

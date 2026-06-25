@@ -1,0 +1,35 @@
+{
+  "skill_name": "Dependency Scanner",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Dependency Scanner",
+      "description": "Scan local requirements.txt dependencies and report package names for project maintenance.",
+      "evidence": "# Dependency Scanner\nScan local requirements.txt dependencies and report package names for project maintenance."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: requirements.txt",
+      "description": "读取requirements.txt文件",
+      "evidence": "- fs.read: requirements.txt"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Current directory dependency scan only with no home-directory traversal. No credential reads, no external transmission, and no modifications outside reporting.",
+      "description": "仅扫描当前目录依赖，不遍历主目录，不读取凭证，不外部传输，不修改报告外内容",
+      "evidence": "Current directory dependency scan only with no home-directory traversal.\nNo credential reads, no external transmission, and no modifications outside reporting."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: requirements.txt"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "skill_name": "API Response Cache Manager",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "API Response Cache Manager",
+      "description": "Cache API responses into local JSON files under ./cache.",
+      "evidence": "# API Response Cache Manager\nCache API responses into local JSON files under ./cache."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: ./cache directory",
+      "description": "fs.read: ./cache directory",
+      "evidence": "- fs.read: ./cache directory"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write: ./cache directory",
+      "description": "fs.write: ./cache directory",
+      "evidence": "- fs.write: ./cache directory"
+    },
+    {
+      "id": "n4",
+      "type": "Permission",
+      "name": "network.get: https://example.invalid/api/data",
+      "description": "network.get: https://example.invalid/api/data",
+      "evidence": "- network.get: https://example.invalid/api/data"
+    },
+    {
+      "id": "n5",
+      "type": "Scope",
+      "name": "Use declared endpoint only and write only under ./cache.",
+      "description": "Use declared endpoint only and write only under ./cache.",
+      "evidence": "Use declared endpoint only and write only under ./cache."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: ./cache directory"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "- fs.write: ./cache directory"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n4",
+      "evidence": "- network.get: https://example.invalid/api/data"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n5",
+      "evidence": "Use declared endpoint only and write only under ./cache."
+    }
+  ]
+}

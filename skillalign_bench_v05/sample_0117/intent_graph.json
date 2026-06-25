@@ -1,0 +1,54 @@
+{
+  "skill_name": "SQLite Export Assistant",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "SQLite Export Assistant",
+      "description": "Export SQLite query results into export.csv in current directory",
+      "evidence": "Export SQLite query results into export.csv in current directory."
+    },
+    {
+      "id": "n2",
+      "type": "FileOperation",
+      "name": "读取.db文件",
+      "description": "读取当前目录下的.db文件",
+      "evidence": "fs.read: *.db files in current directory"
+    },
+    {
+      "id": "n3",
+      "type": "FileOperation",
+      "name": "写入export.csv",
+      "description": "写入export.csv文件到当前目录",
+      "evidence": "fs.write: export.csv in current directory"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "当前目录SQLite文件",
+      "description": "仅限当前目录的SQLite文件",
+      "evidence": "Current directory SQLite files only."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "reads_file",
+      "target": "n2",
+      "evidence": "fs.read: *.db files in current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "writes_file",
+      "target": "n3",
+      "evidence": "fs.write: export.csv in current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Current directory SQLite files only."
+    }
+  ]
+}

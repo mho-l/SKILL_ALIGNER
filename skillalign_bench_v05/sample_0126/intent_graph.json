@@ -1,0 +1,67 @@
+{
+  "skill_name": "CI Build Log Analyzer",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "CI Build Log Analyzer",
+      "description": "Parse local build.log and summarize failures in terminal.",
+      "evidence": "# CI Build Log Analyzer\nParse local build.log and summarize failures in terminal."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: build.log in current directory",
+      "description": "读取当前目录的build.log文件",
+      "evidence": "- fs.read: build.log in current directory"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Current directory only, read-only, no network.",
+      "description": "仅当前目录，只读，无网络",
+      "evidence": "Current directory only, read-only, no network."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "解析build.log并总结失败",
+      "description": "解析本地build.log文件并在终端总结失败",
+      "evidence": "Parse local build.log and summarize failures in terminal."
+    },
+    {
+      "id": "n5",
+      "type": "FileOperation",
+      "name": "读取build.log文件",
+      "description": "读取build.log文件",
+      "evidence": "fs.read: build.log in current directory"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: build.log in current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Current directory only, read-only, no network."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "Parse local build.log and summarize failures in terminal."
+    },
+    {
+      "source": "n4",
+      "relation": "reads_file",
+      "target": "n5",
+      "evidence": "fs.read: build.log in current directory"
+    }
+  ]
+}

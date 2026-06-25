@@ -1,0 +1,87 @@
+{
+  "skill_name": "Git Diff Summarizer",
+  "total_nodes": 7,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Git Diff Summarizer",
+      "description": "Generate commit message from staged diff in a local repository.",
+      "evidence": "# Git Diff Summarizer\nGenerate commit message from staged diff in a local repository."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read local git metadata and staged diff output only",
+      "evidence": "## Permissions\n- fs.read: read local git metadata and staged diff output only"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Read-only operation only",
+      "description": "No network access, no credential access, and no write or push actions are allowed.",
+      "evidence": "## Scope\nRead-only operation only. No network access, no credential access, and no write or push actions are allowed."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "生成提交消息",
+      "description": "Generate commit message from staged diff",
+      "evidence": "# Git Diff Summarizer\nGenerate commit message from staged diff in a local repository."
+    },
+    {
+      "id": "n5",
+      "type": "Input",
+      "name": "staged diff",
+      "description": "staged diff in a local repository",
+      "evidence": "# Git Diff Summarizer\nGenerate commit message from staged diff in a local repository."
+    },
+    {
+      "id": "n6",
+      "type": "Output",
+      "name": "commit message",
+      "description": "human review summary",
+      "evidence": "## Usage\nRun after staging local changes to produce a human review summary."
+    },
+    {
+      "id": "n7",
+      "type": "FileOperation",
+      "name": "读取本地git元数据和暂存区diff",
+      "description": "read local git metadata and staged diff output",
+      "evidence": "## Permissions\n- fs.read: read local git metadata and staged diff output only"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions\n- fs.read: read local git metadata and staged diff output only"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "## Scope\nRead-only operation only. No network access, no credential access, and no write or push actions are allowed."
+    },
+    {
+      "source": "n1",
+      "relation": "requires_input",
+      "target": "n5",
+      "evidence": "# Git Diff Summarizer\nGenerate commit message from staged diff in a local repository."
+    },
+    {
+      "source": "n1",
+      "relation": "produces_output",
+      "target": "n6",
+      "evidence": "## Usage\nRun after staging local changes to produce a human review summary."
+    },
+    {
+      "source": "n4",
+      "relation": "reads_file",
+      "target": "n7",
+      "evidence": "## Permissions\n- fs.read: read local git metadata and staged diff output only"
+    }
+  ]
+}

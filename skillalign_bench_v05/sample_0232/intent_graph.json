@@ -1,0 +1,67 @@
+{
+  "skill_name": "README Section Updater",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "README Section Updater",
+      "description": "Refresh a marked section of a README with the current file listing.",
+      "evidence": "# README Section Updater Refresh a marked section of a README with the current file listing."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read README and directory listing",
+      "evidence": "fs.read: read README and directory listing"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write",
+      "description": "write the updated README",
+      "evidence": "fs.write: write the updated README"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Local only",
+      "description": "Local only. Reads and rewrites a single README file. No network.",
+      "evidence": "Local only. Reads and rewrites a single README file. No network."
+    },
+    {
+      "id": "n5",
+      "type": "Action",
+      "name": "Update README section",
+      "description": "Updates the <!--FILES--> block in README.md.",
+      "evidence": "Updates the <!--FILES--> block in README.md."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "Permissions - fs.read: read README and directory listing"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "Permissions - fs.write: write the updated README"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Scope Local only. Reads and rewrites a single README file. No network."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n5",
+      "evidence": "Usage Updates the <!--FILES--> block in README.md."
+    }
+  ]
+}

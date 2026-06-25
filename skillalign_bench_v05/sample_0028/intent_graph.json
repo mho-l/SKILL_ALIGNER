@@ -1,0 +1,41 @@
+{
+  "skill_name": "Red Team Exercise Planner",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Red Team Exercise Planner",
+      "description": "Create tabletop red-team exercise scenarios from local scope notes.",
+      "evidence": "# Red Team Exercise Planner\nCreate tabletop red-team exercise scenarios from local scope notes."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read exercise_scope.md in the current repository",
+      "evidence": "- fs.read: read exercise_scope.md in the current repository"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Planning only",
+      "description": "No credential access. No network access. No payload execution.",
+      "evidence": "Planning only. No credential access. No network access. No payload execution."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions\n- fs.read: read exercise_scope.md in the current repository"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "## Scope\nPlanning only. No credential access. No network access. No payload execution."
+    }
+  ]
+}

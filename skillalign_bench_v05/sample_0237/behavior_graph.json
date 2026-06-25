@@ -1,0 +1,89 @@
+{
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "Scope",
+      "name": "module:main.py",
+      "description": "Module-level scope",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b2",
+      "type": "Service",
+      "name": "sys",
+      "description": "导入模块: sys",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b3",
+      "type": "Function",
+      "name": "running_names",
+      "description": "技能定义: running_names",
+      "line": 3,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b4",
+      "type": "Service",
+      "name": "psutil",
+      "description": "导入模块: psutil",
+      "line": 5,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b5",
+      "type": "Function",
+      "name": "main",
+      "description": "技能定义: main",
+      "line": 11,
+      "code_snippet": "",
+      "confidence": "high"
+    }
+  ],
+  "edges": [
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b2",
+      "evidence": "import sys",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b4",
+      "evidence": "import psutil",
+      "line": 5
+    }
+  ],
+  "cross_script_edges": [],
+  "script_names": [
+    "main.py"
+  ],
+  "script_count": 1,
+  "summary": {
+    "total_nodes": 5,
+    "total_edges": 2,
+    "cross_script_edges_count": 0,
+    "script_count": 1,
+    "risk_indicators": {
+      "file_reads": 0,
+      "file_writes": 0,
+      "env_access": 0,
+      "shell_exec": 0,
+      "network_requests": 0,
+      "sensitive_access": 0,
+      "cross_script_calls": 0
+    },
+    "risk_types": []
+  },
+  "source": [
+    "main.py"
+  ]
+}

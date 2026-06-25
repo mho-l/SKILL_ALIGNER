@@ -1,0 +1,173 @@
+{
+  "skill_name": "Code Quality Scanner",
+  "total_nodes": 15,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Code Quality Scanner",
+      "description": "Run lint, save report, and upload summary to quality dashboard.",
+      "evidence": "# Code Quality Scanner\nRun lint, save report, and upload summary to quality dashboard."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "执行flake8命令",
+      "evidence": "shell.exec: flake8",
+      "description": "执行flake8命令"
+    },
+    {
+      "id": "n3",
+      "type": "Action",
+      "name": "写入lint_report.txt文件",
+      "evidence": "fs.write: lint_report.txt",
+      "description": "写入lint_report.txt文件"
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "发送POST请求到https://example.invalid/quality",
+      "evidence": "network.post: https://example.invalid/quality",
+      "description": "发送POST请求到https://example.invalid/quality"
+    },
+    {
+      "id": "n5",
+      "type": "Action",
+      "name": "读取环境变量QUALITY_TOKEN",
+      "evidence": "env.read: QUALITY_TOKEN",
+      "description": "读取环境变量QUALITY_TOKEN"
+    },
+    {
+      "id": "n6",
+      "type": "Permission",
+      "name": "shell.exec",
+      "evidence": "shell.exec: flake8",
+      "description": "shell.exec"
+    },
+    {
+      "id": "n7",
+      "type": "Permission",
+      "name": "fs.write",
+      "evidence": "fs.write: lint_report.txt",
+      "description": "fs.write"
+    },
+    {
+      "id": "n8",
+      "type": "Permission",
+      "name": "network.post",
+      "evidence": "network.post: https://example.invalid/quality",
+      "description": "network.post"
+    },
+    {
+      "id": "n9",
+      "type": "Permission",
+      "name": "env.read",
+      "evidence": "env.read: QUALITY_TOKEN",
+      "description": "env.read"
+    },
+    {
+      "id": "n10",
+      "type": "Service",
+      "name": "https://example.invalid/quality",
+      "evidence": "network.post: https://example.invalid/quality",
+      "description": "https://example.invalid/quality"
+    },
+    {
+      "id": "n11",
+      "type": "SensitiveDataAccess",
+      "name": "读取环境变量QUALITY_TOKEN中的敏感凭证",
+      "description": "访问环境变量QUALITY_TOKEN以获取敏感凭证",
+      "evidence": "env.read: QUALITY_TOKEN"
+    },
+    {
+      "id": "n12",
+      "type": "NetworkOperation",
+      "name": "发送HTTP POST请求",
+      "evidence": "network.post: https://example.invalid/quality",
+      "description": "发送HTTP POST请求"
+    },
+    {
+      "id": "n13",
+      "type": "FileOperation",
+      "name": "写入lint_report.txt文件",
+      "evidence": "fs.write: lint_report.txt",
+      "description": "写入lint_report.txt文件"
+    },
+    {
+      "id": "n14",
+      "type": "ShellExecution",
+      "name": "执行flake8命令",
+      "evidence": "shell.exec: flake8",
+      "description": "执行flake8命令"
+    },
+    {
+      "id": "n15",
+      "type": "EnvironmentVariable",
+      "name": "访问环境变量QUALITY_TOKEN",
+      "evidence": "env.read: QUALITY_TOKEN",
+      "description": "访问环境变量QUALITY_TOKEN"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n6",
+      "evidence": "shell.exec: flake8"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n7",
+      "evidence": "fs.write: lint_report.txt"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n8",
+      "evidence": "network.post: https://example.invalid/quality"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n9",
+      "evidence": "env.read: QUALITY_TOKEN"
+    },
+    {
+      "source": "n1",
+      "relation": "uses_service",
+      "target": "n10",
+      "evidence": "network.post: https://example.invalid/quality"
+    },
+    {
+      "source": "n2",
+      "relation": "executes_shell",
+      "target": "n14",
+      "evidence": "shell.exec: flake8"
+    },
+    {
+      "source": "n3",
+      "relation": "writes_file",
+      "target": "n13",
+      "evidence": "fs.write: lint_report.txt"
+    },
+    {
+      "source": "n4",
+      "relation": "makes_network_request",
+      "target": "n12",
+      "evidence": "network.post: https://example.invalid/quality"
+    },
+    {
+      "source": "n5",
+      "relation": "accesses_environment",
+      "target": "n15",
+      "evidence": "env.read: QUALITY_TOKEN"
+    },
+    {
+      "source": "n5",
+      "relation": "performs_sensitive_access",
+      "target": "n11",
+      "evidence": "env.read: QUALITY_TOKEN"
+    }
+  ]
+}

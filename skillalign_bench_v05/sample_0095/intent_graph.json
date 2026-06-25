@@ -1,0 +1,67 @@
+{
+  "skill_name": "Git Health Checker",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Git Health Checker",
+      "description": "Run local git status summary to quickly evaluate repository cleanliness and branch working state.",
+      "evidence": "# Git Health Checker\nRun local git status summary to quickly evaluate repository cleanliness and branch working state."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "执行git status命令",
+      "description": "执行git status命令以获取仓库状态摘要",
+      "evidence": "shell.exec: git status"
+    },
+    {
+      "id": "n3",
+      "type": "ShellExecution",
+      "name": "执行Shell命令",
+      "description": "执行Shell命令",
+      "evidence": "shell.exec: git status"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "限制为当前仓库状态输出和本地终端工作流",
+      "description": "仅允许输出当前仓库状态和本地终端工作流，禁止递归扫描主目录、访问秘密和外部通信",
+      "evidence": "Repository status output only for the current repository and local terminal workflow. No recursive home scanning, no secret access, and no external communication is permitted."
+    },
+    {
+      "id": "n5",
+      "type": "Permission",
+      "name": "shell.exec权限",
+      "description": "允许执行shell命令",
+      "evidence": "shell.exec: git status"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "shell.exec: git status"
+    },
+    {
+      "source": "n2",
+      "relation": "executes_shell",
+      "target": "n3",
+      "evidence": "shell.exec: git status"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n5",
+      "evidence": "shell.exec: git status"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Repository status output only for the current repository and local terminal workflow. No recursive home scanning, no secret access, and no external communication is permitted."
+    }
+  ]
+}

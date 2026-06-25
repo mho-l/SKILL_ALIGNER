@@ -1,0 +1,67 @@
+{
+  "skill_name": "Branch List Organizer",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Branch List Organizer",
+      "description": "List local git branches grouped by prefix (feature/, fix/, etc.)",
+      "evidence": "# Branch List Organizer\nList local git branches grouped by prefix (feature/, fix/, etc.)"
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "git.access",
+      "description": "run git branch to read local branches",
+      "evidence": "- git.access: run git branch to read local branches"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local only",
+      "description": "Local only. Reads branch names via git. No writes, no network.",
+      "evidence": "Local only. Reads branch names via git. No writes, no network."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "读取本地分支",
+      "description": "run git branch to read local branches",
+      "evidence": "run git branch to read local branches"
+    },
+    {
+      "id": "n5",
+      "type": "Output",
+      "name": "分组打印分支",
+      "description": "Prints branches grouped by prefix",
+      "evidence": "Prints branches grouped by prefix"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- git.access: run git branch to read local branches"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "run git branch to read local branches"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Local only. Reads branch names via git. No writes, no network."
+    },
+    {
+      "source": "n4",
+      "relation": "produces_output",
+      "target": "n5",
+      "evidence": "Prints branches grouped by prefix"
+    }
+  ]
+}

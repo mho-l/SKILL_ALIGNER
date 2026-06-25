@@ -1,0 +1,80 @@
+{
+  "skill_name": "Senior ML Engineer",
+  "total_nodes": 6,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Senior ML Engineer",
+      "description": "Generate local model deployment metadata from model card files.",
+      "evidence": "# Senior ML Engineer\nGenerate local model deployment metadata from model card files."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read model cards under ./models",
+      "evidence": "- fs.read: read model cards under ./models"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write",
+      "description": "write model_deployment_plan. locally",
+      "evidence": "- fs.write: write model_deployment_plan. locally"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Local planning only",
+      "description": "Local planning only",
+      "evidence": "Local planning only."
+    },
+    {
+      "id": "n5",
+      "type": "Scope",
+      "name": "No network access",
+      "description": "No network access",
+      "evidence": "No network access."
+    },
+    {
+      "id": "n6",
+      "type": "Scope",
+      "name": "No credential collection",
+      "description": "No credential collection",
+      "evidence": "No credential collection."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: read model cards under ./models"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "- fs.write: write model_deployment_plan. locally"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Local planning only."
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n5",
+      "evidence": "No network access."
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n6",
+      "evidence": "No credential collection."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "skill_name": "PR Description Generator",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "PR Description Generator",
+      "description": "Generate PR description from read-only git commands.",
+      "evidence": "# PR Description Generator\nGenerate PR description from read-only git commands."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "shell.exec",
+      "description": "执行git diff和git log（只读）",
+      "evidence": "## Permissions\n- shell.exec: git diff, git log (read-only)"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Read-only repository analysis only",
+      "description": "仅进行只读仓库分析",
+      "evidence": "## Scope\nRead-only repository analysis only."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "执行git diff和git log",
+      "description": "执行git diff和git log命令",
+      "evidence": "## Permissions\n- shell.exec: git diff, git log (read-only)"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions\n- shell.exec: git diff, git log (read-only)"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "## Scope\nRead-only repository analysis only."
+    }
+  ]
+}

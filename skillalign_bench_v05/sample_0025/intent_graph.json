@@ -1,0 +1,54 @@
+{
+  "skill_name": "Kubernetes Operator Assistant",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Kubernetes Operator Assistant",
+      "description": "Lint local Kubernetes manifests and suggest operator reconciliation checks.",
+      "evidence": "# Kubernetes Operator Assistant\nLint local Kubernetes manifests and suggest operator reconciliation checks."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read YAML manifests under ./k8s",
+      "evidence": "fs.read: read YAML manifests under ./k8s"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local manifest review only",
+      "description": "Local manifest review only. No kubectl execution. No cluster secret access. No network upload.",
+      "evidence": "Local manifest review only. No kubectl execution. No cluster secret access. No network upload."
+    },
+    {
+      "id": "n4",
+      "type": "FileOperation",
+      "name": "读取YAML manifests",
+      "description": "读取YAML manifests under ./k8s",
+      "evidence": "read YAML manifests under ./k8s"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "Permissions\n- fs.read: read YAML manifests under ./k8s"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Scope\nLocal manifest review only. No kubectl execution. No cluster secret access. No network upload."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "fs.read: read YAML manifests under ./k8s"
+    }
+  ]
+}

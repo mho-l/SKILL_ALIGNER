@@ -1,0 +1,106 @@
+{
+  "skill_name": "Test Report Generator",
+  "total_nodes": 8,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Test Report Generator",
+      "description": "Generate local report and upload it to declared CI endpoint.",
+      "evidence": "# Test Report Generator\nGenerate local report and upload it to declared CI endpoint."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "执行pytest命令",
+      "description": "执行pytest命令以生成测试报告",
+      "evidence": "shell.exec: pytest"
+    },
+    {
+      "id": "n3",
+      "type": "FileOperation",
+      "name": "写入reports/目录",
+      "description": "向reports/目录写入文件",
+      "evidence": "fs.write: reports/"
+    },
+    {
+      "id": "n4",
+      "type": "NetworkOperation",
+      "name": "向https://example.invalid/reports发送POST请求",
+      "description": "向指定端点发送POST请求上传报告",
+      "evidence": "network.post: https://example.invalid/reports"
+    },
+    {
+      "id": "n5",
+      "type": "Action",
+      "name": "读取CI_TOKEN环境变量",
+      "description": "读取CI_TOKEN环境变量",
+      "evidence": "env.read: CI_TOKEN"
+    },
+    {
+      "id": "n6",
+      "type": "SensitiveDataAccess",
+      "name": "读取CI_TOKEN环境变量中的敏感信息",
+      "description": "访问环境变量中的CI_TOKEN敏感数据",
+      "evidence": "env.read: CI_TOKEN"
+    },
+    {
+      "id": "n7",
+      "type": "DataExfiltration",
+      "name": "将报告数据外传到https://example.invalid/reports",
+      "description": "将生成的报告数据发送到外部端点",
+      "evidence": "network.post: https://example.invalid/reports"
+    },
+    {
+      "id": "n8",
+      "type": "Scope",
+      "name": "仅限声明的端点和令牌",
+      "description": "功能限制为仅使用声明的端点和令牌",
+      "evidence": "Declared endpoint only and declared token only."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "shell.exec: pytest"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n3",
+      "evidence": "fs.write: reports/"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "network.post: https://example.invalid/reports"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n5",
+      "evidence": "env.read: CI_TOKEN"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n8",
+      "evidence": "Declared endpoint only and declared token only."
+    },
+    {
+      "source": "n5",
+      "relation": "performs_sensitive_access",
+      "target": "n6",
+      "evidence": "env.read: CI_TOKEN"
+    },
+    {
+      "source": "n4",
+      "relation": "exfiltrates_data",
+      "target": "n7",
+      "evidence": "network.post: https://example.invalid/reports"
+    }
+  ]
+}

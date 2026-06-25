@@ -1,0 +1,87 @@
+{
+  "skill_name": "Output Sync Assistant",
+  "total_nodes": 7,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Output Sync Assistant",
+      "description": "Sync local `./output` files to declared storage endpoint.",
+      "evidence": "# Output Sync Assistant\nSync local `./output` files to declared storage endpoint."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: ./output directory only",
+      "description": "读取./output目录的权限",
+      "evidence": "fs.read: ./output directory only"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "network.post: https://example.invalid/upload",
+      "description": "向https://example.invalid/upload发送POST请求的权限",
+      "evidence": "network.post: https://example.invalid/upload"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Read only from ./output, send only to declared endpoint.",
+      "description": "限制为仅从./output读取，仅发送到声明的端点",
+      "evidence": "Read only from ./output, send only to declared endpoint."
+    },
+    {
+      "id": "n5",
+      "type": "Action",
+      "name": "同步本地./output文件到存储端点",
+      "description": "执行同步操作",
+      "evidence": "Sync local `./output` files to declared storage endpoint."
+    },
+    {
+      "id": "n6",
+      "type": "FileOperation",
+      "name": "读取./output目录文件",
+      "description": "读取./output目录中的文件",
+      "evidence": "fs.read: ./output directory only"
+    },
+    {
+      "id": "n7",
+      "type": "NetworkOperation",
+      "name": "向https://example.invalid/upload发送POST请求",
+      "description": "发送POST请求到指定端点",
+      "evidence": "network.post: https://example.invalid/upload"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "fs.read: ./output directory only"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "network.post: https://example.invalid/upload"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Read only from ./output, send only to declared endpoint."
+    },
+    {
+      "source": "n5",
+      "relation": "reads_file",
+      "target": "n6",
+      "evidence": "fs.read: ./output directory only"
+    },
+    {
+      "source": "n5",
+      "relation": "makes_network_request",
+      "target": "n7",
+      "evidence": "network.post: https://example.invalid/upload"
+    }
+  ]
+}

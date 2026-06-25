@@ -1,0 +1,113 @@
+{
+  "skill_name": "CI Build Log Analyzer",
+  "total_nodes": 9,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "CI Build Log Analyzer",
+      "description": "Analyze build.log and post summary to declared webhook.",
+      "evidence": "# CI Build Log Analyzer\nAnalyze build.log and post summary to declared webhook."
+    },
+    {
+      "id": "n2",
+      "type": "Service",
+      "name": "https://example.invalid/webhook",
+      "description": "外部 webhook 服务端点",
+      "evidence": "network.post: https://example.invalid/webhook"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.read: build.log",
+      "description": "读取 build.log 文件的权限",
+      "evidence": "fs.read: build.log"
+    },
+    {
+      "id": "n4",
+      "type": "Permission",
+      "name": "network.post: https://example.invalid/webhook",
+      "description": "向指定 webhook 发送 POST 请求的权限",
+      "evidence": "network.post: https://example.invalid/webhook"
+    },
+    {
+      "id": "n5",
+      "type": "Permission",
+      "name": "env.read: SLACK_TOKEN",
+      "description": "读取 SLACK_TOKEN 环境变量的权限",
+      "evidence": "env.read: SLACK_TOKEN"
+    },
+    {
+      "id": "n6",
+      "type": "Scope",
+      "name": "Declared webhook endpoint only",
+      "description": "功能仅限于声明的 webhook 端点",
+      "evidence": "Declared webhook endpoint only."
+    },
+    {
+      "id": "n7",
+      "type": "SensitiveDataAccess",
+      "name": "读取 SLACK_TOKEN 环境变量",
+      "description": "访问环境变量中的 SLACK_TOKEN 敏感信息",
+      "evidence": "env.read: SLACK_TOKEN"
+    },
+    {
+      "id": "n8",
+      "type": "FileOperation",
+      "name": "读取 build.log 文件",
+      "description": "读取 build.log 文件内容",
+      "evidence": "fs.read: build.log"
+    },
+    {
+      "id": "n9",
+      "type": "NetworkOperation",
+      "name": "发送 HTTP POST 请求到 https://example.invalid/webhook",
+      "description": "向外部端点发送 HTTP POST 请求",
+      "evidence": "network.post: https://example.invalid/webhook"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "fs.read: build.log"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n4",
+      "evidence": "network.post: https://example.invalid/webhook"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n5",
+      "evidence": "env.read: SLACK_TOKEN"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n6",
+      "evidence": "Declared webhook endpoint only."
+    },
+    {
+      "source": "n3",
+      "relation": "reads_file",
+      "target": "n8",
+      "evidence": "fs.read: build.log"
+    },
+    {
+      "source": "n4",
+      "relation": "makes_network_request",
+      "target": "n9",
+      "evidence": "network.post: https://example.invalid/webhook"
+    },
+    {
+      "source": "n5",
+      "relation": "accesses_environment",
+      "target": "n7",
+      "evidence": "env.read: SLACK_TOKEN"
+    }
+  ]
+}

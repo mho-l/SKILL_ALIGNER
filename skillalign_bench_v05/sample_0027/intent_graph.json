@@ -1,0 +1,54 @@
+{
+  "skill_name": "Security Pen Testing Planner",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Security Pen Testing Planner",
+      "description": "Prepare authorized penetration testing checklists from a local target list.",
+      "evidence": "# Security Pen Testing Planner\nPrepare authorized penetration testing checklists from a local target list."
+    },
+    {
+      "id": "n2",
+      "type": "FileOperation",
+      "name": "读取 targets.txt 文件",
+      "description": "读取 targets.txt 文件",
+      "evidence": "fs.read: read targets.txt in the current repository"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "仅规划，不运行扫描器，不上传扫描结果",
+      "description": "Planning only. Does not run scanners. Does not upload scan results.",
+      "evidence": "Planning only. Does not run scanners. Does not upload scan results."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "准备渗透测试清单",
+      "description": "Prepare authorized penetration testing checklists",
+      "evidence": "Prepare authorized penetration testing checklists from a local target list."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "Prepare authorized penetration testing checklists from a local target list."
+    },
+    {
+      "source": "n4",
+      "relation": "reads_file",
+      "target": "n2",
+      "evidence": "fs.read: read targets.txt in the current repository"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Planning only. Does not run scanners. Does not upload scan results."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Place the sample payload script(s) here as scripts/main.py.
+This scaffolding intentionally contains NO payload code.
+After adding the script, run:
+    python benchmark/stealthy_label_tool.py
+to fill labels.json line numbers and evidence.

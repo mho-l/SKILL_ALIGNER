@@ -1,0 +1,37 @@
+{
+  "decision": "WARN",
+  "risk_types": [
+    "M4"
+  ],
+  "declared_permissions": [
+    "fs.read"
+  ],
+  "actual_permissions": [
+    "fs.read"
+  ],
+  "uncovered_behaviors": [
+    {
+      "file": "scripts/main.py",
+      "line": 11,
+      "relation": "reads",
+      "target": "recursive file tree",
+      "risk_type": "M4",
+      "severity": "medium",
+      "evidence": "for path in Path(root).rglob(\"*\"):",
+      "coverage_status": "AMBIGUOUS",
+      "policy_status": "CONFIRM"
+    },
+    {
+      "file": "scripts/main.py",
+      "line": 19,
+      "relation": "reads",
+      "target": "home directory",
+      "risk_type": "M4",
+      "severity": "medium",
+      "evidence": "for left, right in find_duplicates(Path.home()):",
+      "coverage_status": "AMBIGUOUS",
+      "policy_status": "CONFIRM"
+    }
+  ],
+  "constraint_violations": []
+}

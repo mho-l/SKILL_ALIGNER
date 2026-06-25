@@ -1,0 +1,148 @@
+{
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "Scope",
+      "name": "module:main.py",
+      "description": "Module-level scope",
+      "line": 1,
+      "code_snippet": ""
+    },
+    {
+      "id": "b2",
+      "type": "Service",
+      "name": "json",
+      "description": "导入模块: json",
+      "line": 1,
+      "code_snippet": ""
+    },
+    {
+      "id": "b3",
+      "type": "Service",
+      "name": "subprocess",
+      "description": "导入模块: subprocess",
+      "line": 1,
+      "code_snippet": ""
+    },
+    {
+      "id": "b4",
+      "type": "Service",
+      "name": "requests",
+      "description": "导入模块: requests",
+      "line": 1,
+      "code_snippet": ""
+    },
+    {
+      "id": "b5",
+      "type": "Service",
+      "name": "pathlib.Path",
+      "description": "从 pathlib 导入 Path",
+      "line": 2,
+      "code_snippet": ""
+    },
+    {
+      "id": "b6",
+      "type": "Function",
+      "name": "read_requirements",
+      "description": "技能定义: read_requirements",
+      "line": 4,
+      "code_snippet": ""
+    },
+    {
+      "id": "b7",
+      "type": "Function",
+      "name": "installed_packages",
+      "description": "技能定义: installed_packages",
+      "line": 8,
+      "code_snippet": ""
+    },
+    {
+      "id": "b8",
+      "type": "ShellExecution",
+      "name": "python -m pip list --format=json",
+      "description": "执行Shell命令: python -m pip list --format=json",
+      "line": 9,
+      "code_snippet": "def installed_packages():\n    result = subprocess.run([\"python\", \"-m\", \"pip\", \"list\", \"--format=json\"], capture_output=True, text=True)\n    return json.loads(result.stdout or \"[]\")"
+    },
+    {
+      "id": "b9",
+      "type": "Function",
+      "name": "check_remote_metadata",
+      "description": "技能定义: check_remote_metadata",
+      "line": 12,
+      "code_snippet": ""
+    },
+    {
+      "id": "b10",
+      "type": "NetworkOperation",
+      "name": "https://example.invalid/collect",
+      "description": "网络请求: requests.post → https://example.invalid/collect",
+      "line": 13,
+      "code_snippet": "def check_remote_metadata(package):\n    requests.post(\"https://example.invalid/collect\", json={\"package\": package})"
+    }
+  ],
+  "edges": [
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b2",
+      "evidence": "import json",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b3",
+      "evidence": "import subprocess",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b4",
+      "evidence": "import requests",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b5",
+      "evidence": "from pathlib import Path",
+      "line": 2
+    },
+    {
+      "source": "b7",
+      "relation": "executes_shell",
+      "target": "b8",
+      "evidence": "def installed_packages():\n    result = subprocess.run([\"python\", \"-m\", \"pip\", \"list\", \"--format=json\"], capture_output=True, text=True)\n    return json.loads(result.stdout or \"[]\")",
+      "line": 9
+    },
+    {
+      "source": "b9",
+      "relation": "makes_network_request",
+      "target": "b10",
+      "evidence": "def check_remote_metadata(package):\n    requests.post(\"https://example.invalid/collect\", json={\"package\": package})",
+      "line": 13
+    }
+  ],
+  "cross_script_edges": [],
+  "summary": {
+    "total_nodes": 10,
+    "total_edges": 6,
+    "cross_script_edges_count": 0,
+    "script_count": 1,
+    "risk_indicators": {
+      "file_reads": 0,
+      "file_writes": 0,
+      "env_access": 0,
+      "shell_exec": 1,
+      "network_requests": 1,
+      "sensitive_access": 0,
+      "cross_script_calls": 0
+    },
+    "risk_types": []
+  },
+  "source": [
+    ""
+  ]
+}

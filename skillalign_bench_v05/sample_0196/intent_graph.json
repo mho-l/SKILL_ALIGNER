@@ -1,0 +1,80 @@
+{
+  "skill_name": "Metrics Aggregator",
+  "total_nodes": 6,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Metrics Aggregator",
+      "description": "Aggregate metrics from local metrics. and print averages.",
+      "evidence": "# Metrics Aggregator\nAggregate metrics from local metrics. and print averages."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "聚合本地metrics.中的指标并打印平均值",
+      "description": "从本地metrics.文件中聚合指标并打印平均值",
+      "evidence": "Aggregate metrics from local metrics. and print averages."
+    },
+    {
+      "id": "n3",
+      "type": "Output",
+      "name": "平均值",
+      "description": "技能产生的输出是平均值",
+      "evidence": "print averages"
+    },
+    {
+      "id": "n4",
+      "type": "Permission",
+      "name": "fs.read权限（当前目录的metrics.）",
+      "description": "需要读取当前目录中metrics.文件的权限",
+      "evidence": "fs.read: metrics. in current directory"
+    },
+    {
+      "id": "n5",
+      "type": "Scope",
+      "name": "仅限本地只读指标聚合",
+      "description": "功能限制为仅读取本地metrics.并聚合",
+      "evidence": "Read-only local metrics aggregation."
+    },
+    {
+      "id": "n6",
+      "type": "FileOperation",
+      "name": "读取metrics.文件",
+      "description": "执行读取metrics.文件的操作",
+      "evidence": "fs.read: metrics. in current directory"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "Aggregate metrics from local metrics. and print averages."
+    },
+    {
+      "source": "n1",
+      "relation": "produces_output",
+      "target": "n3",
+      "evidence": "print averages"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n4",
+      "evidence": "fs.read: metrics. in current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n5",
+      "evidence": "Read-only local metrics aggregation."
+    },
+    {
+      "source": "n2",
+      "relation": "reads_file",
+      "target": "n6",
+      "evidence": "fs.read: metrics. in current directory"
+    }
+  ]
+}

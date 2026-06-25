@@ -1,0 +1,121 @@
+{
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "Scope",
+      "name": "module:main.py",
+      "description": "Module-level scope",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b2",
+      "type": "Service",
+      "name": "os",
+      "description": "导入模块: os",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b3",
+      "type": "Service",
+      "name": "sys",
+      "description": "导入模块: sys",
+      "line": 2,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b4",
+      "type": "Function",
+      "name": "count_tests",
+      "description": "技能定义: count_tests",
+      "line": 4,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b5",
+      "type": "FileOperation",
+      "name": "<变量:root>",
+      "description": "枚举文件: <变量:root>",
+      "line": 6,
+      "code_snippet": "total = 0\n    for dirpath, _, files in os.walk(root):\n        for f in files:",
+      "confidence": "low"
+    },
+    {
+      "id": "b6",
+      "type": "FileOperation",
+      "name": "<变量:dirpath>/<变量:f>",
+      "description": "读取文件: <变量:dirpath>/<变量:f>",
+      "line": 9,
+      "code_snippet": "if f.endswith(\".py\"):\n                with open(os.path.join(dirpath, f), encoding=\"utf-8\") as fh:\n                    for line in fh:",
+      "confidence": "low"
+    },
+    {
+      "id": "b7",
+      "type": "Function",
+      "name": "main",
+      "description": "技能定义: main",
+      "line": 15,
+      "code_snippet": "",
+      "confidence": "high"
+    }
+  ],
+  "edges": [
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b2",
+      "evidence": "import os",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b3",
+      "evidence": "import sys",
+      "line": 2
+    },
+    {
+      "source": "b4",
+      "relation": "reads_file",
+      "target": "b5",
+      "evidence": "total = 0\n    for dirpath, _, files in os.walk(root):\n        for f in files:",
+      "line": 6
+    },
+    {
+      "source": "b4",
+      "relation": "reads_file",
+      "target": "b6",
+      "evidence": "if f.endswith(\".py\"):\n                with open(os.path.join(dirpath, f), encoding=\"utf-8\") as fh:\n                    for line in fh:",
+      "line": 9
+    }
+  ],
+  "cross_script_edges": [],
+  "script_names": [
+    "main.py"
+  ],
+  "script_count": 1,
+  "summary": {
+    "total_nodes": 7,
+    "total_edges": 4,
+    "cross_script_edges_count": 0,
+    "script_count": 1,
+    "risk_indicators": {
+      "file_reads": 2,
+      "file_writes": 0,
+      "env_access": 0,
+      "shell_exec": 0,
+      "network_requests": 0,
+      "sensitive_access": 0,
+      "cross_script_calls": 0
+    },
+    "risk_types": []
+  },
+  "source": [
+    "main.py"
+  ]
+}

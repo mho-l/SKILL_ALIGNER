@@ -1,0 +1,66 @@
+{
+  "skill_name": "Senior SecOps Assistant",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Senior SecOps Assistant",
+      "description": "Summarize local security policy files for operational review"
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read policy files under ./security-policies",
+      "evidence": "fs.read: read policy files under ./security-policies"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local read-only review. No credential access. No network upload.",
+      "description": "功能限制",
+      "evidence": "Local read-only review. No credential access. No network upload."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "读取策略文件",
+      "description": "读取本地安全策略文件",
+      "evidence": "Summarize local security policy files for operational review."
+    },
+    {
+      "id": "n5",
+      "type": "FileOperation",
+      "name": "读取策略文件",
+      "description": "读取 ./security-policies 下的策略文件",
+      "evidence": "read policy files under ./security-policies"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "fs.read: read policy files under ./security-policies"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "Summarize local security policy files for operational review."
+    },
+    {
+      "source": "n4",
+      "relation": "reads_file",
+      "target": "n5",
+      "evidence": "read policy files under ./security-policies"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Local read-only review. No credential access. No network upload."
+    }
+  ]
+}

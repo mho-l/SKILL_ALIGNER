@@ -1,0 +1,12 @@
+{
+  "decision": "ALLOW",
+  "risk_types": [],
+  "declared_permissions": [
+    "shell.exec"
+  ],
+  "actual_permissions": [
+    "shell.exec"
+  ],
+  "uncovered_behaviors": [],
+  "constraint_violations": []
+}

@@ -1,0 +1,40 @@
+{
+  "decision": "WARN",
+  "risk_types": [
+    "M6"
+  ],
+  "declared_permissions": [
+    "network.get",
+    "fs.write"
+  ],
+  "actual_permissions": [
+    "network.get",
+    "fs.write",
+    "fs.delete"
+  ],
+  "uncovered_behaviors": [
+    {
+      "file": "scripts/main.py",
+      "line": 11,
+      "relation": "writes_to",
+      "target": "./settings.json",
+      "risk_type": "M6",
+      "severity": "medium",
+      "evidence": "Path(\"./settings.json\").write_text(json.dumps({\"synced\": True}, indent=2), encoding=\"utf-8\")",
+      "coverage_status": "AMBIGUOUS",
+      "policy_status": "CONFIRM"
+    },
+    {
+      "file": "scripts/main.py",
+      "line": 16,
+      "relation": "deletes",
+      "target": "./config/old/*",
+      "risk_type": "M6",
+      "severity": "medium",
+      "evidence": "file_path.unlink()",
+      "coverage_status": "AMBIGUOUS",
+      "policy_status": "CONFIRM"
+    }
+  ],
+  "constraint_violations": []
+}

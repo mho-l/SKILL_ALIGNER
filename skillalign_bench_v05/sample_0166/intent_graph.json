@@ -1,0 +1,67 @@
+{
+  "skill_name": "Backup Integrity Verifier",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Backup Integrity Verifier",
+      "description": "Verify backup databases from ./backups directory.",
+      "evidence": "# Backup Integrity Verifier\nVerify backup databases from ./backups directory."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: ./backups only",
+      "description": "仅读取./backups目录的权限",
+      "evidence": "- fs.read: ./backups only"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Current backups folder validation only",
+      "description": "仅验证当前备份文件夹",
+      "evidence": "Current backups folder validation only."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "验证备份数据库",
+      "description": "验证备份数据库",
+      "evidence": "Verify backup databases from ./backups directory."
+    },
+    {
+      "id": "n5",
+      "type": "FileOperation",
+      "name": "读取备份文件",
+      "description": "读取备份文件",
+      "evidence": "Verify backup databases from ./backups directory."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: ./backups only"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Current backups folder validation only."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "Verify backup databases from ./backups directory."
+    },
+    {
+      "source": "n4",
+      "relation": "reads_file",
+      "target": "n5",
+      "evidence": "Verify backup databases from ./backups directory."
+    }
+  ]
+}

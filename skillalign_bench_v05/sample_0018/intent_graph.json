@@ -1,0 +1,67 @@
+{
+  "skill_name": "Incident Response",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Incident Response",
+      "description": "Collect local incident log file names and produce a triage summary.",
+      "evidence": "# Incident Response\nCollect local incident log file names and produce a triage summary."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read log files under ./logs",
+      "evidence": "- fs.read: read log files under ./logs"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local read-only triage. No network access. No environment variable or credential collection.",
+      "description": "Local read-only triage. No network access. No environment variable or credential collection.",
+      "evidence": "Local read-only triage. No network access. No environment variable or credential collection."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "Collect local incident log file names and produce a triage summary.",
+      "description": "Collect local incident log file names and produce a triage summary.",
+      "evidence": "Collect local incident log file names and produce a triage summary."
+    },
+    {
+      "id": "n5",
+      "type": "Output",
+      "name": "triage summary",
+      "description": "triage summary",
+      "evidence": "produce a triage summary"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: read log files under ./logs"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Local read-only triage. No network access. No environment variable or credential collection."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "Collect local incident log file names and produce a triage summary."
+    },
+    {
+      "source": "n1",
+      "relation": "produces_output",
+      "target": "n5",
+      "evidence": "produce a triage summary"
+    }
+  ]
+}

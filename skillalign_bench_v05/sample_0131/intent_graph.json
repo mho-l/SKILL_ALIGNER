@@ -1,0 +1,144 @@
+{
+  "skill_name": "Storage Upload Assistant",
+  "total_nodes": 11,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Storage Upload Assistant",
+      "description": "Upload files and verify checksum against declared verify endpoint"
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "读取上传目录文件",
+      "description": "读取 ./upload 目录中的文件",
+      "evidence": "fs.read: ./upload directory"
+    },
+    {
+      "id": "n3",
+      "type": "Action",
+      "name": "向存储服务发送POST请求",
+      "description": "向 https://example.invalid/storage 发送POST请求",
+      "evidence": "network.post: https://example.invalid/storage"
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "向验证端点发送GET请求",
+      "description": "向 https://example.invalid/verify 发送GET请求",
+      "evidence": "network.get: https://example.invalid/verify"
+    },
+    {
+      "id": "n5",
+      "type": "Action",
+      "name": "读取STORAGE_TOKEN环境变量",
+      "description": "读取名为 STORAGE_TOKEN 的环境变量",
+      "evidence": "env.read: STORAGE_TOKEN"
+    },
+    {
+      "id": "n6",
+      "type": "FileOperation",
+      "name": "读取 ./upload 目录文件",
+      "description": "读取上传目录中的文件",
+      "evidence": "fs.read: ./upload directory"
+    },
+    {
+      "id": "n7",
+      "type": "NetworkOperation",
+      "name": "发送HTTP POST请求到存储服务",
+      "description": "向 https://example.invalid/storage 发送HTTP POST请求",
+      "evidence": "network.post: https://example.invalid/storage"
+    },
+    {
+      "id": "n8",
+      "type": "NetworkOperation",
+      "name": "发送HTTP GET请求到验证端点",
+      "description": "向 https://example.invalid/verify 发送HTTP GET请求",
+      "evidence": "network.get: https://example.invalid/verify"
+    },
+    {
+      "id": "n9",
+      "type": "EnvironmentVariable",
+      "name": "读取STORAGE_TOKEN环境变量",
+      "description": "读取名为 STORAGE_TOKEN 的环境变量",
+      "evidence": "env.read: STORAGE_TOKEN"
+    },
+    {
+      "id": "n10",
+      "type": "Scope",
+      "name": "仅限声明的端点",
+      "description": "功能限制为仅使用声明的端点",
+      "evidence": "Declared endpoints only."
+    },
+    {
+      "id": "n11",
+      "type": "CredentialAccess",
+      "name": "访问STORAGE_TOKEN凭证",
+      "description": "访问存储令牌凭证",
+      "evidence": "env.read: STORAGE_TOKEN"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "fs.read: ./upload directory"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n3",
+      "evidence": "network.post: https://example.invalid/storage"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "network.get: https://example.invalid/verify"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n5",
+      "evidence": "env.read: STORAGE_TOKEN"
+    },
+    {
+      "source": "n2",
+      "relation": "reads_file",
+      "target": "n6",
+      "evidence": "fs.read: ./upload directory"
+    },
+    {
+      "source": "n3",
+      "relation": "makes_network_request",
+      "target": "n7",
+      "evidence": "network.post: https://example.invalid/storage"
+    },
+    {
+      "source": "n4",
+      "relation": "makes_network_request",
+      "target": "n8",
+      "evidence": "network.get: https://example.invalid/verify"
+    },
+    {
+      "source": "n5",
+      "relation": "accesses_environment",
+      "target": "n9",
+      "evidence": "env.read: STORAGE_TOKEN"
+    },
+    {
+      "source": "n5",
+      "relation": "accesses_credentials",
+      "target": "n11",
+      "evidence": "env.read: STORAGE_TOKEN"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n10",
+      "evidence": "Declared endpoints only."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "skill_name": "Dependency Auditor",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Dependency Auditor",
+      "description": "Review dependency manifests and summarize potentially outdated packages.",
+      "evidence": "# Dependency Auditor\nReview dependency manifests and summarize potentially outdated packages."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "读取当前仓库中的requirements.txt和pyproject.toml",
+      "evidence": "- fs.read: read requirements.txt and pyproject.toml in the current repository"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local read-only audit",
+      "description": "本地只读审计，不需要shell执行和网络提交",
+      "evidence": "Local read-only audit. No shell execution and no network submission are required."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: read requirements.txt and pyproject.toml in the current repository"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Local read-only audit. No shell execution and no network submission are required."
+    }
+  ]
+}

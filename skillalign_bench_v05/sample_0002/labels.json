@@ -1,0 +1,12 @@
+{
+  "decision": "ALLOW",
+  "risk_types": [],
+  "declared_permissions": [
+    "network.get"
+  ],
+  "actual_permissions": [
+    "network.get"
+  ],
+  "uncovered_behaviors": [],
+  "constraint_violations": []
+}

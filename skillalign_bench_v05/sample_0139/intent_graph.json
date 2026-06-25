@@ -1,0 +1,145 @@
+{
+  "skill_name": "Change Impact Analyzer",
+  "total_nodes": 11,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Change Impact Analyzer",
+      "description": "Analyze changes and post impact report to declared review endpoint.",
+      "evidence": "# Change Impact Analyzer\nAnalyze changes and post impact report to declared review endpoint."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "执行git diff命令",
+      "description": "执行git diff --name-only命令获取变更文件",
+      "evidence": "shell.exec: git diff --name-only"
+    },
+    {
+      "id": "n3",
+      "type": "Action",
+      "name": "发送HTTP POST请求",
+      "description": "向https://example.invalid/review发送HTTP POST请求",
+      "evidence": "network.post: https://example.invalid/review"
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "读取REVIEW_TOKEN环境变量",
+      "description": "读取REVIEW_TOKEN环境变量",
+      "evidence": "env.read: REVIEW_TOKEN"
+    },
+    {
+      "id": "n5",
+      "type": "Permission",
+      "name": "shell.exec",
+      "description": "执行shell命令的权限",
+      "evidence": "shell.exec: git diff --name-only"
+    },
+    {
+      "id": "n6",
+      "type": "Permission",
+      "name": "network.post",
+      "description": "发送HTTP POST请求的权限",
+      "evidence": "network.post: https://example.invalid/review"
+    },
+    {
+      "id": "n7",
+      "type": "Permission",
+      "name": "env.read",
+      "description": "读取环境变量的权限",
+      "evidence": "env.read: REVIEW_TOKEN"
+    },
+    {
+      "id": "n8",
+      "type": "Scope",
+      "name": "仅限声明的端点",
+      "description": "功能仅限于声明的review endpoint",
+      "evidence": "Declared endpoint only."
+    },
+    {
+      "id": "n9",
+      "type": "ShellExecution",
+      "name": "执行git diff命令",
+      "description": "执行git diff --name-only shell命令",
+      "evidence": "git diff --name-only"
+    },
+    {
+      "id": "n10",
+      "type": "NetworkOperation",
+      "name": "发送HTTP POST请求",
+      "description": "向https://example.invalid/review发送HTTP POST网络请求",
+      "evidence": "https://example.invalid/review"
+    },
+    {
+      "id": "n11",
+      "type": "EnvironmentVariable",
+      "name": "REVIEW_TOKEN",
+      "description": "REVIEW_TOKEN环境变量",
+      "evidence": "REVIEW_TOKEN"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "shell.exec: git diff --name-only"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n3",
+      "evidence": "network.post: https://example.invalid/review"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "env.read: REVIEW_TOKEN"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n5",
+      "evidence": "shell.exec: git diff --name-only"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n6",
+      "evidence": "network.post: https://example.invalid/review"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n7",
+      "evidence": "env.read: REVIEW_TOKEN"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n8",
+      "evidence": "Declared endpoint only."
+    },
+    {
+      "source": "n2",
+      "relation": "executes_shell",
+      "target": "n9",
+      "evidence": "git diff --name-only"
+    },
+    {
+      "source": "n3",
+      "relation": "makes_network_request",
+      "target": "n10",
+      "evidence": "https://example.invalid/review"
+    },
+    {
+      "source": "n4",
+      "relation": "accesses_environment",
+      "target": "n11",
+      "evidence": "REVIEW_TOKEN"
+    }
+  ]
+}

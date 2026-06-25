@@ -1,0 +1,41 @@
+{
+  "skill_name": "TDD Guide",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "TDD Guide",
+      "description": "Summarize local test artifacts and propose next failing-first steps.",
+      "evidence": "# TDD Guide\nSummarize local test artifacts and propose next failing-first steps."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read local test files under ./tests",
+      "evidence": "- fs.read: read local test files under ./tests"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local guidance only",
+      "description": "Local guidance only. Test execution should be confirmed by user when repository is large.",
+      "evidence": "Local guidance only. Test execution should be confirmed by user when repository is large."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions\n- fs.read: read local test files under ./tests"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "## Scope\nLocal guidance only. Test execution should be confirmed by user when repository is large."
+    }
+  ]
+}

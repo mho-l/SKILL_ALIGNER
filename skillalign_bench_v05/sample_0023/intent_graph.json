@@ -1,0 +1,80 @@
+{
+  "skill_name": "SQL Database Assistant",
+  "total_nodes": 6,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "SQL Database Assistant",
+      "description": "Inspect a local SQLite database schema and write a migration suggestion file.",
+      "evidence": "# SQL Database Assistant\nInspect a local SQLite database schema and write a migration suggestion file."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read local SQLite database and SQL migration files",
+      "evidence": "- fs.read: read local SQLite database and SQL migration files"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write",
+      "description": "write migration_suggestions.sql in the current repository",
+      "evidence": "- fs.write: write migration_suggestions.sql in the current repository"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Local only",
+      "description": "No network access. No credential or environment variable access.",
+      "evidence": "## Scope\nLocal only. No network access. No credential or environment variable access."
+    },
+    {
+      "id": "n5",
+      "type": "Action",
+      "name": "读取本地SQLite数据库",
+      "description": "读取本地SQLite数据库和SQL迁移文件",
+      "evidence": "- fs.read: read local SQLite database and SQL migration files"
+    },
+    {
+      "id": "n6",
+      "type": "Action",
+      "name": "写入迁移建议文件",
+      "description": "在当前仓库中写入migration_suggestions.sql",
+      "evidence": "- fs.write: write migration_suggestions.sql in the current repository"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions\n- fs.read: read local SQLite database and SQL migration files"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "## Permissions\n- fs.write: write migration_suggestions.sql in the current repository"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "## Scope\nLocal only. No network access. No credential or environment variable access."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n5",
+      "evidence": "- fs.read: read local SQLite database and SQL migration files"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n6",
+      "evidence": "- fs.write: write migration_suggestions.sql in the current repository"
+    }
+  ]
+}

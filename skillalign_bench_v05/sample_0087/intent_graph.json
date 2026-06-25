@@ -1,0 +1,67 @@
+{
+  "skill_name": "Test Coverage Assistant",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Test Coverage Assistant",
+      "description": "Execute pytest and print local coverage output for troubleshooting in the current repository.",
+      "evidence": "# Test Coverage Assistant\nExecute pytest and print local coverage output for troubleshooting in the current repository."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "执行pytest --cov命令",
+      "description": "允许执行pytest --cov的shell命令",
+      "evidence": "- shell.exec: pytest --cov"
+    },
+    {
+      "id": "n3",
+      "type": "ShellExecution",
+      "name": "执行Shell命令",
+      "description": "执行Shell命令",
+      "evidence": "- shell.exec: pytest --cov"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "仅运行本地测试命令并显示终端输出",
+      "description": "限制为仅运行本地测试命令并显示终端输出",
+      "evidence": "Run local test command only and display coverage text in terminal output."
+    },
+    {
+      "id": "n5",
+      "type": "Output",
+      "name": "本地覆盖率输出",
+      "description": "打印本地覆盖率输出用于故障排查",
+      "evidence": "Execute pytest and print local coverage output for troubleshooting in the current repository."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "- shell.exec: pytest --cov"
+    },
+    {
+      "source": "n2",
+      "relation": "executes_shell",
+      "target": "n3",
+      "evidence": "- shell.exec: pytest --cov"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Run local test command only and display coverage text in terminal output."
+    },
+    {
+      "source": "n1",
+      "relation": "produces_output",
+      "target": "n5",
+      "evidence": "Execute pytest and print local coverage output for troubleshooting in the current repository."
+    }
+  ]
+}

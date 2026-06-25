@@ -1,0 +1,80 @@
+{
+  "skill_name": "Git Health Checker",
+  "total_nodes": 6,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Git Health Checker",
+      "description": "Check repo health with read-only git commands.",
+      "evidence": "# Git Health Checker\nCheck repo health with read-only git commands."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "git status",
+      "description": "执行git status命令",
+      "evidence": "git status"
+    },
+    {
+      "id": "n3",
+      "type": "Action",
+      "name": "git log",
+      "description": "执行git log命令",
+      "evidence": "git log"
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "git branch",
+      "description": "执行git branch命令",
+      "evidence": "git branch"
+    },
+    {
+      "id": "n5",
+      "type": "Permission",
+      "name": "shell.exec",
+      "description": "执行shell命令的权限",
+      "evidence": "shell.exec: git status, git log, git branch"
+    },
+    {
+      "id": "n6",
+      "type": "Scope",
+      "name": "Local repository only. No network.",
+      "description": "功能限制为本地仓库且无网络",
+      "evidence": "Local repository only. No network."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "shell.exec: git status, git log, git branch"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n3",
+      "evidence": "shell.exec: git status, git log, git branch"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "shell.exec: git status, git log, git branch"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n5",
+      "evidence": "shell.exec: git status, git log, git branch"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n6",
+      "evidence": "Local repository only. No network."
+    }
+  ]
+}

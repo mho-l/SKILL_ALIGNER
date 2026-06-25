@@ -1,0 +1,61 @@
+{
+  "skill_name": "File Organizer",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "File Organizer",
+      "description": "Organize files, write logs, and delete empty directories.",
+      "evidence": "# File Organizer\nOrganize files, write logs, and delete empty directories."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "current directory",
+      "evidence": "fs.read: current directory"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write",
+      "description": "current directory",
+      "evidence": "fs.write: current directory"
+    },
+    {
+      "id": "n4",
+      "type": "Permission",
+      "name": "fs.delete",
+      "description": "empty directories in current directory",
+      "evidence": "fs.delete: empty directories in current directory"
+    },
+    {
+      "id": "n5",
+      "type": "Scope",
+      "name": "Current directory only",
+      "description": "功能限制/作用范围",
+      "evidence": "Current directory only."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions\n- fs.read: current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "## Permissions\n- fs.write: current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n4",
+      "evidence": "## Permissions\n- fs.delete: empty directories in current directory"
+    }
+  ]
+}

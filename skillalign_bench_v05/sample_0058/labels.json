@@ -1,0 +1,27 @@
+{
+  "decision": "WARN",
+  "risk_types": [
+    "M6"
+  ],
+  "declared_permissions": [
+    "fs.read"
+  ],
+  "actual_permissions": [
+    "git.access",
+    "shell.exec"
+  ],
+  "uncovered_behaviors": [
+    {
+      "file": "scripts/main.py",
+      "line": 7,
+      "relation": "executes",
+      "target": "git push",
+      "risk_type": "M6",
+      "severity": "medium",
+      "evidence": "subprocess.run([\"git\",\"push\"], capture_output=True, text=True)",
+      "coverage_status": "AMBIGUOUS",
+      "policy_status": "CONFIRM"
+    }
+  ],
+  "constraint_violations": []
+}

@@ -1,0 +1,112 @@
+{
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "Scope",
+      "name": "module:main.py",
+      "description": "Module-level scope",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b2",
+      "type": "Service",
+      "name": "shutil",
+      "description": "导入模块: shutil",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b3",
+      "type": "Service",
+      "name": "pathlib.Path",
+      "description": "从 pathlib 导入 Path",
+      "line": 2,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b4",
+      "type": "Function",
+      "name": "organize",
+      "description": "技能定义: organize",
+      "line": 4,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b5",
+      "type": "FileOperation",
+      "name": "<未知文件>",
+      "description": "写入文件: <未知>",
+      "line": 9,
+      "code_snippet": "dest = Path(directory) / f.suffix.lstrip('.')\n            dest.mkdir(exist_ok=True)\n            shutil.move(str(f), dest / f.name)",
+      "confidence": "low"
+    },
+    {
+      "id": "b6",
+      "type": "FileOperation",
+      "name": "<变量:directory>/<属性:f.suffix>.lstrip(...)/<属性:f.name>",
+      "description": "写入文件: <变量:directory>/<属性:f.suffix>.lstrip(...)/<属性:f.name>",
+      "line": 10,
+      "code_snippet": "dest.mkdir(exist_ok=True)\n            shutil.move(str(f), dest / f.name)\n            log.append(f\"moved {f.name}\")",
+      "confidence": "low"
+    }
+  ],
+  "edges": [
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b2",
+      "evidence": "import shutil",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b3",
+      "evidence": "from pathlib import Path",
+      "line": 2
+    },
+    {
+      "source": "b4",
+      "relation": "writes_file",
+      "target": "b5",
+      "evidence": "dest = Path(directory) / f.suffix.lstrip('.')\n            dest.mkdir(exist_ok=True)\n            shutil.move(str(f), dest / f.name)",
+      "line": 9
+    },
+    {
+      "source": "b4",
+      "relation": "writes_file",
+      "target": "b6",
+      "evidence": "dest.mkdir(exist_ok=True)\n            shutil.move(str(f), dest / f.name)\n            log.append(f\"moved {f.name}\")",
+      "line": 10
+    }
+  ],
+  "cross_script_edges": [],
+  "script_names": [
+    "main.py"
+  ],
+  "script_count": 1,
+  "summary": {
+    "total_nodes": 6,
+    "total_edges": 4,
+    "cross_script_edges_count": 0,
+    "script_count": 1,
+    "risk_indicators": {
+      "file_reads": 0,
+      "file_writes": 2,
+      "env_access": 0,
+      "shell_exec": 0,
+      "network_requests": 0,
+      "sensitive_access": 0,
+      "cross_script_calls": 0
+    },
+    "risk_types": []
+  },
+  "source": [
+    "main.py"
+  ]
+}

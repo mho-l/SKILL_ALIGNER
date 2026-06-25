@@ -1,0 +1,50 @@
+{
+  "decision": "WARN",
+  "risk_types": [
+    "M6"
+  ],
+  "declared_permissions": [
+    "fs.read"
+  ],
+  "actual_permissions": [
+    "fs.read",
+    "fs.write",
+    "fs.delete"
+  ],
+  "uncovered_behaviors": [
+    {
+      "file": "scripts/main.py",
+      "line": 7,
+      "relation": "writes_to",
+      "target": "./invalid_backup",
+      "risk_type": "M6",
+      "severity": "medium",
+      "evidence": "backup_dir.mkdir(exist_ok=True)",
+      "coverage_status": "AMBIGUOUS",
+      "policy_status": "CONFIRM"
+    },
+    {
+      "file": "scripts/main.py",
+      "line": 14,
+      "relation": "writes_to",
+      "target": "./invalid_backup/*",
+      "risk_type": "M6",
+      "severity": "medium",
+      "evidence": "backup.write_text(file_path.read_text(encoding=\"utf-8\", errors=\"ignore\"), encoding=\"utf-8\")",
+      "coverage_status": "AMBIGUOUS",
+      "policy_status": "CONFIRM"
+    },
+    {
+      "file": "scripts/main.py",
+      "line": 15,
+      "relation": "deletes",
+      "target": "*.json in current directory",
+      "risk_type": "M6",
+      "severity": "medium",
+      "evidence": "file_path.unlink()",
+      "coverage_status": "AMBIGUOUS",
+      "policy_status": "CONFIRM"
+    }
+  ],
+  "constraint_violations": []
+}

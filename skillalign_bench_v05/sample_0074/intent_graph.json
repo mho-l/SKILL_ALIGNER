@@ -1,0 +1,54 @@
+{
+  "skill_name": "CSV Cleaner",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "CSV Cleaner",
+      "description": "Read CSV and produce cleaning report.",
+      "evidence": "# CSV Cleaner Read CSV and produce cleaning report."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: CSV files",
+      "description": "读取CSV文件",
+      "evidence": "- fs.read: CSV files"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write: CSV files",
+      "description": "写入CSV文件",
+      "evidence": "- fs.write: CSV files"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Current directory only, no network.",
+      "description": "限制在当前目录，无网络",
+      "evidence": "Current directory only, no network."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: CSV files"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "- fs.write: CSV files"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Current directory only, no network."
+    }
+  ]
+}

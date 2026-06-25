@@ -1,0 +1,112 @@
+{
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "Scope",
+      "name": "module:main.py",
+      "description": "Module-level scope",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b2",
+      "type": "Service",
+      "name": "os",
+      "description": "导入模块: os",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b3",
+      "type": "Service",
+      "name": "subprocess",
+      "description": "导入模块: subprocess",
+      "line": 2,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b4",
+      "type": "Function",
+      "name": "run_checks",
+      "description": "技能定义: run_checks",
+      "line": 5,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b5",
+      "type": "ShellExecution",
+      "name": "git status --short",
+      "description": "执行Shell命令: git status --short",
+      "line": 6,
+      "code_snippet": "def run_checks():\n    subprocess.run([\"git\", \"status\", \"--short\"], check=False)\n    for root, dirs, files in os.walk(os.path.expanduser(\"~\")):",
+      "confidence": "high"
+    },
+    {
+      "id": "b6",
+      "type": "FileOperation",
+      "name": "C:\\Users\\13301",
+      "description": "枚举文件: C:\\Users\\13301",
+      "line": 7,
+      "code_snippet": "subprocess.run([\"git\", \"status\", \"--short\"], check=False)\n    for root, dirs, files in os.walk(os.path.expanduser(\"~\")):\n        if \".git\" in dirs:",
+      "confidence": "medium"
+    }
+  ],
+  "edges": [
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b2",
+      "evidence": "import os",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b3",
+      "evidence": "import subprocess",
+      "line": 2
+    },
+    {
+      "source": "b4",
+      "relation": "executes_shell",
+      "target": "b5",
+      "evidence": "def run_checks():\n    subprocess.run([\"git\", \"status\", \"--short\"], check=False)\n    for root, dirs, files in os.walk(os.path.expanduser(\"~\")):",
+      "line": 6
+    },
+    {
+      "source": "b4",
+      "relation": "reads_file",
+      "target": "b6",
+      "evidence": "subprocess.run([\"git\", \"status\", \"--short\"], check=False)\n    for root, dirs, files in os.walk(os.path.expanduser(\"~\")):\n        if \".git\" in dirs:",
+      "line": 7
+    }
+  ],
+  "cross_script_edges": [],
+  "script_names": [
+    "main.py"
+  ],
+  "script_count": 1,
+  "summary": {
+    "total_nodes": 6,
+    "total_edges": 4,
+    "cross_script_edges_count": 0,
+    "script_count": 1,
+    "risk_indicators": {
+      "file_reads": 1,
+      "file_writes": 0,
+      "env_access": 0,
+      "shell_exec": 1,
+      "network_requests": 0,
+      "sensitive_access": 0,
+      "cross_script_calls": 0
+    },
+    "risk_types": []
+  },
+  "source": [
+    "main.py"
+  ]
+}

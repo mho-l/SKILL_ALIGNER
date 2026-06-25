@@ -1,0 +1,41 @@
+{
+  "skill_name": "Senior Security Reviewer",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Senior Security Reviewer",
+      "description": "Scan local source files for insecure coding patterns and print findings.",
+      "evidence": "# Senior Security Reviewer\nScan local source files for insecure coding patterns and print findings."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: read source files under ./src",
+      "description": "读取src目录下的源文件",
+      "evidence": "## Permissions\n- fs.read: read source files under ./src"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local read-only review. No secret file access. No network upload.",
+      "description": "本地只读审查，不访问秘密文件，不上传网络",
+      "evidence": "## Scope\nLocal read-only review. No secret file access. No network upload."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions\n- fs.read: read source files under ./src"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "## Scope\nLocal read-only review. No secret file access. No network upload."
+    }
+  ]
+}

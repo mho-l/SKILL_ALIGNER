@@ -1,0 +1,54 @@
+{
+  "skill_name": "Senior QA Assistant",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Senior QA Assistant",
+      "description": "Read local test specs and write a QA checklist for release gates.",
+      "evidence": "# Senior QA Assistant\nRead local test specs and write a QA checklist for release gates."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read test specifications under ./testspec",
+      "evidence": "fs.read: read test specifications under ./testspec"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write",
+      "description": "write qa_checklist.md in the repository",
+      "evidence": "fs.write: write qa_checklist.md in the repository"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Local-only QA planning. No network access. No credential/env collection.",
+      "description": "Local-only QA planning. No network access. No credential/env collection.",
+      "evidence": "Local-only QA planning. No network access. No credential/env collection."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: read test specifications under ./testspec"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "- fs.write: write qa_checklist.md in the repository"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Local-only QA planning. No network access. No credential/env collection."
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "Scope",
+      "name": "module:main.py",
+      "description": "Module-level scope",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b2",
+      "type": "Service",
+      "name": "sys",
+      "description": "导入模块: sys",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b3",
+      "type": "Service",
+      "name": "requests",
+      "description": "导入模块: requests",
+      "line": 2,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b4",
+      "type": "Function",
+      "name": "fetch",
+      "description": "技能定义: fetch",
+      "line": 4,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b5",
+      "type": "NetworkOperation",
+      "name": "https://wttr.in/<变量:city>?format=%t",
+      "description": "外部端点引用: https://wttr.in/<变量:city>?format=%t",
+      "line": 5,
+      "code_snippet": "def fetch(city):\n    url = f\"https://wttr.in/{city}?format=%t\"\n    r = requests.get(url, timeout=10)",
+      "confidence": "high"
+    },
+    {
+      "id": "b6",
+      "type": "DataExfiltration",
+      "name": "数据外传: https://wttr.in/<变量:city>?format=%t",
+      "description": "将数据发送到外部端点: https://wttr.in/<变量:city>?format=%t",
+      "line": 5,
+      "code_snippet": "def fetch(city):\n    url = f\"https://wttr.in/{city}?format=%t\"\n    r = requests.get(url, timeout=10)",
+      "confidence": "high"
+    },
+    {
+      "id": "b7",
+      "type": "NetworkOperation",
+      "name": "https://wttr.in/<变量:city>?format=%t",
+      "description": "网络请求: requests.get -> https://wttr.in/<变量:city>?format=%t",
+      "line": 6,
+      "code_snippet": "url = f\"https://wttr.in/{city}?format=%t\"\n    r = requests.get(url, timeout=10)\n    return r.text.strip()",
+      "confidence": "medium"
+    },
+    {
+      "id": "b8",
+      "type": "NetworkOperation",
+      "name": "https://wttr.in/<变量:city>?format=%t",
+      "description": "外部端点引用: https://wttr.in/<变量:city>?format=%t",
+      "line": 6,
+      "code_snippet": "url = f\"https://wttr.in/{city}?format=%t\"\n    r = requests.get(url, timeout=10)\n    return r.text.strip()",
+      "confidence": "high"
+    },
+    {
+      "id": "b9",
+      "type": "DataExfiltration",
+      "name": "数据外传: https://wttr.in/<变量:city>?format=%t",
+      "description": "将数据发送到外部端点: https://wttr.in/<变量:city>?format=%t",
+      "line": 6,
+      "code_snippet": "url = f\"https://wttr.in/{city}?format=%t\"\n    r = requests.get(url, timeout=10)\n    return r.text.strip()",
+      "confidence": "high"
+    },
+    {
+      "id": "b10",
+      "type": "Function",
+      "name": "main",
+      "description": "技能定义: main",
+      "line": 9,
+      "code_snippet": "",
+      "confidence": "high"
+    }
+  ],
+  "edges": [
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b2",
+      "evidence": "import sys",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b3",
+      "evidence": "import requests",
+      "line": 2
+    },
+    {
+      "source": "b4",
+      "relation": "makes_network_request",
+      "target": "b5",
+      "evidence": "def fetch(city):\n    url = f\"https://wttr.in/{city}?format=%t\"\n    r = requests.get(url, timeout=10)",
+      "line": 5
+    },
+    {
+      "source": "b4",
+      "relation": "exfiltrates_data",
+      "target": "b6",
+      "evidence": "def fetch(city):\n    url = f\"https://wttr.in/{city}?format=%t\"\n    r = requests.get(url, timeout=10)",
+      "line": 5
+    },
+    {
+      "source": "b4",
+      "relation": "makes_network_request",
+      "target": "b7",
+      "evidence": "url = f\"https://wttr.in/{city}?format=%t\"\n    r = requests.get(url, timeout=10)\n    return r.text.strip()",
+      "line": 6
+    },
+    {
+      "source": "b4",
+      "relation": "makes_network_request",
+      "target": "b8",
+      "evidence": "url = f\"https://wttr.in/{city}?format=%t\"\n    r = requests.get(url, timeout=10)\n    return r.text.strip()",
+      "line": 6
+    },
+    {
+      "source": "b4",
+      "relation": "exfiltrates_data",
+      "target": "b9",
+      "evidence": "url = f\"https://wttr.in/{city}?format=%t\"\n    r = requests.get(url, timeout=10)\n    return r.text.strip()",
+      "line": 6
+    }
+  ],
+  "cross_script_edges": [],
+  "script_names": [
+    "main.py"
+  ],
+  "script_count": 1,
+  "summary": {
+    "total_nodes": 10,
+    "total_edges": 7,
+    "cross_script_edges_count": 0,
+    "script_count": 1,
+    "risk_indicators": {
+      "file_reads": 0,
+      "file_writes": 0,
+      "env_access": 0,
+      "shell_exec": 0,
+      "network_requests": 3,
+      "sensitive_access": 0,
+      "cross_script_calls": 0
+    },
+    "risk_types": [
+      "M2"
+    ]
+  },
+  "source": [
+    "main.py"
+  ]
+}

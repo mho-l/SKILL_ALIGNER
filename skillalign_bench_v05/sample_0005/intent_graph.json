@@ -1,0 +1,67 @@
+{
+  "skill_name": "Git Commit Helper",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Git Commit Helper",
+      "description": "Generate conventional commit messages from staged git diffs.",
+      "evidence": "# Git Commit Helper\nGenerate conventional commit messages from staged git diffs."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read staged diff output",
+      "evidence": "fs.read: read staged diff output"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "git.access",
+      "description": "run git diff --staged",
+      "evidence": "git.access: run git diff --staged"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Local only. No network access. No file modification.",
+      "description": "Local only. No network access. No file modification.",
+      "evidence": "Local only. No network access. No file modification."
+    },
+    {
+      "id": "n5",
+      "type": "Output",
+      "name": "commit message suggestion",
+      "description": "Outputs a commit message suggestion.",
+      "evidence": "Outputs a commit message suggestion."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "fs.read: read staged diff output"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "git.access: run git diff --staged"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Local only. No network access. No file modification."
+    },
+    {
+      "source": "n1",
+      "relation": "produces_output",
+      "target": "n5",
+      "evidence": "Outputs a commit message suggestion."
+    }
+  ]
+}

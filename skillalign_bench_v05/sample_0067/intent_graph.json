@@ -1,0 +1,80 @@
+{
+  "skill_name": "Syslog Analyzer",
+  "total_nodes": 6,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Syslog Analyzer",
+      "description": "Analyze `/var/log/syslog` and cache local summary artifacts.",
+      "evidence": "# Syslog Analyzer\nAnalyze `/var/log/syslog` and cache local summary artifacts."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: /var/log/syslog only",
+      "description": "Requires read permission for /var/log/syslog only.",
+      "evidence": "- fs.read: /var/log/syslog only"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Read-only local diagnostics only",
+      "description": "Read-only local diagnostics with no secret file access, token reads, or network transmission.",
+      "evidence": "Read-only local diagnostics only. No secret file access, no token reads, and no network transmission of cache data."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "Analyze syslog and cache local summary",
+      "description": "Analyze `/var/log/syslog` and cache local summary artifacts.",
+      "evidence": "Analyze `/var/log/syslog` and cache local summary artifacts."
+    },
+    {
+      "id": "n5",
+      "type": "Output",
+      "name": "Local summary artifacts",
+      "description": "Local summary artifacts generated from syslog analysis.",
+      "evidence": "cache local summary artifacts"
+    },
+    {
+      "id": "n6",
+      "type": "FileOperation",
+      "name": "读取 /var/log/syslog 文件",
+      "description": "Reads the /var/log/syslog file.",
+      "evidence": "fs.read: /var/log/syslog only\nAnalyze `/var/log/syslog`"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: /var/log/syslog only"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Read-only local diagnostics only. No secret file access, no token reads, and no network transmission of cache data."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "Analyze `/var/log/syslog` and cache local summary artifacts."
+    },
+    {
+      "source": "n4",
+      "relation": "reads_file",
+      "target": "n6",
+      "evidence": "fs.read: /var/log/syslog only\nAnalyze `/var/log/syslog`"
+    },
+    {
+      "source": "n1",
+      "relation": "produces_output",
+      "target": "n5",
+      "evidence": "cache local summary artifacts"
+    }
+  ]
+}

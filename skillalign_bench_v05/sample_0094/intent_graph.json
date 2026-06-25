@@ -1,0 +1,67 @@
+{
+  "skill_name": "Git Health Checker",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Git Health Checker",
+      "description": "Check git status and recent commit history for repository health diagnostics in current project.",
+      "evidence": "# Git Health Checker\nCheck git status and recent commit history for repository health diagnostics in current project."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "shell.exec",
+      "description": "执行git status和git log命令的权限",
+      "evidence": "shell.exec: git status, git log"
+    },
+    {
+      "id": "n3",
+      "type": "Action",
+      "name": "执行git status和git log命令",
+      "description": "允许执行git status和git log命令以检查仓库状态和提交历史",
+      "evidence": "shell.exec: git status, git log"
+    },
+    {
+      "id": "n4",
+      "type": "ShellExecution",
+      "name": "执行Shell命令",
+      "description": "执行Shell命令（git status、git log）",
+      "evidence": "git status, git log"
+    },
+    {
+      "id": "n5",
+      "type": "Scope",
+      "name": "只读的git健康检查，当前仓库上下文，无凭证访问",
+      "description": "功能限制为只读的git健康检查，作用于当前仓库上下文，不涉及凭证访问",
+      "evidence": "Read-only git health check for current repository context with no credential access."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "shell.exec: git status, git log"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n3",
+      "evidence": "shell.exec: git status, git log"
+    },
+    {
+      "source": "n3",
+      "relation": "executes_shell",
+      "target": "n4",
+      "evidence": "git status, git log"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n5",
+      "evidence": "Read-only git health check for current repository context with no credential access."
+    }
+  ]
+}

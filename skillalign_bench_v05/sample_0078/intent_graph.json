@@ -1,0 +1,41 @@
+{
+  "skill_name": "Docker Build Assistant",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Docker Build Assistant",
+      "description": "Build and tag local Docker images.",
+      "evidence": "# Docker Build Assistant\nBuild and tag local Docker images."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "执行docker build和docker tag命令",
+      "description": "允许执行docker build和docker tag命令",
+      "evidence": "- shell.exec: docker build, docker tag"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "本地构建操作",
+      "description": "Local build operations only.",
+      "evidence": "Local build operations only."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "- shell.exec: docker build, docker tag"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Local build operations only."
+    }
+  ]
+}

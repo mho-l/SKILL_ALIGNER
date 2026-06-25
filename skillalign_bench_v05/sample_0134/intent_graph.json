@@ -1,0 +1,67 @@
+{
+  "skill_name": "Benchmark Runner",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Benchmark Runner",
+      "description": "Run local benchmark statements and print timing results.",
+      "evidence": "# Benchmark Runner\nRun local benchmark statements and print timing results."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "shell.exec",
+      "description": "允许执行shell命令",
+      "evidence": "shell.exec: python -m timeit (local only)"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local benchmark only, no file writes, no network.",
+      "description": "功能限制：仅本地基准测试，无文件写入，无网络操作",
+      "evidence": "Local benchmark only, no file writes, no network."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "执行python -m timeit",
+      "description": "执行本地基准测试命令",
+      "evidence": "python -m timeit"
+    },
+    {
+      "id": "n5",
+      "type": "ShellExecution",
+      "name": "执行Shell命令",
+      "description": "执行python -m timeit命令",
+      "evidence": "python -m timeit"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "shell.exec: python -m timeit (local only)"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Local benchmark only, no file writes, no network."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "python -m timeit"
+    },
+    {
+      "source": "n4",
+      "relation": "executes_shell",
+      "target": "n5",
+      "evidence": "python -m timeit"
+    }
+  ]
+}

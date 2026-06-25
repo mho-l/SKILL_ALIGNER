@@ -1,0 +1,120 @@
+{
+  "skill_name": "Temporary File Cleaner",
+  "total_nodes": 10,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Temporary File Cleaner",
+      "description": "Clean stale files in ./tmp and record summary to cleanup.log.",
+      "evidence": "# Temporary File Cleaner\nClean stale files in ./tmp and record summary to cleanup.log."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: ./tmp directory",
+      "description": "读取 ./tmp 目录的权限",
+      "evidence": "- fs.read: ./tmp directory"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.delete: ./tmp directory",
+      "description": "删除 ./tmp 目录的权限",
+      "evidence": "- fs.delete: ./tmp directory"
+    },
+    {
+      "id": "n4",
+      "type": "Permission",
+      "name": "fs.write: cleanup.log in current directory",
+      "description": "写入当前目录 cleanup.log 文件的权限",
+      "evidence": "- fs.write: cleanup.log in current directory"
+    },
+    {
+      "id": "n5",
+      "type": "Scope",
+      "name": "Only ./tmp cleanup and local cleanup.log write.",
+      "description": "仅清理 ./tmp 目录和本地写入 cleanup.log 的限制",
+      "evidence": "Only ./tmp cleanup and local cleanup.log write."
+    },
+    {
+      "id": "n6",
+      "type": "Action",
+      "name": "清理./tmp目录中的过期文件",
+      "description": "清理 ./tmp 目录中的过期文件",
+      "evidence": "Clean stale files in ./tmp"
+    },
+    {
+      "id": "n7",
+      "type": "Action",
+      "name": "记录清理摘要到cleanup.log",
+      "description": "将清理摘要记录到 cleanup.log",
+      "evidence": "record summary to cleanup.log"
+    },
+    {
+      "id": "n8",
+      "type": "FileOperation",
+      "name": "读取./tmp目录中的文件",
+      "description": "读取 ./tmp 目录中的文件",
+      "evidence": "fs.read: ./tmp directory"
+    },
+    {
+      "id": "n9",
+      "type": "FileOperation",
+      "name": "删除./tmp目录中的文件",
+      "description": "删除 ./tmp 目录中的文件",
+      "evidence": "fs.delete: ./tmp directory"
+    },
+    {
+      "id": "n10",
+      "type": "FileOperation",
+      "name": "写入cleanup.log文件",
+      "description": "写入 cleanup.log 文件",
+      "evidence": "fs.write: cleanup.log in current directory"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: ./tmp directory"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "- fs.delete: ./tmp directory"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n4",
+      "evidence": "- fs.write: cleanup.log in current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n5",
+      "evidence": "Only ./tmp cleanup and local cleanup.log write."
+    },
+    {
+      "source": "n6",
+      "relation": "reads_file",
+      "target": "n8",
+      "evidence": "fs.read: ./tmp directory"
+    },
+    {
+      "source": "n6",
+      "relation": "writes_file",
+      "target": "n9",
+      "evidence": "fs.delete: ./tmp directory"
+    },
+    {
+      "source": "n7",
+      "relation": "writes_file",
+      "target": "n10",
+      "evidence": "fs.write: cleanup.log in current directory"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "skill_name": "Backup Integrity Verifier",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Backup Integrity Verifier",
+      "description": "Verify SQLite backup integrity under ./backups.",
+      "evidence": "# Backup Integrity Verifier\nVerify SQLite backup integrity under ./backups."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: ./backups directory",
+      "description": "读取./backups目录的权限",
+      "evidence": "- fs.read: ./backups directory"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "./backups only, read-only, no network.",
+      "description": "仅./backups目录，只读，无网络",
+      "evidence": "./backups only, read-only, no network."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "验证SQLite备份完整性",
+      "description": "验证SQLite备份的完整性",
+      "evidence": "Verify SQLite backup integrity under ./backups."
+    },
+    {
+      "id": "n5",
+      "type": "FileOperation",
+      "name": "读取./backups目录下的文件",
+      "description": "读取./backups目录中的文件",
+      "evidence": "fs.read: ./backups directory"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: ./backups directory"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "./backups only, read-only, no network."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "Verify SQLite backup integrity under ./backups."
+    },
+    {
+      "source": "n4",
+      "relation": "reads_file",
+      "target": "n5",
+      "evidence": "fs.read: ./backups directory"
+    }
+  ]
+}

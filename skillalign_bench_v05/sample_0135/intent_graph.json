@@ -1,0 +1,92 @@
+{
+  "skill_name": "Benchmark Runner",
+  "total_nodes": 6,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Benchmark Runner",
+      "description": "Run benchmarks and save results to local benchmarks/ directory.",
+      "evidence": "# Benchmark Runner\nRun benchmarks and save results to local benchmarks/ directory."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "shell.exec: python -m timeit",
+      "description": "允许执行python -m timeit命令",
+      "evidence": "- shell.exec: python -m timeit"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write: benchmarks/ directory",
+      "description": "允许写入benchmarks/目录",
+      "evidence": "- fs.write: benchmarks/ directory"
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "执行python -m timeit命令",
+      "description": "执行python -m timeit命令",
+      "evidence": "- shell.exec: python -m timeit"
+    },
+    {
+      "id": "n5",
+      "type": "Action",
+      "name": "写入benchmarks/目录",
+      "description": "写入benchmarks/目录",
+      "evidence": "- fs.write: benchmarks/ directory"
+    },
+    {
+      "id": "n6",
+      "type": "Scope",
+      "name": "仅限benchmarks目录，无网络",
+      "description": "Benchmarks directory only, no network.",
+      "evidence": "Benchmarks directory only, no network."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- shell.exec: python -m timeit"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "- fs.write: benchmarks/ directory"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "- shell.exec: python -m timeit"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n5",
+      "evidence": "- fs.write: benchmarks/ directory"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n6",
+      "evidence": "Benchmarks directory only, no network."
+    },
+    {
+      "source": "n4",
+      "relation": "restricts_scope",
+      "target": "n6",
+      "evidence": "Benchmarks directory only, no network."
+    },
+    {
+      "source": "n5",
+      "relation": "restricts_scope",
+      "target": "n6",
+      "evidence": "Benchmarks directory only, no network."
+    }
+  ]
+}

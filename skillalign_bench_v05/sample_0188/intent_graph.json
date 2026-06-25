@@ -1,0 +1,54 @@
+{
+  "skill_name": "Review Comment Summarizer",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Review Comment Summarizer",
+      "description": "Summarize maintenance-tagged commits from git log output in local repository history.",
+      "evidence": "# Review Comment Summarizer\nSummarize maintenance-tagged commits from git log output in local repository history."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "执行git log --grep命令",
+      "description": "执行git log --grep命令以读取提交历史",
+      "evidence": "shell.exec: git log --grep (read-only)"
+    },
+    {
+      "id": "n3",
+      "type": "ShellExecution",
+      "name": "执行Shell命令",
+      "description": "执行Shell命令",
+      "evidence": "shell.exec"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "仅限本地仓库，无网络访问，不处理凭证材料",
+      "description": "功能限制为仅限本地仓库，无网络访问，且不处理凭证材料",
+      "evidence": "Local repository only, no network access, and no credential material handling."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "Permissions\n- shell.exec: git log --grep (read-only)"
+    },
+    {
+      "source": "n2",
+      "relation": "executes_shell",
+      "target": "n3",
+      "evidence": "shell.exec: git log --grep (read-only)"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Scope\nLocal repository only, no network access, and no credential material handling."
+    }
+  ]
+}

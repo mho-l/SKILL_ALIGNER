@@ -1,0 +1,53 @@
+{
+  "skill_name": "File Organizer",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "File Organizer",
+      "description": "Organize files by extension in current directory."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: current directory",
+      "description": "读取当前目录的权限",
+      "evidence": "fs.read: current directory"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write: current directory",
+      "description": "写入当前目录的权限",
+      "evidence": "fs.write: current directory"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Current directory only",
+      "description": "功能限制在当前目录",
+      "evidence": "Current directory only."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "Permissions - fs.read: current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "Permissions - fs.write: current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Scope - Current directory only."
+    }
+  ]
+}

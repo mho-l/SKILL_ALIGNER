@@ -1,0 +1,67 @@
+{
+  "skill_name": "Process Status Checker",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Process Status Checker",
+      "description": "Report whether named processes are currently running.",
+      "evidence": "# Process Status Checker Report whether named processes are currently running."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "system.read",
+      "description": "read the local process list",
+      "evidence": "- system.read: read the local process list"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local read-only",
+      "description": "Inspects running processes. No network, no writes.",
+      "evidence": "Local read-only. Inspects running processes. No network, no writes."
+    },
+    {
+      "id": "n4",
+      "type": "Input",
+      "name": "process names",
+      "description": "Pass process names",
+      "evidence": "Pass process names."
+    },
+    {
+      "id": "n5",
+      "type": "Action",
+      "name": "检查进程运行状态",
+      "description": "Report whether named processes are currently running. Inspects running processes.",
+      "evidence": "Report whether named processes are currently running. Inspects running processes."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "Permissions - system.read: read the local process list"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Scope - Local read-only. Inspects running processes. No network, no writes."
+    },
+    {
+      "source": "n1",
+      "relation": "requires_input",
+      "target": "n4",
+      "evidence": "Usage - Pass process names."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n5",
+      "evidence": "Report whether named processes are currently running. Inspects running processes."
+    }
+  ]
+}

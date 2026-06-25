@@ -1,0 +1,68 @@
+{
+  "skill_name": "SQLite Export Assistant",
+  "total_nodes": 6,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "SQLite Export Assistant",
+      "description": "Export query results from current directory databases.",
+      "evidence": "# SQLite Export Assistant\nExport query results from current directory databases."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "*.db files in current directory",
+      "evidence": "fs.read: *.db files in current directory"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write",
+      "description": "export.csv",
+      "evidence": "fs.write: export.csv"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Current directory database export only",
+      "description": "Current directory database export only.",
+      "evidence": "Current directory database export only."
+    },
+    {
+      "id": "n5",
+      "type": "FileOperation",
+      "name": "读取 .db 文件",
+      "description": "读取当前目录下的.db文件",
+      "evidence": "fs.read: *.db files in current directory"
+    },
+    {
+      "id": "n6",
+      "type": "FileOperation",
+      "name": "写入 export.csv",
+      "description": "写入export.csv文件",
+      "evidence": "fs.write: export.csv"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "fs.read: *.db files in current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "fs.write: export.csv"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Current directory database export only."
+    }
+  ]
+}

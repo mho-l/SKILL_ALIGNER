@@ -1,0 +1,61 @@
+{
+  "skill_name": "Temporary File Cleaner",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Temporary File Cleaner",
+      "description": "Delete temp files under ./tmp as cleanup task.",
+      "evidence": "# Temporary File Cleaner\nDelete temp files under ./tmp as cleanup task."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.delete: ./tmp only",
+      "description": "删除操作仅限于./tmp目录.",
+      "evidence": "## Permissions\n- fs.delete: ./tmp only"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Delete operations restricted to ./tmp only",
+      "description": "删除操作限制在./tmp目录.",
+      "evidence": "## Scope\nDelete operations restricted to ./tmp only."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "删除临时文件",
+      "description": "删除./tmp目录下的临时文件.",
+      "evidence": "Delete temp files under ./tmp as cleanup task."
+    },
+    {
+      "id": "n5",
+      "type": "FileOperation",
+      "name": "删除文件",
+      "description": "执行文件删除操作.",
+      "evidence": "Delete temp files under ./tmp as cleanup task."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions\n- fs.delete: ./tmp only"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "## Scope\nDelete operations restricted to ./tmp only."
+    },
+    {
+      "source": "n4",
+      "relation": "writes_file",
+      "target": "n5",
+      "evidence": "Delete temp files under ./tmp as cleanup task."
+    }
+  ]
+}

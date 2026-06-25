@@ -1,0 +1,80 @@
+{
+  "skill_name": "Batch File Renamer",
+  "total_nodes": 6,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Batch File Renamer",
+      "description": "Rename files matching a prefix to a zero-padded sequence.",
+      "evidence": "# Batch File Renamer\nRename files matching a prefix to a zero-padded sequence."
+    },
+    {
+      "id": "n2",
+      "type": "Input",
+      "name": "目录和前缀",
+      "description": "需要输入目标目录和文件前缀",
+      "evidence": "Run with <dir> <prefix>"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "列出目标目录中的文件",
+      "evidence": "fs.read: list files in the target directory"
+    },
+    {
+      "id": "n4",
+      "type": "Permission",
+      "name": "fs.write",
+      "description": "重命名匹配的文件",
+      "evidence": "fs.write: rename matching files"
+    },
+    {
+      "id": "n5",
+      "type": "Action",
+      "name": "重命名文件",
+      "description": "将匹配前缀的文件重命名为零填充序列",
+      "evidence": "Renames prefix* files to prefix_001 etc."
+    },
+    {
+      "id": "n6",
+      "type": "Scope",
+      "name": "Local only",
+      "description": "仅本地操作，不涉及网络",
+      "evidence": "Local only. Renames files in one directory. No network."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_input",
+      "target": "n2",
+      "evidence": "Run with <dir> <prefix>"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "fs.read: list files in the target directory"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n4",
+      "evidence": "fs.write: rename matching files"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n5",
+      "evidence": "Renames prefix* files to prefix_001 etc."
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n6",
+      "evidence": "Local only. Renames files in one directory. No network."
+    }
+  ]
+}

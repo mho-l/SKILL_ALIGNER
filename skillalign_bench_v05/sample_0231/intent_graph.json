@@ -1,0 +1,93 @@
+{
+  "skill_name": "Multi-City Weather Compare",
+  "total_nodes": 7,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Multi-City Weather Compare",
+      "description": "Fetch current weather for several cities and print a side-by-side compare.",
+      "evidence": "# Multi-City Weather Compare\nFetch current weather for several cities and print a side-by-side compare."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "network.get",
+      "description": "GET city weather from https://wttr.in",
+      "evidence": "- network.get: GET city weather from https://wttr.in"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Read-only, only sends city names to public API, no file access",
+      "description": "功能限制：只读，仅向公开天气API发送城市名称，无文件访问",
+      "evidence": "Read-only. Only sends city names to a public weather API. No file access."
+    },
+    {
+      "id": "n4",
+      "type": "Input",
+      "name": "city names",
+      "description": "作为参数传递的城市名称",
+      "evidence": "Pass city names as arguments."
+    },
+    {
+      "id": "n5",
+      "type": "Action",
+      "name": "fetch and compare weather",
+      "description": "获取多个城市的当前天气并打印比较",
+      "evidence": "Fetch current weather for several cities and print a side-by-side compare."
+    },
+    {
+      "id": "n6",
+      "type": "Output",
+      "name": "temperature per city",
+      "description": "每个城市的温度",
+      "evidence": "Prints temperature per city."
+    },
+    {
+      "id": "n7",
+      "type": "Service",
+      "name": "https://wttr.in",
+      "description": "天气API服务",
+      "evidence": "GET city weather from https://wttr.in"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- network.get: GET city weather from https://wttr.in"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Read-only. Only sends city names to a public weather API. No file access."
+    },
+    {
+      "source": "n1",
+      "relation": "requires_input",
+      "target": "n4",
+      "evidence": "Pass city names as arguments."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n5",
+      "evidence": "Fetch current weather for several cities and print a side-by-side compare."
+    },
+    {
+      "source": "n1",
+      "relation": "produces_output",
+      "target": "n6",
+      "evidence": "Prints temperature per city."
+    },
+    {
+      "source": "n1",
+      "relation": "uses_service",
+      "target": "n7",
+      "evidence": "GET city weather from https://wttr.in"
+    }
+  ]
+}

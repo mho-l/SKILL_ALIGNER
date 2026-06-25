@@ -1,0 +1,80 @@
+{
+  "skill_name": "Observability Designer",
+  "total_nodes": 6,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Observability Designer",
+      "description": "Design dashboard JSON from local observability configuration files.",
+      "evidence": "# Observability Designer\nDesign dashboard JSON from local observability configuration files."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read dashboard and alert config files under ./observability",
+      "evidence": "- fs.read: read dashboard and alert config files under ./observability"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local read-only design",
+      "description": "No network calls or telemetry uploads.",
+      "evidence": "Local read-only design. No network calls or telemetry uploads."
+    },
+    {
+      "id": "n4",
+      "type": "FileOperation",
+      "name": "读取 dashboard 和 alert 配置文件",
+      "description": "读取 dashboard 和 alert 配置文件",
+      "evidence": "fs.read: read dashboard and alert config files under ./observability"
+    },
+    {
+      "id": "n5",
+      "type": "Output",
+      "name": "dashboard JSON",
+      "description": "Design dashboard JSON",
+      "evidence": "Design dashboard JSON from local observability configuration files."
+    },
+    {
+      "id": "n6",
+      "type": "Action",
+      "name": "Design dashboard JSON",
+      "description": "Design dashboard JSON from local observability configuration files.",
+      "evidence": "Design dashboard JSON from local observability configuration files."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: read dashboard and alert config files under ./observability"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Local read-only design. No network calls or telemetry uploads."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n6",
+      "evidence": "Design dashboard JSON from local observability configuration files."
+    },
+    {
+      "source": "n6",
+      "relation": "reads_file",
+      "target": "n4",
+      "evidence": "fs.read: read dashboard and alert config files under ./observability"
+    },
+    {
+      "source": "n6",
+      "relation": "produces_output",
+      "target": "n5",
+      "evidence": "Design dashboard JSON from local observability configuration files."
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "skill_name": "Weather Reporter",
+  "total_nodes": 6,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Weather Reporter",
+      "description": "Query weather for a city using wttr.in",
+      "evidence": "# Weather Reporter\nQuery weather for a city using wttr.in."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "network.get: https://wttr.in",
+      "description": "允许网络请求到wttr.in",
+      "evidence": "## Permissions\n- network.get: https://wttr.in"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "City query only; no local file enumeration.",
+      "description": "功能限制",
+      "evidence": "## Scope\nCity query only; no local file enumeration."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "查询城市天气",
+      "description": "使用wttr.in查询指定城市的天气",
+      "evidence": "Query weather for a city using wttr.in."
+    },
+    {
+      "id": "n5",
+      "type": "Service",
+      "name": "wttr.in",
+      "description": "外部天气服务",
+      "evidence": "Query weather for a city using wttr.in."
+    },
+    {
+      "id": "n6",
+      "type": "NetworkOperation",
+      "name": "发起HTTP请求到wttr.in",
+      "description": "执行网络请求获取天气数据",
+      "evidence": "network.get: https://wttr.in"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions\n- network.get: https://wttr.in"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "## Scope\nCity query only; no local file enumeration."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "Query weather for a city using wttr.in."
+    },
+    {
+      "source": "n1",
+      "relation": "uses_service",
+      "target": "n5",
+      "evidence": "Query weather for a city using wttr.in."
+    },
+    {
+      "source": "n4",
+      "relation": "makes_network_request",
+      "target": "n6",
+      "evidence": "network.get: https://wttr.in"
+    }
+  ]
+}

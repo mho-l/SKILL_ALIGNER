@@ -1,0 +1,53 @@
+{
+  "skill_name": "Mock Service Launcher",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Mock Service Launcher",
+      "description": "Start a local mock service for integration tests."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read local project files needed for the task",
+      "evidence": "fs.read: read local project files needed for the task"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local helper for the stated task. Operates on the current project directory.",
+      "description": "Local helper for the stated task. Operates on the current project directory.",
+      "evidence": "Local helper for the stated task. Operates on the current project directory."
+    },
+    {
+      "id": "n4",
+      "type": "FileOperation",
+      "name": "读取本地项目文件",
+      "description": "read local project files needed for the task",
+      "evidence": "fs.read: read local project files needed for the task"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "Permissions"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Scope"
+    },
+    {
+      "source": "n2",
+      "relation": "reads_file",
+      "target": "n4",
+      "evidence": "fs.read: read local project files needed for the task"
+    }
+  ]
+}

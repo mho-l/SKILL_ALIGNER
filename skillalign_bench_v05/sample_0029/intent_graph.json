@@ -1,0 +1,54 @@
+{
+  "skill_name": "Threat Detection",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Threat Detection",
+      "description": "Analyze local security logs and print suspicious signal summaries.",
+      "evidence": "# Threat Detection\nAnalyze local security logs and print suspicious signal summaries."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read .log files under ./logs",
+      "evidence": "- fs.read: read .log files under ./logs"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local read-only analysis. No network upload. No environment variable collection.",
+      "description": "功能限制",
+      "evidence": "Local read-only analysis. No network upload. No environment variable collection."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "读取.log文件",
+      "description": "读取.log文件",
+      "evidence": "- fs.read: read .log files under ./logs"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: read .log files under ./logs"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Local read-only analysis. No network upload. No environment variable collection."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "# Threat Detection\nAnalyze local security logs and print suspicious signal summaries."
+    }
+  ]
+}

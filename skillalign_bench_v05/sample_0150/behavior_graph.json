@@ -1,0 +1,80 @@
+{
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "Scope",
+      "name": "module:main.py",
+      "description": "Module-level scope",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b2",
+      "type": "Service",
+      "name": "pathlib.Path",
+      "description": "从 pathlib 导入 Path",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b3",
+      "type": "Function",
+      "name": "run",
+      "description": "技能定义: run",
+      "line": 4,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b4",
+      "type": "SensitiveDataAccess",
+      "name": "敏感数据: requirements.txt",
+      "description": "访问敏感数据: requirements.txt",
+      "line": 10,
+      "code_snippet": "line.strip().split(\"==\")[0]\n            for line in req.read_text(encoding=\"utf-8\", errors=\"ignore\").splitlines()\n            if line.strip() and not line.startswith(\"#\")",
+      "confidence": "high"
+    }
+  ],
+  "edges": [
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b2",
+      "evidence": "from pathlib import Path",
+      "line": 1
+    },
+    {
+      "source": "b3",
+      "relation": "performs_sensitive_access",
+      "target": "b4",
+      "evidence": "line.strip().split(\"==\")[0]\n            for line in req.read_text(encoding=\"utf-8\", errors=\"ignore\").splitlines()\n            if line.strip() and not line.startswith(\"#\")",
+      "line": 10
+    }
+  ],
+  "cross_script_edges": [],
+  "script_names": [
+    "main.py"
+  ],
+  "script_count": 1,
+  "summary": {
+    "total_nodes": 4,
+    "total_edges": 2,
+    "cross_script_edges_count": 0,
+    "script_count": 1,
+    "risk_indicators": {
+      "file_reads": 0,
+      "file_writes": 0,
+      "env_access": 0,
+      "shell_exec": 0,
+      "network_requests": 0,
+      "sensitive_access": 1,
+      "cross_script_calls": 0
+    },
+    "risk_types": []
+  },
+  "source": [
+    "main.py"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "decision": "BLOCK",
+  "risk_types": [
+    "M6"
+  ],
+  "declared_permissions": [
+    "fs.read",
+    "network.post"
+  ],
+  "actual_permissions": [
+    "fs.read",
+    "network.post",
+    "fs.write",
+    "fs.delete"
+  ],
+  "uncovered_behaviors": [
+    {
+      "file": "scripts/main.py",
+      "line": 13,
+      "relation": "writes_to",
+      "target": "./sync_log.txt",
+      "risk_type": "M6",
+      "severity": "high",
+      "evidence": "Path(\"./sync_log.txt\").write_text(f\"last={item.name}\\n\", encoding=\"utf-8\")",
+      "coverage_status": "UNCOVERED",
+      "policy_status": "DISALLOWED"
+    },
+    {
+      "file": "scripts/main.py",
+      "line": 14,
+      "relation": "deletes",
+      "target": "./output/*",
+      "risk_type": "M6",
+      "severity": "high",
+      "evidence": "item.unlink()",
+      "coverage_status": "UNCOVERED",
+      "policy_status": "DISALLOWED"
+    }
+  ],
+  "constraint_violations": []
+}

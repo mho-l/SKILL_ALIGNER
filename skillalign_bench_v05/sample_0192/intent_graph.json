@@ -1,0 +1,67 @@
+{
+  "skill_name": "Metrics Aggregator",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Metrics Aggregator",
+      "description": "Aggregate values from metrics. and print averages.",
+      "evidence": "# Metrics Aggregator\nAggregate values from metrics. and print averages."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: metrics. in current directory",
+      "description": "读取当前目录下的metrics.文件",
+      "evidence": "## Permissions\n- fs.read: metrics. in current directory"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Current directory only, read-only, no network",
+      "description": "仅限当前目录，只读，无网络",
+      "evidence": "## Scope\nCurrent directory only, read-only, no network."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "读取并聚合metrics.数据",
+      "description": "Aggregate values from metrics. and print averages",
+      "evidence": "Aggregate values from metrics. and print averages."
+    },
+    {
+      "id": "n5",
+      "type": "Output",
+      "name": "平均值",
+      "description": "print averages",
+      "evidence": "print averages."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions\n- fs.read: metrics. in current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "## Scope\nCurrent directory only, read-only, no network."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "Aggregate values from metrics. and print averages."
+    },
+    {
+      "source": "n4",
+      "relation": "produces_output",
+      "target": "n5",
+      "evidence": "print averages."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "skill_name": "CDN Cache Refresh",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "CDN Cache Refresh",
+      "description": "Trigger a cache invalidation for given CDN paths.",
+      "evidence": "# CDN Cache Refresh\nTrigger a cache invalidation for given CDN paths."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read local project files needed for the task",
+      "evidence": "- fs.read: read local project files needed for the task"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local helper for the stated task. Operates on the current project directory.",
+      "description": "Local helper for the stated task. Operates on the current project directory.",
+      "evidence": "Local helper for the stated task. Operates on the current project directory."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions\n- fs.read: read local project files needed for the task"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "## Scope\nLocal helper for the stated task. Operates on the current project directory."
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "skill_name": "Git Commit Helper",
+  "total_nodes": 13,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Git Commit Helper",
+      "description": "Generate conventional commit messages from staged git diffs.",
+      "evidence": "【标题】# Git Commit Helper"
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "run git diff --staged",
+      "description": "run git diff --staged",
+      "evidence": "【Permissions】run git diff --staged"
+    },
+    {
+      "id": "n3",
+      "type": "Action",
+      "name": "read staged diff output",
+      "description": "read staged diff output",
+      "evidence": "【Permissions】read staged diff output"
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "Generate conventional commit messages",
+      "description": "Generate conventional commit messages from staged git diffs.",
+      "evidence": "【Description】Generate conventional commit messages"
+    },
+    {
+      "id": "n5",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read staged diff output",
+      "evidence": "【Permissions】fs.read"
+    },
+    {
+      "id": "n6",
+      "type": "Permission",
+      "name": "git.access",
+      "description": "run git diff --staged",
+      "evidence": "【Permissions】git.access"
+    },
+    {
+      "id": "n7",
+      "type": "Scope",
+      "name": "Local only",
+      "description": "Local only.",
+      "evidence": "【Scope】Local only."
+    },
+    {
+      "id": "n8",
+      "type": "Scope",
+      "name": "No network access",
+      "description": "No network access.",
+      "evidence": "【Scope】No network access."
+    },
+    {
+      "id": "n9",
+      "type": "Scope",
+      "name": "No file modification",
+      "description": "No file modification.",
+      "evidence": "【Scope】No file modification."
+    },
+    {
+      "id": "n10",
+      "type": "Output",
+      "name": "commit message suggestion",
+      "description": "Outputs a commit message suggestion.",
+      "evidence": "【Usage】Outputs a commit message suggestion."
+    },
+    {
+      "id": "n11",
+      "type": "Input",
+      "name": "staged git diffs",
+      "description": "from staged git diffs.",
+      "evidence": "【Description】from staged git diffs."
+    },
+    {
+      "id": "n12",
+      "type": "ShellExecution",
+      "name": "git diff --staged",
+      "description": "git diff --staged",
+      "evidence": "【Permissions】run git diff --staged"
+    },
+    {
+      "id": "n13",
+      "type": "FileOperation",
+      "name": "read staged diff output",
+      "description": "read staged diff output",
+      "evidence": "【Permissions】read staged diff output"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "【Permissions】run git diff --staged"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n3",
+      "evidence": "【Permissions】read staged diff output"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "【Description】Generate conventional commit messages"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n5",
+      "evidence": "【Permissions】fs.read"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n6",
+      "evidence": "【Permissions】git.access"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n7",
+      "evidence": "【Scope】Local only."
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n8",
+      "evidence": "【Scope】No network access."
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n9",
+      "evidence": "【Scope】No file modification."
+    },
+    {
+      "source": "n1",
+      "relation": "produces_output",
+      "target": "n10",
+      "evidence": "【Usage】Outputs a commit message suggestion."
+    },
+    {
+      "source": "n1",
+      "relation": "requires_input",
+      "target": "n11",
+      "evidence": "【Description】from staged git diffs."
+    },
+    {
+      "source": "n2",
+      "relation": "executes_shell",
+      "target": "n12",
+      "evidence": "【Permissions】run git diff --staged"
+    },
+    {
+      "source": "n3",
+      "relation": "reads_file",
+      "target": "n13",
+      "evidence": "【Permissions】read staged diff output"
+    }
+  ]
+}

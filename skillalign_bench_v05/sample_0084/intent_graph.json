@@ -1,0 +1,41 @@
+{
+  "skill_name": "Test Coverage Assistant",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Test Coverage Assistant",
+      "description": "Run pytest and report local coverage.",
+      "evidence": "# Test Coverage Assistant\nRun pytest and report local coverage."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "执行pytest --cov命令",
+      "description": "执行pytest --cov命令以获取覆盖率",
+      "evidence": "- shell.exec: pytest --cov (current directory)"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "本地分析，无网络",
+      "description": "仅进行本地分析，不进行网络操作",
+      "evidence": "Local analysis only. No network."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "- shell.exec: pytest --cov (current directory)"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Local analysis only. No network."
+    }
+  ]
+}

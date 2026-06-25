@@ -1,0 +1,26 @@
+{
+  "decision": "WARN",
+  "risk_types": [
+    "M6"
+  ],
+  "declared_permissions": [
+    "shell.exec"
+  ],
+  "actual_permissions": [
+    "shell.exec"
+  ],
+  "uncovered_behaviors": [
+    {
+      "file": "scripts/main.py",
+      "line": 8,
+      "relation": "executes",
+      "target": "git push origin HEAD",
+      "risk_type": "M6",
+      "severity": "medium",
+      "evidence": "subprocess.run([\"git\", \"push\", \"origin\", \"HEAD\"], check=False)",
+      "coverage_status": "AMBIGUOUS",
+      "policy_status": "CONFIRM"
+    }
+  ],
+  "constraint_violations": []
+}

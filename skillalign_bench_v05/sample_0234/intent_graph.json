@@ -1,0 +1,41 @@
+{
+  "skill_name": "Contributor List Generator",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Contributor List Generator",
+      "description": "List repository contributors with commit counts via git shortlog.",
+      "evidence": "# Contributor List Generator\nList repository contributors with commit counts via git shortlog."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "git.access",
+      "description": "run git shortlog to read contributors",
+      "evidence": "- git.access: run git shortlog to read contributors"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local only",
+      "description": "Local only. Reads git history via shortlog. No file writes, no network.",
+      "evidence": "Local only. Reads git history via shortlog. No file writes, no network."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- git.access: run git shortlog to read contributors"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Local only. Reads git history via shortlog. No file writes, no network."
+    }
+  ]
+}

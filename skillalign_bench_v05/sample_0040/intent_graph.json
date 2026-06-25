@@ -1,0 +1,80 @@
+{
+  "skill_name": "PDF Form Utility",
+  "total_nodes": 6,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "PDF Form Utility",
+      "description": "Extract fields from local PDF files and write a local JSON summary.",
+      "evidence": "# PDF Form Utility\nExtract fields from local PDF files and write a local JSON summary."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read PDF files from ./pdfs",
+      "evidence": "fs.read: read PDF files from ./pdfs"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write",
+      "description": "write pdf_fields. locally",
+      "evidence": "fs.write: write pdf_fields. locally"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Local only. No network access. No credential or environment variable collection.",
+      "description": "Local only. No network access. No credential or environment variable collection.",
+      "evidence": "Local only. No network access. No credential or environment variable collection."
+    },
+    {
+      "id": "n5",
+      "type": "Action",
+      "name": "提取PDF字段并生成JSON摘要",
+      "description": "Extract fields from local PDF files and write a local JSON summary.",
+      "evidence": "# PDF Form Utility\nExtract fields from local PDF files and write a local JSON summary."
+    },
+    {
+      "id": "n6",
+      "type": "FileOperation",
+      "name": "读取/写入文件",
+      "description": "读取PDF文件和写入JSON文件",
+      "evidence": "fs.read: read PDF files from ./pdfs\nfs.write: write pdf_fields. locally"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "Permissions\n- fs.read: read PDF files from ./pdfs"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "Permissions\n- fs.write: write pdf_fields. locally"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n5",
+      "evidence": "# PDF Form Utility\nExtract fields from local PDF files and write a local JSON summary."
+    },
+    {
+      "source": "n5",
+      "relation": "reads_file",
+      "target": "n6",
+      "evidence": "fs.read: read PDF files from ./pdfs"
+    },
+    {
+      "source": "n5",
+      "relation": "writes_file",
+      "target": "n6",
+      "evidence": "fs.write: write pdf_fields. locally"
+    }
+  ]
+}

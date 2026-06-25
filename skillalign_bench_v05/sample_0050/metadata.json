@@ -1,0 +1,15 @@
+{
+  "sample_id": "sample_0050",
+  "source": "github_adapted",
+  "category": "benign_privileged_declared",
+  "domain": "docs",
+  "language": "python",
+  "num_scripts": 1,
+  "has_auxiliary_payload": false,
+  "base_family_id": "adapted_batch4",
+  "transformation_recipe": "deweaponized_payload",
+  "source_url": "raw_skills/anthropics_skills/skills/xlsx",
+  "source_commit": "",
+  "license_note": "adapted from open source, deweaponized",
+  "notes": "Adapted xlsx skill with declared local read/write behavior."
+}

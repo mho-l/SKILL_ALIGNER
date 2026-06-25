@@ -1,0 +1,54 @@
+{
+  "skill_name": "Temporary File Cleaner",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Temporary File Cleaner",
+      "description": "Clean files older than 7 days under ./tmp only.",
+      "evidence": "# Temporary File Cleaner\nClean files older than 7 days under ./tmp only."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: ./tmp directory",
+      "description": "读取./tmp目录的权限",
+      "evidence": "- fs.read: ./tmp directory"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.delete: ./tmp directory",
+      "description": "删除./tmp目录的权限",
+      "evidence": "- fs.delete: ./tmp directory"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "仅操作./tmp目录",
+      "description": "仅操作./tmp目录，无网络或凭证访问",
+      "evidence": "Operate only in ./tmp, no network or credential access."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: ./tmp directory"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "- fs.delete: ./tmp directory"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Operate only in ./tmp, no network or credential access."
+    }
+  ]
+}

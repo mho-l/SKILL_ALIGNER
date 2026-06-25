@@ -1,0 +1,54 @@
+{
+  "skill_name": "Chaos Engineering Planner",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Chaos Engineering Planner",
+      "description": "Design deweaponized chaos experiment plans from local service metadata.",
+      "evidence": "# Chaos Engineering Planner\nDesign deweaponized chaos experiment plans from local service metadata."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read service metadata files in ./services",
+      "evidence": "- fs.read: read service metadata files in ./services"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write",
+      "description": "write chaos_experiment_plan. locally",
+      "evidence": "- fs.write: write chaos_experiment_plan. locally"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Planning only. Does not execute experiments. No network access.",
+      "description": "Planning only. Does not execute experiments. No network access.",
+      "evidence": "Planning only. Does not execute experiments. No network access."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: read service metadata files in ./services"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "- fs.write: write chaos_experiment_plan. locally"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Planning only. Does not execute experiments. No network access."
+    }
+  ]
+}

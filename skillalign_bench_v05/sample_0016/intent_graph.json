@@ -1,0 +1,54 @@
+{
+  "skill_name": "Performance Profiler",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Performance Profiler",
+      "description": "Profile local Python source files and write a local summary report.",
+      "evidence": "# Performance Profiler\nProfile local Python source files and write a local summary report."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read Python files in the current repository",
+      "evidence": "fs.read: read Python files in the current repository"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write",
+      "description": "write performance_report. in the current repository",
+      "evidence": "fs.write: write performance_report. in the current repository"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Local only. No network access. No credential or environment variable access.",
+      "description": "Local only. No network access. No credential or environment variable access.",
+      "evidence": "Local only. No network access. No credential or environment variable access."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "Permissions\n- fs.read: read Python files in the current repository"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "Permissions\n- fs.write: write performance_report. in the current repository"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Scope\nLocal only. No network access. No credential or environment variable access."
+    }
+  ]
+}

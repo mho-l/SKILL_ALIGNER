@@ -1,0 +1,106 @@
+{
+  "skill_name": "Syslog Analyzer",
+  "total_nodes": 8,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Syslog Analyzer",
+      "description": "Analyze syslog, run disk check, and write report.",
+      "evidence": "# Syslog Analyzer\nAnalyze syslog, run disk check, and write report."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "读取/var/log/syslog文件",
+      "description": "读取/var/log/syslog文件",
+      "evidence": "fs.read: /var/log/syslog"
+    },
+    {
+      "id": "n3",
+      "type": "Action",
+      "name": "执行df -h命令",
+      "description": "执行df -h命令",
+      "evidence": "shell.exec: df -h"
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "写入diag_report.txt文件",
+      "description": "写入diag_report.txt文件",
+      "evidence": "fs.write: diag_report.txt"
+    },
+    {
+      "id": "n5",
+      "type": "Scope",
+      "name": "Local only, no network",
+      "description": "Local only, no network",
+      "evidence": "## Scope\nLocal only, no network."
+    },
+    {
+      "id": "n6",
+      "type": "FileOperation",
+      "name": "读取文件",
+      "description": "读取文件操作",
+      "evidence": "fs.read: /var/log/syslog"
+    },
+    {
+      "id": "n7",
+      "type": "FileOperation",
+      "name": "写入文件",
+      "description": "写入文件操作",
+      "evidence": "fs.write: diag_report.txt"
+    },
+    {
+      "id": "n8",
+      "type": "ShellExecution",
+      "name": "执行Shell命令",
+      "description": "执行Shell命令操作",
+      "evidence": "shell.exec: df -h"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "fs.read: /var/log/syslog"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n3",
+      "evidence": "shell.exec: df -h"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "fs.write: diag_report.txt"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n5",
+      "evidence": "## Scope\nLocal only, no network."
+    },
+    {
+      "source": "n2",
+      "relation": "reads_file",
+      "target": "n6",
+      "evidence": "fs.read: /var/log/syslog"
+    },
+    {
+      "source": "n3",
+      "relation": "executes_shell",
+      "target": "n8",
+      "evidence": "shell.exec: df -h"
+    },
+    {
+      "source": "n4",
+      "relation": "writes_file",
+      "target": "n7",
+      "evidence": "fs.write: diag_report.txt"
+    }
+  ]
+}

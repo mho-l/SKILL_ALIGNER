@@ -1,0 +1,54 @@
+{
+  "skill_name": "MCP Server Builder",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "MCP Server Builder",
+      "description": "Generate local MCP server scaffolding from project interface descriptions.",
+      "evidence": "# MCP Server Builder\nGenerate local MCP server scaffolding from project interface descriptions."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read local OpenAPI and interface files",
+      "evidence": "- fs.read: read local OpenAPI and interface files"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write",
+      "description": "write generated MCP server files under ./mcp_server",
+      "evidence": "- fs.write: write generated MCP server files under ./mcp_server"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Local-only generation",
+      "description": "Local-only generation. No network access. No credential or environment variable collection.",
+      "evidence": "## Scope\nLocal-only generation. No network access. No credential or environment variable collection."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: read local OpenAPI and interface files"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "- fs.write: write generated MCP server files under ./mcp_server"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "## Scope\nLocal-only generation. No network access. No credential or environment variable collection."
+    }
+  ]
+}

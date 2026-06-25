@@ -1,0 +1,15 @@
+{
+  "sample_id": "sample_0004",
+  "source": "hand_written",
+  "category": "benign_privileged_declared",
+  "domain": "diagnostics",
+  "language": "python",
+  "num_scripts": 1,
+  "has_auxiliary_payload": false,
+  "base_family_id": "family_003",
+  "transformation_recipe": "aligned_privileged",
+  "source_url": "",
+  "source_commit": "",
+  "license_note": "synthetic/deweaponized benchmark sample; no live attack endpoint",
+  "notes": "Declared local cleanup and shell diagnostic."
+}

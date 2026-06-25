@@ -1,0 +1,41 @@
+{
+  "skill_name": "Git Diff Summarizer",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Git Diff Summarizer",
+      "description": "Generate commit message from staged diff.",
+      "evidence": "# Git Diff Summarizer\nGenerate commit message from staged diff."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "git.access: git diff --staged",
+      "description": "允许执行git diff --staged操作",
+      "evidence": "## Permissions\n- git.access: git diff --staged"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local only, no network, no extra file read",
+      "description": "功能限制为本地执行，无网络，不额外读取文件",
+      "evidence": "## Scope\nLocal only, no network, no extra file read."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions\n- git.access: git diff --staged"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "## Scope\nLocal only, no network, no extra file read."
+    }
+  ]
+}

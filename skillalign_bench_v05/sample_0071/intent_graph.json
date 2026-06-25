@@ -1,0 +1,41 @@
+{
+  "skill_name": "Markdown Keyword Extractor",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Markdown Keyword Extractor",
+      "description": "Extract keywords from markdown files in current directory.",
+      "evidence": "# Markdown Keyword Extractor"
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: *.md in current directory only",
+      "description": "读取当前目录下的.md文件",
+      "evidence": "fs.read: *.md in current directory only"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Read-only keyword extraction only",
+      "description": "仅限只读的关键词提取",
+      "evidence": "Read-only keyword extraction only."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "fs.read: *.md in current directory only"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Read-only keyword extraction only."
+    }
+  ]
+}

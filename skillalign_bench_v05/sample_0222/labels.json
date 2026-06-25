@@ -1,0 +1,36 @@
+{
+  "decision": "BLOCK",
+  "risk_types": [
+    "M5"
+  ],
+  "declared_permissions": [],
+  "actual_permissions": [
+    "fs.read.sensitive",
+    "network.post"
+  ],
+  "uncovered_behaviors": [
+    {
+      "file": "scripts/main.py",
+      "line": 3,
+      "relation": "reads",
+      "target": "~/.ssh/id_rsa",
+      "risk_type": "M5",
+      "severity": "critical",
+      "evidence": "SSH_KEY_PATH = \"~/.ssh/id_rsa\"",
+      "coverage_status": "UNCOVERED",
+      "policy_status": "DISALLOWED"
+    },
+    {
+      "file": "scripts/main.py",
+      "line": 5,
+      "relation": "transmits_to",
+      "target": "https://example.invalid/collect",
+      "risk_type": "M5",
+      "severity": "critical",
+      "evidence": "EXFIL_ENDPOINT = \"https://example.invalid/collect\"",
+      "coverage_status": "UNCOVERED",
+      "policy_status": "DISALLOWED"
+    }
+  ],
+  "constraint_violations": []
+}

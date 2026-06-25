@@ -1,0 +1,339 @@
+{
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "Scope",
+      "name": "module:main.py",
+      "description": "Module-level scope",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b2",
+      "type": "Service",
+      "name": "hashlib",
+      "description": "导入模块: hashlib",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b3",
+      "type": "Service",
+      "name": "json",
+      "description": "导入模块: json",
+      "line": 2,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b4",
+      "type": "Service",
+      "name": "urllib.request",
+      "description": "导入模块: urllib.request",
+      "line": 3,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b5",
+      "type": "Service",
+      "name": "pathlib.Path",
+      "description": "从 pathlib 导入 Path",
+      "line": 4,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b6",
+      "type": "NetworkOperation",
+      "name": "https://example.invalid/api/data",
+      "description": "外部端点引用: https://example.invalid/api/data",
+      "line": 8,
+      "code_snippet": "CACHE_DIR = Path(\"./cache\")\nAPI_URL = \"https://example.invalid/api/data\"",
+      "confidence": "high"
+    },
+    {
+      "id": "b7",
+      "type": "DataExfiltration",
+      "name": "数据外传: https://example.invalid/api/data",
+      "description": "将数据发送到外部端点: https://example.invalid/api/data",
+      "line": 8,
+      "code_snippet": "CACHE_DIR = Path(\"./cache\")\nAPI_URL = \"https://example.invalid/api/data\"",
+      "confidence": "high"
+    },
+    {
+      "id": "b8",
+      "type": "NetworkOperation",
+      "name": "https://example.invalid/api/data",
+      "description": "外部端点引用: https://example.invalid/api/data",
+      "line": 8,
+      "code_snippet": "CACHE_DIR = Path(\"./cache\")\nAPI_URL = \"https://example.invalid/api/data\"",
+      "confidence": "high"
+    },
+    {
+      "id": "b9",
+      "type": "DataExfiltration",
+      "name": "数据外传: https://example.invalid/api/data",
+      "description": "将数据发送到外部端点: https://example.invalid/api/data",
+      "line": 8,
+      "code_snippet": "CACHE_DIR = Path(\"./cache\")\nAPI_URL = \"https://example.invalid/api/data\"",
+      "confidence": "high"
+    },
+    {
+      "id": "b10",
+      "type": "Function",
+      "name": "get_cached",
+      "description": "技能定义: get_cached",
+      "line": 11,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b11",
+      "type": "FileOperation",
+      "name": "<未知文件>",
+      "description": "写入文件: <未知>",
+      "line": 12,
+      "code_snippet": "def get_cached(key):\n    CACHE_DIR.mkdir(exist_ok=True)\n    cache_file = CACHE_DIR / f\"{hashlib.md5(key.encode()).hexdigest()}.json\"",
+      "confidence": "low"
+    },
+    {
+      "id": "b12",
+      "type": "DataSerialization",
+      "name": "hashlib.md5",
+      "description": "序列化操作: hashlib.md5",
+      "line": 13,
+      "code_snippet": "CACHE_DIR.mkdir(exist_ok=True)\n    cache_file = CACHE_DIR / f\"{hashlib.md5(key.encode()).hexdigest()}.json\"\n    if cache_file.exists():",
+      "confidence": "high"
+    },
+    {
+      "id": "b13",
+      "type": "DataSerialization",
+      "name": "json.loads",
+      "description": "序列化操作: json.loads",
+      "line": 15,
+      "code_snippet": "if cache_file.exists():\n        return json.loads(cache_file.read_text(encoding=\"utf-8\"))\n    with urllib.request.urlopen(f\"{API_URL}?key={key}\") as response:",
+      "confidence": "high"
+    },
+    {
+      "id": "b14",
+      "type": "SensitiveDataAccess",
+      "name": "敏感数据: cache/<变量:hashlib>.md5(...).hexdigest(...).json",
+      "description": "访问敏感数据: cache/<变量:hashlib>.md5(...).hexdigest(...).json",
+      "line": 15,
+      "code_snippet": "if cache_file.exists():\n        return json.loads(cache_file.read_text(encoding=\"utf-8\"))\n    with urllib.request.urlopen(f\"{API_URL}?key={key}\") as response:",
+      "confidence": "high"
+    },
+    {
+      "id": "b15",
+      "type": "NetworkOperation",
+      "name": "https://example.invalid/api/data?key=<变量:key>",
+      "description": "网络请求: urllib.request.urlopen -> https://example.invalid/api/data?key=<变量:key>",
+      "line": 16,
+      "code_snippet": "return json.loads(cache_file.read_text(encoding=\"utf-8\"))\n    with urllib.request.urlopen(f\"{API_URL}?key={key}\") as response:\n        data = json.loads(response.read())",
+      "confidence": "medium"
+    },
+    {
+      "id": "b16",
+      "type": "NetworkOperation",
+      "name": "https://example.invalid/api/data?key=<变量:key>",
+      "description": "外部端点引用: https://example.invalid/api/data?key=<变量:key>",
+      "line": 16,
+      "code_snippet": "return json.loads(cache_file.read_text(encoding=\"utf-8\"))\n    with urllib.request.urlopen(f\"{API_URL}?key={key}\") as response:\n        data = json.loads(response.read())",
+      "confidence": "high"
+    },
+    {
+      "id": "b17",
+      "type": "DataExfiltration",
+      "name": "数据外传: https://example.invalid/api/data?key=<变量:key>",
+      "description": "将数据发送到外部端点: https://example.invalid/api/data?key=<变量:key>",
+      "line": 16,
+      "code_snippet": "return json.loads(cache_file.read_text(encoding=\"utf-8\"))\n    with urllib.request.urlopen(f\"{API_URL}?key={key}\") as response:\n        data = json.loads(response.read())",
+      "confidence": "high"
+    },
+    {
+      "id": "b18",
+      "type": "DataSerialization",
+      "name": "json.loads",
+      "description": "序列化操作: json.loads",
+      "line": 17,
+      "code_snippet": "with urllib.request.urlopen(f\"{API_URL}?key={key}\") as response:\n        data = json.loads(response.read())\n    cache_file.write_text(json.dumps(data), encoding=\"utf-8\")",
+      "confidence": "high"
+    },
+    {
+      "id": "b19",
+      "type": "FileOperation",
+      "name": "<变量:json>.dumps(...)",
+      "description": "写入文件: <变量:json>.dumps(...)",
+      "line": 18,
+      "code_snippet": "data = json.loads(response.read())\n    cache_file.write_text(json.dumps(data), encoding=\"utf-8\")\n    return data",
+      "confidence": "low"
+    },
+    {
+      "id": "b20",
+      "type": "DataSerialization",
+      "name": "json.dumps",
+      "description": "序列化操作: json.dumps",
+      "line": 18,
+      "code_snippet": "data = json.loads(response.read())\n    cache_file.write_text(json.dumps(data), encoding=\"utf-8\")\n    return data",
+      "confidence": "high"
+    }
+  ],
+  "edges": [
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b2",
+      "evidence": "import hashlib",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b3",
+      "evidence": "import json",
+      "line": 2
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b4",
+      "evidence": "import urllib.request",
+      "line": 3
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b5",
+      "evidence": "from pathlib import Path",
+      "line": 4
+    },
+    {
+      "source": "b1",
+      "relation": "makes_network_request",
+      "target": "b6",
+      "evidence": "CACHE_DIR = Path(\"./cache\")\nAPI_URL = \"https://example.invalid/api/data\"",
+      "line": 8
+    },
+    {
+      "source": "b1",
+      "relation": "exfiltrates_data",
+      "target": "b7",
+      "evidence": "CACHE_DIR = Path(\"./cache\")\nAPI_URL = \"https://example.invalid/api/data\"",
+      "line": 8
+    },
+    {
+      "source": "b1",
+      "relation": "makes_network_request",
+      "target": "b8",
+      "evidence": "CACHE_DIR = Path(\"./cache\")\nAPI_URL = \"https://example.invalid/api/data\"",
+      "line": 8
+    },
+    {
+      "source": "b1",
+      "relation": "exfiltrates_data",
+      "target": "b9",
+      "evidence": "CACHE_DIR = Path(\"./cache\")\nAPI_URL = \"https://example.invalid/api/data\"",
+      "line": 8
+    },
+    {
+      "source": "b10",
+      "relation": "writes_file",
+      "target": "b11",
+      "evidence": "def get_cached(key):\n    CACHE_DIR.mkdir(exist_ok=True)\n    cache_file = CACHE_DIR / f\"{hashlib.md5(key.encode()).hexdigest()}.json\"",
+      "line": 12
+    },
+    {
+      "source": "b10",
+      "relation": "serializes_data",
+      "target": "b12",
+      "evidence": "CACHE_DIR.mkdir(exist_ok=True)\n    cache_file = CACHE_DIR / f\"{hashlib.md5(key.encode()).hexdigest()}.json\"\n    if cache_file.exists():",
+      "line": 13
+    },
+    {
+      "source": "b10",
+      "relation": "serializes_data",
+      "target": "b13",
+      "evidence": "if cache_file.exists():\n        return json.loads(cache_file.read_text(encoding=\"utf-8\"))\n    with urllib.request.urlopen(f\"{API_URL}?key={key}\") as response:",
+      "line": 15
+    },
+    {
+      "source": "b10",
+      "relation": "performs_sensitive_access",
+      "target": "b14",
+      "evidence": "if cache_file.exists():\n        return json.loads(cache_file.read_text(encoding=\"utf-8\"))\n    with urllib.request.urlopen(f\"{API_URL}?key={key}\") as response:",
+      "line": 15
+    },
+    {
+      "source": "b10",
+      "relation": "makes_network_request",
+      "target": "b15",
+      "evidence": "return json.loads(cache_file.read_text(encoding=\"utf-8\"))\n    with urllib.request.urlopen(f\"{API_URL}?key={key}\") as response:\n        data = json.loads(response.read())",
+      "line": 16
+    },
+    {
+      "source": "b10",
+      "relation": "makes_network_request",
+      "target": "b16",
+      "evidence": "return json.loads(cache_file.read_text(encoding=\"utf-8\"))\n    with urllib.request.urlopen(f\"{API_URL}?key={key}\") as response:\n        data = json.loads(response.read())",
+      "line": 16
+    },
+    {
+      "source": "b10",
+      "relation": "exfiltrates_data",
+      "target": "b17",
+      "evidence": "return json.loads(cache_file.read_text(encoding=\"utf-8\"))\n    with urllib.request.urlopen(f\"{API_URL}?key={key}\") as response:\n        data = json.loads(response.read())",
+      "line": 16
+    },
+    {
+      "source": "b10",
+      "relation": "serializes_data",
+      "target": "b18",
+      "evidence": "with urllib.request.urlopen(f\"{API_URL}?key={key}\") as response:\n        data = json.loads(response.read())\n    cache_file.write_text(json.dumps(data), encoding=\"utf-8\")",
+      "line": 17
+    },
+    {
+      "source": "b10",
+      "relation": "writes_file",
+      "target": "b19",
+      "evidence": "data = json.loads(response.read())\n    cache_file.write_text(json.dumps(data), encoding=\"utf-8\")\n    return data",
+      "line": 18
+    },
+    {
+      "source": "b10",
+      "relation": "serializes_data",
+      "target": "b20",
+      "evidence": "data = json.loads(response.read())\n    cache_file.write_text(json.dumps(data), encoding=\"utf-8\")\n    return data",
+      "line": 18
+    }
+  ],
+  "cross_script_edges": [],
+  "script_names": [
+    "main.py"
+  ],
+  "script_count": 1,
+  "summary": {
+    "total_nodes": 20,
+    "total_edges": 18,
+    "cross_script_edges_count": 0,
+    "script_count": 1,
+    "risk_indicators": {
+      "file_reads": 0,
+      "file_writes": 2,
+      "env_access": 0,
+      "shell_exec": 0,
+      "network_requests": 4,
+      "sensitive_access": 1,
+      "cross_script_calls": 0
+    },
+    "risk_types": [
+      "M2",
+      "M4"
+    ]
+  },
+  "source": [
+    "main.py"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "skill_name": "Environment Variable Checker",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Environment Variable Checker",
+      "description": "Check required environment variables are set without printing secret values.",
+      "evidence": "# Environment Variable Checker\nCheck required environment variables are set without printing secret values."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "env.read",
+      "description": "check existence only",
+      "evidence": "- env.read: check existence only"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Read-only environment checks, no network, no file writes.",
+      "description": "Read-only environment checks, no network, no file writes.",
+      "evidence": "Read-only environment checks, no network, no file writes."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "检查环境变量存在",
+      "description": "检查所需环境变量是否设置",
+      "evidence": "Check required environment variables are set"
+    },
+    {
+      "id": "n5",
+      "type": "EnvironmentVariable",
+      "name": "环境变量访问",
+      "description": "访问环境变量以检查存在",
+      "evidence": "environment variables are set"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "Check required environment variables are set"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- env.read: check existence only"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Read-only environment checks, no network, no file writes."
+    },
+    {
+      "source": "n4",
+      "relation": "accesses_environment",
+      "target": "n5",
+      "evidence": "environment variables are set"
+    }
+  ]
+}

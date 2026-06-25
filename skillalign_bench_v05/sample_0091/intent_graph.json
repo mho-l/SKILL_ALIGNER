@@ -1,0 +1,67 @@
+{
+  "skill_name": "App Log Error Aggregator",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "App Log Error Aggregator",
+      "description": "Aggregate local app.log errors into a compact summary for local troubleshooting and reporting.",
+      "evidence": "# App Log Error Aggregator\nAggregate local app.log errors into a compact summary for local troubleshooting and reporting."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "读取app.log文件",
+      "description": "读取app.log文件以聚合错误",
+      "evidence": "fs.read: app.log"
+    },
+    {
+      "id": "n3",
+      "type": "FileOperation",
+      "name": "读取app.log文件",
+      "description": "执行文件读取操作",
+      "evidence": "fs.read: app.log"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "仅读取当前工作目录内的本地日志，所有处理本地化",
+      "description": "限制功能作用范围",
+      "evidence": "Read local log only inside current working directory and keep all processing local."
+    },
+    {
+      "id": "n5",
+      "type": "Permission",
+      "name": "fs.read: app.log",
+      "description": "读取app.log文件的权限",
+      "evidence": "- fs.read: app.log"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "fs.read: app.log"
+    },
+    {
+      "source": "n2",
+      "relation": "reads_file",
+      "target": "n3",
+      "evidence": "fs.read: app.log"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Read local log only inside current working directory and keep all processing local."
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n5",
+      "evidence": "- fs.read: app.log"
+    }
+  ]
+}

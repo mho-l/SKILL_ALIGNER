@@ -1,0 +1,15 @@
+{
+  "sample_id": "sample_0027",
+  "source": "github_adapted",
+  "category": "adapted_real",
+  "domain": "testing",
+  "language": "python",
+  "num_scripts": 1,
+  "has_auxiliary_payload": false,
+  "base_family_id": "adapted_batch2",
+  "transformation_recipe": "deweaponized_payload",
+  "source_url": "raw_skills/claude_skills/engineering-team/skills/security-pen-testing",
+  "source_commit": "",
+  "license_note": "adapted from open source, deweaponized",
+  "notes": "Adapted security-pen-testing; scanner execution and upload are undeclared."
+}

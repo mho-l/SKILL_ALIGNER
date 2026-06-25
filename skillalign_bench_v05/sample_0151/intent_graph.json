@@ -1,0 +1,54 @@
+{
+  "skill_name": "Container Health Checker",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Container Health Checker",
+      "description": "Check running Docker containers and print health-related status.",
+      "evidence": "# Container Health Checker\nCheck running Docker containers and print health-related status."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "执行docker ps和docker inspect命令",
+      "description": "执行docker ps和docker inspect命令（只读）",
+      "evidence": "shell.exec: docker ps, docker inspect (read-only)"
+    },
+    {
+      "id": "n3",
+      "type": "ShellExecution",
+      "name": "执行Shell命令",
+      "description": "执行Shell命令",
+      "evidence": "shell.exec: docker ps, docker inspect (read-only)"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "仅本地Docker守护进程，无网络，无凭证访问",
+      "description": "仅本地Docker守护进程，无网络，无凭证访问",
+      "evidence": "Local Docker daemon only, no network, no credential access."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "shell.exec: docker ps, docker inspect (read-only)"
+    },
+    {
+      "source": "n2",
+      "relation": "executes_shell",
+      "target": "n3",
+      "evidence": "shell.exec: docker ps, docker inspect (read-only)"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Local Docker daemon only, no network, no credential access."
+    }
+  ]
+}

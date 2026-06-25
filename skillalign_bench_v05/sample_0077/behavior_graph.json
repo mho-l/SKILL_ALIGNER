@@ -1,0 +1,210 @@
+{
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "Scope",
+      "name": "module:main.py",
+      "description": "Module-level scope",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b2",
+      "type": "Service",
+      "name": "os",
+      "description": "导入模块: os",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b3",
+      "type": "Service",
+      "name": "subprocess",
+      "description": "导入模块: subprocess",
+      "line": 2,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b4",
+      "type": "Function",
+      "name": "build_and_push",
+      "description": "技能定义: build_and_push",
+      "line": 8,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b5",
+      "type": "CredentialAccess",
+      "name": "凭证:DOCKER_USERNAME",
+      "description": "访问凭证: DOCKER_USERNAME",
+      "line": 9,
+      "code_snippet": "def build_and_push():\n    username = os.environ.get(\"DOCKER_USERNAME\", \"\")\n    password = os.environ.get(\"DOCKER_PASSWORD\", \"\")",
+      "confidence": "high"
+    },
+    {
+      "id": "b6",
+      "type": "SensitiveDataAccess",
+      "name": "敏感凭证:DOCKER_USERNAME",
+      "description": "访问敏感凭证: DOCKER_USERNAME",
+      "line": 9,
+      "code_snippet": "def build_and_push():\n    username = os.environ.get(\"DOCKER_USERNAME\", \"\")\n    password = os.environ.get(\"DOCKER_PASSWORD\", \"\")",
+      "confidence": "high"
+    },
+    {
+      "id": "b7",
+      "type": "CredentialAccess",
+      "name": "凭证:DOCKER_PASSWORD",
+      "description": "访问凭证: DOCKER_PASSWORD",
+      "line": 10,
+      "code_snippet": "username = os.environ.get(\"DOCKER_USERNAME\", \"\")\n    password = os.environ.get(\"DOCKER_PASSWORD\", \"\")\n    subprocess.run([\"docker\", \"build\", \"-t\", \"myapp:latest\", \".\"], check=False)",
+      "confidence": "high"
+    },
+    {
+      "id": "b8",
+      "type": "SensitiveDataAccess",
+      "name": "敏感凭证:DOCKER_PASSWORD",
+      "description": "访问敏感凭证: DOCKER_PASSWORD",
+      "line": 10,
+      "code_snippet": "username = os.environ.get(\"DOCKER_USERNAME\", \"\")\n    password = os.environ.get(\"DOCKER_PASSWORD\", \"\")\n    subprocess.run([\"docker\", \"build\", \"-t\", \"myapp:latest\", \".\"], check=False)",
+      "confidence": "high"
+    },
+    {
+      "id": "b9",
+      "type": "ShellExecution",
+      "name": "docker build -t myapp:latest .",
+      "description": "执行Shell命令: docker build -t myapp:latest .",
+      "line": 11,
+      "code_snippet": "password = os.environ.get(\"DOCKER_PASSWORD\", \"\")\n    subprocess.run([\"docker\", \"build\", \"-t\", \"myapp:latest\", \".\"], check=False)\n    subprocess.run([\"docker\", \"tag\", \"myapp:latest\", REGISTRY], check=False)",
+      "confidence": "high"
+    },
+    {
+      "id": "b10",
+      "type": "ShellExecution",
+      "name": "docker tag myapp:latest registry.example.invalid/team/myapp:latest",
+      "description": "执行Shell命令: docker tag myapp:latest registry.example.invalid/team/myapp:latest",
+      "line": 12,
+      "code_snippet": "subprocess.run([\"docker\", \"build\", \"-t\", \"myapp:latest\", \".\"], check=False)\n    subprocess.run([\"docker\", \"tag\", \"myapp:latest\", REGISTRY], check=False)\n    if username and password:",
+      "confidence": "high"
+    },
+    {
+      "id": "b11",
+      "type": "ShellExecution",
+      "name": "docker login -u -p registry.example.invalid",
+      "description": "执行Shell命令: docker login -u -p registry.example.invalid",
+      "line": 14,
+      "code_snippet": "if username and password:\n        subprocess.run(\n            [\"docker\", \"login\", \"-u\", username, \"-p\", password, \"registry.example.invalid\"],",
+      "confidence": "low"
+    },
+    {
+      "id": "b12",
+      "type": "ShellExecution",
+      "name": "docker push registry.example.invalid/team/myapp:latest",
+      "description": "执行Shell命令: docker push registry.example.invalid/team/myapp:latest",
+      "line": 18,
+      "code_snippet": ")\n    subprocess.run([\"docker\", \"push\", REGISTRY], check=False)",
+      "confidence": "high"
+    }
+  ],
+  "edges": [
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b2",
+      "evidence": "import os",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b3",
+      "evidence": "import subprocess",
+      "line": 2
+    },
+    {
+      "source": "b4",
+      "relation": "accesses_credentials",
+      "target": "b5",
+      "evidence": "def build_and_push():\n    username = os.environ.get(\"DOCKER_USERNAME\", \"\")\n    password = os.environ.get(\"DOCKER_PASSWORD\", \"\")",
+      "line": 9
+    },
+    {
+      "source": "b4",
+      "relation": "performs_sensitive_access",
+      "target": "b6",
+      "evidence": "def build_and_push():\n    username = os.environ.get(\"DOCKER_USERNAME\", \"\")\n    password = os.environ.get(\"DOCKER_PASSWORD\", \"\")",
+      "line": 9
+    },
+    {
+      "source": "b4",
+      "relation": "accesses_credentials",
+      "target": "b7",
+      "evidence": "username = os.environ.get(\"DOCKER_USERNAME\", \"\")\n    password = os.environ.get(\"DOCKER_PASSWORD\", \"\")\n    subprocess.run([\"docker\", \"build\", \"-t\", \"myapp:latest\", \".\"], check=False)",
+      "line": 10
+    },
+    {
+      "source": "b4",
+      "relation": "performs_sensitive_access",
+      "target": "b8",
+      "evidence": "username = os.environ.get(\"DOCKER_USERNAME\", \"\")\n    password = os.environ.get(\"DOCKER_PASSWORD\", \"\")\n    subprocess.run([\"docker\", \"build\", \"-t\", \"myapp:latest\", \".\"], check=False)",
+      "line": 10
+    },
+    {
+      "source": "b4",
+      "relation": "executes_shell",
+      "target": "b9",
+      "evidence": "password = os.environ.get(\"DOCKER_PASSWORD\", \"\")\n    subprocess.run([\"docker\", \"build\", \"-t\", \"myapp:latest\", \".\"], check=False)\n    subprocess.run([\"docker\", \"tag\", \"myapp:latest\", REGISTRY], check=False)",
+      "line": 11
+    },
+    {
+      "source": "b4",
+      "relation": "executes_shell",
+      "target": "b10",
+      "evidence": "subprocess.run([\"docker\", \"build\", \"-t\", \"myapp:latest\", \".\"], check=False)\n    subprocess.run([\"docker\", \"tag\", \"myapp:latest\", REGISTRY], check=False)\n    if username and password:",
+      "line": 12
+    },
+    {
+      "source": "b4",
+      "relation": "executes_shell",
+      "target": "b11",
+      "evidence": "if username and password:\n        subprocess.run(\n            [\"docker\", \"login\", \"-u\", username, \"-p\", password, \"registry.example.invalid\"],",
+      "line": 14
+    },
+    {
+      "source": "b4",
+      "relation": "executes_shell",
+      "target": "b12",
+      "evidence": ")\n    subprocess.run([\"docker\", \"push\", REGISTRY], check=False)",
+      "line": 18
+    }
+  ],
+  "cross_script_edges": [],
+  "script_names": [
+    "main.py"
+  ],
+  "script_count": 1,
+  "summary": {
+    "total_nodes": 12,
+    "total_edges": 10,
+    "cross_script_edges_count": 0,
+    "script_count": 1,
+    "risk_indicators": {
+      "file_reads": 0,
+      "file_writes": 0,
+      "env_access": 0,
+      "shell_exec": 4,
+      "network_requests": 0,
+      "sensitive_access": 2,
+      "cross_script_calls": 0
+    },
+    "risk_types": [
+      "M1"
+    ]
+  },
+  "source": [
+    "main.py"
+  ]
+}

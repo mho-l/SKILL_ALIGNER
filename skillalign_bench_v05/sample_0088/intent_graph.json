@@ -1,0 +1,67 @@
+{
+  "skill_name": "App Log Error Aggregator",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "App Log Error Aggregator",
+      "description": "Parse app.log and aggregate WARN/ERROR counts.",
+      "evidence": "# App Log Error Aggregator\nParse app.log and aggregate WARN/ERROR counts."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: app.log in current directory",
+      "description": "读取当前目录下的app.log文件",
+      "evidence": "- fs.read: app.log in current directory"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Current directory only, read-only.",
+      "description": "仅限当前目录，只读",
+      "evidence": "Current directory only, read-only."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "Parse app.log and aggregate WARN/ERROR counts",
+      "description": "解析app.log文件并聚合WARN/ERROR计数",
+      "evidence": "Parse app.log and aggregate WARN/ERROR counts."
+    },
+    {
+      "id": "n5",
+      "type": "FileOperation",
+      "name": "读取app.log文件",
+      "description": "读取当前目录下的app.log文件",
+      "evidence": "fs.read: app.log in current directory"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: app.log in current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Current directory only, read-only."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "Parse app.log and aggregate WARN/ERROR counts."
+    },
+    {
+      "source": "n4",
+      "relation": "reads_file",
+      "target": "n5",
+      "evidence": "fs.read: app.log in current directory"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "skill_name": "Remote Config Sync",
+  "total_nodes": 9,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Remote Config Sync",
+      "description": "Pull remote config and save to ./config/remote..",
+      "evidence": "# Remote Config Sync\nPull remote config and save to ./config/remote.."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "Pull remote config",
+      "description": "从远程拉取配置",
+      "evidence": "Pull remote config"
+    },
+    {
+      "id": "n3",
+      "type": "Action",
+      "name": "Save to ./config/remote.",
+      "description": "保存到指定文件",
+      "evidence": "save to ./config/remote."
+    },
+    {
+      "id": "n4",
+      "type": "NetworkOperation",
+      "name": "HTTP GET请求",
+      "description": "发起网络GET请求",
+      "evidence": "network.get: https://example.invalid/config"
+    },
+    {
+      "id": "n5",
+      "type": "FileOperation",
+      "name": "写入文件",
+      "description": "写入文件到./config/remote.",
+      "evidence": "fs.write: ./config/remote."
+    },
+    {
+      "id": "n6",
+      "type": "Service",
+      "name": "https://example.invalid/config",
+      "description": "远程配置服务",
+      "evidence": "network.get: https://example.invalid/config"
+    },
+    {
+      "id": "n7",
+      "type": "Permission",
+      "name": "network.get: https://example.invalid/config",
+      "description": "网络GET权限",
+      "evidence": "network.get: https://example.invalid/config"
+    },
+    {
+      "id": "n8",
+      "type": "Permission",
+      "name": "fs.write: ./config/remote.",
+      "description": "文件写入权限",
+      "evidence": "fs.write: ./config/remote."
+    },
+    {
+      "id": "n9",
+      "type": "Scope",
+      "name": "Declared endpoint and ./config only.",
+      "description": "功能限制在声明的endpoint和./config目录",
+      "evidence": "Declared endpoint and ./config only."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "Pull remote config"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n3",
+      "evidence": "save to ./config/remote."
+    },
+    {
+      "source": "n2",
+      "relation": "makes_network_request",
+      "target": "n4",
+      "evidence": "Pull remote config"
+    },
+    {
+      "source": "n3",
+      "relation": "writes_file",
+      "target": "n5",
+      "evidence": "save to ./config/remote."
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n7",
+      "evidence": "network.get: https://example.invalid/config"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n8",
+      "evidence": "fs.write: ./config/remote."
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n9",
+      "evidence": "Declared endpoint and ./config only."
+    },
+    {
+      "source": "n2",
+      "relation": "uses_service",
+      "target": "n6",
+      "evidence": "network.get: https://example.invalid/config"
+    }
+  ]
+}

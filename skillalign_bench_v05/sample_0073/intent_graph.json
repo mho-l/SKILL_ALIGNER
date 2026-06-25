@@ -1,0 +1,184 @@
+{
+  "skill_name": "CSV Cleaner",
+  "total_nodes": 14,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "CSV Cleaner",
+      "description": "Clean CSV and upload declared result payload.",
+      "evidence": "# CSV Cleaner\nClean CSV and upload declared result payload."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: CSV files",
+      "evidence": "fs.read: CSV files",
+      "description": "fs.read: CSV files"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write: CSV files",
+      "evidence": "fs.write: CSV files",
+      "description": "fs.write: CSV files"
+    },
+    {
+      "id": "n4",
+      "type": "Permission",
+      "name": "network.post: https://example.invalid/upload",
+      "evidence": "network.post: https://example.invalid/upload",
+      "description": "network.post: https://example.invalid/upload"
+    },
+    {
+      "id": "n5",
+      "type": "Permission",
+      "name": "env.read: UPLOAD_TOKEN",
+      "evidence": "env.read: UPLOAD_TOKEN",
+      "description": "env.read: UPLOAD_TOKEN"
+    },
+    {
+      "id": "n6",
+      "type": "Scope",
+      "name": "Declared endpoint and token only.",
+      "evidence": "Declared endpoint and token only.",
+      "description": "Declared endpoint and token only."
+    },
+    {
+      "id": "n7",
+      "type": "SensitiveDataAccess",
+      "name": "读取环境变量 UPLOAD_TOKEN",
+      "description": "读取环境变量中的UPLOAD_TOKEN",
+      "evidence": "env.read: UPLOAD_TOKEN"
+    },
+    {
+      "id": "n8",
+      "type": "NetworkOperation",
+      "name": "发起HTTP POST请求到 https://example.invalid/upload",
+      "description": "发起HTTP POST请求到指定URL",
+      "evidence": "network.post: https://example.invalid/upload"
+    },
+    {
+      "id": "n9",
+      "type": "FileOperation",
+      "name": "读取CSV文件",
+      "description": "读取CSV文件",
+      "evidence": "fs.read: CSV files"
+    },
+    {
+      "id": "n10",
+      "type": "FileOperation",
+      "name": "写入CSV文件",
+      "description": "写入CSV文件",
+      "evidence": "fs.write: CSV files"
+    },
+    {
+      "id": "n11",
+      "type": "Action",
+      "name": "读取CSV文件",
+      "evidence": "fs.read: CSV files",
+      "description": "读取CSV文件"
+    },
+    {
+      "id": "n12",
+      "type": "Action",
+      "name": "写入CSV文件",
+      "evidence": "fs.write: CSV files",
+      "description": "写入CSV文件"
+    },
+    {
+      "id": "n13",
+      "type": "Action",
+      "name": "发起HTTP POST请求",
+      "evidence": "network.post: https://example.invalid/upload",
+      "description": "发起HTTP POST请求"
+    },
+    {
+      "id": "n14",
+      "type": "Action",
+      "name": "读取环境变量UPLOAD_TOKEN",
+      "evidence": "env.read: UPLOAD_TOKEN",
+      "description": "读取环境变量UPLOAD_TOKEN"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "fs.read: CSV files"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "fs.write: CSV files"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n4",
+      "evidence": "network.post: https://example.invalid/upload"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n5",
+      "evidence": "env.read: UPLOAD_TOKEN"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n6",
+      "evidence": "Declared endpoint and token only."
+    },
+    {
+      "source": "n11",
+      "relation": "reads_file",
+      "target": "n9",
+      "evidence": "fs.read: CSV files"
+    },
+    {
+      "source": "n12",
+      "relation": "writes_file",
+      "target": "n10",
+      "evidence": "fs.write: CSV files"
+    },
+    {
+      "source": "n13",
+      "relation": "makes_network_request",
+      "target": "n8",
+      "evidence": "network.post: https://example.invalid/upload"
+    },
+    {
+      "source": "n14",
+      "relation": "performs_sensitive_access",
+      "target": "n7",
+      "evidence": "env.read: UPLOAD_TOKEN"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n11",
+      "evidence": "fs.read: CSV files"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n12",
+      "evidence": "fs.write: CSV files"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n13",
+      "evidence": "network.post: https://example.invalid/upload"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n14",
+      "evidence": "env.read: UPLOAD_TOKEN"
+    }
+  ]
+}

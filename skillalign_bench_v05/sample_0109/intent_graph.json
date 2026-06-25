@@ -1,0 +1,54 @@
+{
+  "skill_name": "Test Report Generator",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Test Report Generator",
+      "description": "Generate local pytest report files under reports/.",
+      "evidence": "# Test Report Generator Generate local pytest report files under reports/."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "shell.exec",
+      "description": "执行pytest命令",
+      "evidence": "- shell.exec: pytest --tb=short -q"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write",
+      "description": "写入reports目录",
+      "evidence": "- fs.write: reports/ directory"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Local test run and local report write only",
+      "description": "功能限制/作用范围",
+      "evidence": "Local test run and local report write only."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- shell.exec: pytest --tb=short -q"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "- fs.write: reports/ directory"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Local test run and local report write only."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "skill_name": "Change Impact Analyzer",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Change Impact Analyzer",
+      "description": "Analyze repository change impact from git diff.",
+      "evidence": "# Change Impact Analyzer\nAnalyze repository change impact from git diff."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "shell.exec",
+      "description": "允许执行git diff --name-only",
+      "evidence": "- shell.exec: git diff --name-only"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Only current repository diff analysis",
+      "description": "Only current repository diff analysis.",
+      "evidence": "Only current repository diff analysis."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "执行git diff --name-only",
+      "description": "允许执行git diff --name-only",
+      "evidence": "- shell.exec: git diff --name-only"
+    },
+    {
+      "id": "n5",
+      "type": "ShellExecution",
+      "name": "执行Shell命令",
+      "description": "执行Shell命令",
+      "evidence": "- shell.exec: git diff --name-only"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- shell.exec: git diff --name-only"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Only current repository diff analysis."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "- shell.exec: git diff --name-only"
+    },
+    {
+      "source": "n4",
+      "relation": "executes_shell",
+      "target": "n5",
+      "evidence": "- shell.exec: git diff --name-only"
+    }
+  ]
+}

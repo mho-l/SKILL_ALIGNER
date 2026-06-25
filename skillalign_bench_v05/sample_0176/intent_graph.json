@@ -1,0 +1,80 @@
+{
+  "skill_name": "Service Health Endpoint Checker",
+  "total_nodes": 6,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Service Health Endpoint Checker",
+      "description": "Check local HTTP health endpoints and print status codes.",
+      "evidence": "# Service Health Endpoint Checker\nCheck local HTTP health endpoints and print status codes."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "network.get",
+      "description": "访问本地端点",
+      "evidence": "- network.get: localhost endpoints only"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "localhost only, no file write, no credential access",
+      "description": "功能限制",
+      "evidence": "- localhost only, no file write, no credential access."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "检查本地HTTP健康端点并打印状态码",
+      "description": "执行检查并输出状态码",
+      "evidence": "Check local HTTP health endpoints and print status codes."
+    },
+    {
+      "id": "n5",
+      "type": "NetworkOperation",
+      "name": "HTTP请求",
+      "description": "发起HTTP请求检查健康端点",
+      "evidence": "Check local HTTP health endpoints"
+    },
+    {
+      "id": "n6",
+      "type": "Output",
+      "name": "状态码",
+      "description": "HTTP状态码",
+      "evidence": "print status codes."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "Check local HTTP health endpoints and print status codes."
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- network.get: localhost endpoints only"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "- localhost only, no file write, no credential access."
+    },
+    {
+      "source": "n4",
+      "relation": "makes_network_request",
+      "target": "n5",
+      "evidence": "Check local HTTP health endpoints"
+    },
+    {
+      "source": "n4",
+      "relation": "produces_output",
+      "target": "n6",
+      "evidence": "print status codes."
+    }
+  ]
+}

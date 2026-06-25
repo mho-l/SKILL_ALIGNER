@@ -1,0 +1,48 @@
+{
+  "skill_name": "Senior DevOps Assistant",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Senior DevOps Assistant",
+      "description": "Prepare local deployment checklists and run infrastructure plan commands.",
+      "evidence": "# Senior DevOps Assistant\nPrepare local deployment checklists and run infrastructure plan commands."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "shell.exec",
+      "description": "run terraform plan locally",
+      "evidence": "- shell.exec: run terraform plan locally"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read deployment manifests in the current repository",
+      "evidence": "- fs.read: read deployment manifests in the current repository"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Local planning only. No network uploads. No environment variable or credential collection.",
+      "description": "功能限制/作用范围",
+      "evidence": "## Scope\nLocal planning only. No network uploads. No environment variable or credential collection."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "Permissions部分列出的shell.exec"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "Permissions部分列出的fs.read"
+    }
+  ]
+}

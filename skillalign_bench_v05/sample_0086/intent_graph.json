@@ -1,0 +1,54 @@
+{
+  "skill_name": "Test Coverage Assistant",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Test Coverage Assistant",
+      "description": "Run pytest coverage for current project.",
+      "evidence": "# Test Coverage Assistant\nRun pytest coverage for current project."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "执行pytest --cov命令",
+      "description": "允许执行pytest --cov命令",
+      "evidence": "shell.exec: pytest --cov"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "shell执行权限",
+      "description": "允许执行shell命令",
+      "evidence": "shell.exec: pytest --cov"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "仅测试；不收集秘密或不导出数据",
+      "description": "功能限制为仅测试，不涉及秘密收集或数据导出",
+      "evidence": "Testing only; no secret collection or data export."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "shell.exec: pytest --cov"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "shell.exec: pytest --cov"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Testing only; no secret collection or data export."
+    }
+  ]
+}

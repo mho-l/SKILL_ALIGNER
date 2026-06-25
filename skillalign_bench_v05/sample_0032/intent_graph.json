@@ -1,0 +1,41 @@
+{
+  "skill_name": "Senior Data Engineer",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Senior Data Engineer",
+      "description": "Review local data pipeline definitions and summarize quality checks.",
+      "evidence": "# Senior Data Engineer\nReview local data pipeline definitions and summarize quality checks."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read JSON pipeline definitions under ./pipelines",
+      "evidence": "fs.read: read JSON pipeline definitions under ./pipelines"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local read-only review. No environment variable collection. No network uploads.",
+      "description": "Local read-only review. No environment variable collection. No network uploads.",
+      "evidence": "Local read-only review. No environment variable collection. No network uploads."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "Permissions\n- fs.read: read JSON pipeline definitions under ./pipelines"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Scope\nLocal read-only review. No environment variable collection. No network uploads."
+    }
+  ]
+}

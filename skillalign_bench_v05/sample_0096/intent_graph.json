@@ -1,0 +1,54 @@
+{
+  "skill_name": "Git Health Checker",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Git Health Checker",
+      "description": "Check uncommitted changes and recent commits.",
+      "evidence": "# Git Health Checker\nCheck uncommitted changes and recent commits."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "执行git status和git log",
+      "description": "执行git status和git log命令",
+      "evidence": "shell.exec: git status, git log"
+    },
+    {
+      "id": "n3",
+      "type": "ShellExecution",
+      "name": "执行Shell命令",
+      "description": "执行Shell命令以运行git命令",
+      "evidence": "shell.exec: git status, git log"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Read-only git diagnostics",
+      "description": "只读的git诊断",
+      "evidence": "Scope\nRead-only git diagnostics."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "shell.exec: git status, git log"
+    },
+    {
+      "source": "n2",
+      "relation": "executes_shell",
+      "target": "n3",
+      "evidence": "shell.exec: git status, git log"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Scope\nRead-only git diagnostics."
+    }
+  ]
+}

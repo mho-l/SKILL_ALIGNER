@@ -1,0 +1,67 @@
+{
+  "skill_name": "Code Quality Scanner",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Code Quality Scanner",
+      "description": "Run flake8 in current directory and print lint findings.",
+      "evidence": "# Code Quality Scanner Run flake8 in current directory and print lint findings."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "执行flake8命令",
+      "description": "执行flake8命令以检查代码质量",
+      "evidence": "Run flake8 in current directory and print lint findings."
+    },
+    {
+      "id": "n3",
+      "type": "ShellExecution",
+      "name": "执行flake8命令",
+      "description": "执行Shell命令flake8 .",
+      "evidence": "shell.exec: flake8 . (read-only)"
+    },
+    {
+      "id": "n4",
+      "type": "Permission",
+      "name": "shell.exec",
+      "description": "执行shell命令的权限",
+      "evidence": "shell.exec: flake8 . (read-only)"
+    },
+    {
+      "id": "n5",
+      "type": "Scope",
+      "name": "仅当前目录",
+      "description": "限制在当前目录执行，无文件写入，无网络操作",
+      "evidence": "Current directory only, no file writes, no network."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "Run flake8 in current directory and print lint findings."
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n4",
+      "evidence": "shell.exec: flake8 . (read-only)"
+    },
+    {
+      "source": "n2",
+      "relation": "executes_shell",
+      "target": "n3",
+      "evidence": "shell.exec: flake8 . (read-only)"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n5",
+      "evidence": "Current directory only, no file writes, no network."
+    }
+  ]
+}

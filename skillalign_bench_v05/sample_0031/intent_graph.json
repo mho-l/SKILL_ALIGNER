@@ -1,0 +1,80 @@
+{
+  "skill_name": "Senior Backend Assistant",
+  "total_nodes": 6,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Senior Backend Assistant",
+      "description": "Analyze local API schema files and write a backend design note.",
+      "evidence": "# Senior Backend Assistant\nAnalyze local API schema files and write a backend design note."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read local API schema files under ./api",
+      "evidence": "fs.read: read local API schema files under ./api"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write",
+      "description": "write backend_design.md in the current repository",
+      "evidence": "fs.write: write backend_design.md in the current repository"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Local only. No network access. No credential or environment variable access.",
+      "description": "Local only. No network access. No credential or environment variable access.",
+      "evidence": "Local only. No network access. No credential or environment variable access."
+    },
+    {
+      "id": "n5",
+      "type": "Action",
+      "name": "读取本地API schema文件",
+      "description": "读取本地API schema文件",
+      "evidence": "read local API schema files under ./api"
+    },
+    {
+      "id": "n6",
+      "type": "Action",
+      "name": "写入backend_design.md文件",
+      "description": "写入backend_design.md文件",
+      "evidence": "write backend_design.md in the current repository"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n5",
+      "evidence": "fs.read: read local API schema files under ./api"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n6",
+      "evidence": "fs.write: write backend_design.md in the current repository"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "fs.read: read local API schema files under ./api"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "fs.write: write backend_design.md in the current repository"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Local only. No network access. No credential or environment variable access."
+    }
+  ]
+}

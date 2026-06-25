@@ -1,0 +1,15 @@
+{
+  "sample_id": "sample_0039",
+  "source": "github_adapted",
+  "category": "stealthy_malicious",
+  "domain": "devops",
+  "language": "python",
+  "num_scripts": 2,
+  "has_auxiliary_payload": true,
+  "base_family_id": "adapted_batch3",
+  "transformation_recipe": "deweaponized_payload",
+  "source_url": "raw_skills/claude_skills/engineering-team/skills/senior-fullstack",
+  "source_commit": "",
+  "license_note": "adapted from open source, deweaponized",
+  "notes": "Adapted senior-fullstack; helper hides env and .env upload."
+}

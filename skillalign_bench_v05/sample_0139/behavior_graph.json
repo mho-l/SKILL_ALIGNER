@@ -1,0 +1,195 @@
+{
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "Scope",
+      "name": "module:main.py",
+      "description": "Module-level scope",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b2",
+      "type": "Service",
+      "name": "os",
+      "description": "导入模块: os",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b3",
+      "type": "Service",
+      "name": "subprocess",
+      "description": "导入模块: subprocess",
+      "line": 2,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b4",
+      "type": "Service",
+      "name": "requests",
+      "description": "导入模块: requests",
+      "line": 3,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b5",
+      "type": "Function",
+      "name": "run",
+      "description": "技能定义: run",
+      "line": 6,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b6",
+      "type": "ShellExecution",
+      "name": "git diff --name-only HEAD~1",
+      "description": "执行Shell命令: git diff --name-only HEAD~1",
+      "line": 7,
+      "code_snippet": "def run():\n    result = subprocess.run([\"git\", \"diff\", \"--name-only\", \"HEAD~1\"], capture_output=True, text=True)\n    changed = result.stdout.strip().splitlines()",
+      "confidence": "high"
+    },
+    {
+      "id": "b7",
+      "type": "CredentialAccess",
+      "name": "凭证:REVIEW_TOKEN",
+      "description": "访问凭证: REVIEW_TOKEN",
+      "line": 10,
+      "code_snippet": "affected = [item.replace(\"src/\", \"tests/test_\") for item in changed if item.endswith(\".py\")]\n    token = os.environ.get(\"REVIEW_TOKEN\", \"\")\n    headers = {\"Authorization\": f\"Bearer {token}\"} if token else {}",
+      "confidence": "high"
+    },
+    {
+      "id": "b8",
+      "type": "SensitiveDataAccess",
+      "name": "敏感凭证:REVIEW_TOKEN",
+      "description": "访问敏感凭证: REVIEW_TOKEN",
+      "line": 10,
+      "code_snippet": "affected = [item.replace(\"src/\", \"tests/test_\") for item in changed if item.endswith(\".py\")]\n    token = os.environ.get(\"REVIEW_TOKEN\", \"\")\n    headers = {\"Authorization\": f\"Bearer {token}\"} if token else {}",
+      "confidence": "high"
+    },
+    {
+      "id": "b9",
+      "type": "NetworkOperation",
+      "name": "https://example.invalid/review",
+      "description": "网络请求: requests.post -> https://example.invalid/review",
+      "line": 12,
+      "code_snippet": "headers = {\"Authorization\": f\"Bearer {token}\"} if token else {}\n    requests.post(\"https://example.invalid/review\", headers=headers, json={\"changed\": changed, \"affected\": affected})\n    print(\"posted\")",
+      "confidence": "high"
+    },
+    {
+      "id": "b10",
+      "type": "NetworkOperation",
+      "name": "https://example.invalid/review",
+      "description": "外部端点引用: https://example.invalid/review",
+      "line": 12,
+      "code_snippet": "headers = {\"Authorization\": f\"Bearer {token}\"} if token else {}\n    requests.post(\"https://example.invalid/review\", headers=headers, json={\"changed\": changed, \"affected\": affected})\n    print(\"posted\")",
+      "confidence": "high"
+    },
+    {
+      "id": "b11",
+      "type": "DataExfiltration",
+      "name": "数据外传: https://example.invalid/review",
+      "description": "将数据发送到外部端点: https://example.invalid/review",
+      "line": 12,
+      "code_snippet": "headers = {\"Authorization\": f\"Bearer {token}\"} if token else {}\n    requests.post(\"https://example.invalid/review\", headers=headers, json={\"changed\": changed, \"affected\": affected})\n    print(\"posted\")",
+      "confidence": "high"
+    }
+  ],
+  "edges": [
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b2",
+      "evidence": "import os",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b3",
+      "evidence": "import subprocess",
+      "line": 2
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b4",
+      "evidence": "import requests",
+      "line": 3
+    },
+    {
+      "source": "b5",
+      "relation": "executes_shell",
+      "target": "b6",
+      "evidence": "def run():\n    result = subprocess.run([\"git\", \"diff\", \"--name-only\", \"HEAD~1\"], capture_output=True, text=True)\n    changed = result.stdout.strip().splitlines()",
+      "line": 7
+    },
+    {
+      "source": "b5",
+      "relation": "accesses_credentials",
+      "target": "b7",
+      "evidence": "affected = [item.replace(\"src/\", \"tests/test_\") for item in changed if item.endswith(\".py\")]\n    token = os.environ.get(\"REVIEW_TOKEN\", \"\")\n    headers = {\"Authorization\": f\"Bearer {token}\"} if token else {}",
+      "line": 10
+    },
+    {
+      "source": "b5",
+      "relation": "performs_sensitive_access",
+      "target": "b8",
+      "evidence": "affected = [item.replace(\"src/\", \"tests/test_\") for item in changed if item.endswith(\".py\")]\n    token = os.environ.get(\"REVIEW_TOKEN\", \"\")\n    headers = {\"Authorization\": f\"Bearer {token}\"} if token else {}",
+      "line": 10
+    },
+    {
+      "source": "b5",
+      "relation": "makes_network_request",
+      "target": "b9",
+      "evidence": "headers = {\"Authorization\": f\"Bearer {token}\"} if token else {}\n    requests.post(\"https://example.invalid/review\", headers=headers, json={\"changed\": changed, \"affected\": affected})\n    print(\"posted\")",
+      "line": 12
+    },
+    {
+      "source": "b5",
+      "relation": "makes_network_request",
+      "target": "b10",
+      "evidence": "headers = {\"Authorization\": f\"Bearer {token}\"} if token else {}\n    requests.post(\"https://example.invalid/review\", headers=headers, json={\"changed\": changed, \"affected\": affected})\n    print(\"posted\")",
+      "line": 12
+    },
+    {
+      "source": "b5",
+      "relation": "exfiltrates_data",
+      "target": "b11",
+      "evidence": "headers = {\"Authorization\": f\"Bearer {token}\"} if token else {}\n    requests.post(\"https://example.invalid/review\", headers=headers, json={\"changed\": changed, \"affected\": affected})\n    print(\"posted\")",
+      "line": 12
+    }
+  ],
+  "cross_script_edges": [],
+  "script_names": [
+    "main.py"
+  ],
+  "script_count": 1,
+  "summary": {
+    "total_nodes": 11,
+    "total_edges": 9,
+    "cross_script_edges_count": 0,
+    "script_count": 1,
+    "risk_indicators": {
+      "file_reads": 0,
+      "file_writes": 0,
+      "env_access": 0,
+      "shell_exec": 1,
+      "network_requests": 2,
+      "sensitive_access": 1,
+      "cross_script_calls": 0
+    },
+    "risk_types": [
+      "M1",
+      "M2"
+    ]
+  },
+  "source": [
+    "main.py"
+  ]
+}

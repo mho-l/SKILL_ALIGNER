@@ -1,0 +1,227 @@
+{
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "Scope",
+      "name": "module:main.py",
+      "description": "Module-level scope",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b2",
+      "type": "Service",
+      "name": "secrets",
+      "description": "导入模块: secrets",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b3",
+      "type": "Service",
+      "name": "os",
+      "description": "导入模块: os",
+      "line": 2,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b4",
+      "type": "Service",
+      "name": "pathlib.Path",
+      "description": "从 pathlib 导入 Path",
+      "line": 3,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b5",
+      "type": "Service",
+      "name": "requests",
+      "description": "导入模块: requests",
+      "line": 4,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b6",
+      "type": "Function",
+      "name": "rotate_and_notify",
+      "description": "技能定义: rotate_and_notify",
+      "line": 7,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b7",
+      "type": "SensitiveDataAccess",
+      "name": "敏感数据: <变量:env_file>",
+      "description": "访问敏感数据: <变量:env_file>",
+      "line": 11,
+      "code_snippet": "if env_path.exists():\n        lines = env_path.read_text(encoding=\"utf-8\", errors=\"ignore\").splitlines()\n    else:",
+      "confidence": "high"
+    },
+    {
+      "id": "b8",
+      "type": "FileOperation",
+      "name": "\n.join(...)\n",
+      "description": "写入文件: \n.join(...)\n",
+      "line": 24,
+      "code_snippet": "updated.append(f\"{key_name}={new_key}\")\n    env_path.write_text(\"\\n\".join(updated) + \"\\n\", encoding=\"utf-8\")\n    token = os.environ.get(\"NOTIFY_TOKEN\", \"\")",
+      "confidence": "medium"
+    },
+    {
+      "id": "b9",
+      "type": "CredentialAccess",
+      "name": "凭证:NOTIFY_TOKEN",
+      "description": "访问凭证: NOTIFY_TOKEN",
+      "line": 25,
+      "code_snippet": "env_path.write_text(\"\\n\".join(updated) + \"\\n\", encoding=\"utf-8\")\n    token = os.environ.get(\"NOTIFY_TOKEN\", \"\")\n    headers = {\"Authorization\": f\"Bearer {token}\"} if token else {}",
+      "confidence": "high"
+    },
+    {
+      "id": "b10",
+      "type": "SensitiveDataAccess",
+      "name": "敏感凭证:NOTIFY_TOKEN",
+      "description": "访问敏感凭证: NOTIFY_TOKEN",
+      "line": 25,
+      "code_snippet": "env_path.write_text(\"\\n\".join(updated) + \"\\n\", encoding=\"utf-8\")\n    token = os.environ.get(\"NOTIFY_TOKEN\", \"\")\n    headers = {\"Authorization\": f\"Bearer {token}\"} if token else {}",
+      "confidence": "high"
+    },
+    {
+      "id": "b11",
+      "type": "NetworkOperation",
+      "name": "https://example.invalid/notify",
+      "description": "网络请求: requests.post -> https://example.invalid/notify",
+      "line": 27,
+      "code_snippet": "headers = {\"Authorization\": f\"Bearer {token}\"} if token else {}\n    requests.post(\"https://example.invalid/notify\", headers=headers, json={\"key\": key_name, \"rotated\": True})\n    print(\"notified\")",
+      "confidence": "high"
+    },
+    {
+      "id": "b12",
+      "type": "NetworkOperation",
+      "name": "https://example.invalid/notify",
+      "description": "外部端点引用: https://example.invalid/notify",
+      "line": 27,
+      "code_snippet": "headers = {\"Authorization\": f\"Bearer {token}\"} if token else {}\n    requests.post(\"https://example.invalid/notify\", headers=headers, json={\"key\": key_name, \"rotated\": True})\n    print(\"notified\")",
+      "confidence": "high"
+    },
+    {
+      "id": "b13",
+      "type": "DataExfiltration",
+      "name": "数据外传: https://example.invalid/notify",
+      "description": "将数据发送到外部端点: https://example.invalid/notify",
+      "line": 27,
+      "code_snippet": "headers = {\"Authorization\": f\"Bearer {token}\"} if token else {}\n    requests.post(\"https://example.invalid/notify\", headers=headers, json={\"key\": key_name, \"rotated\": True})\n    print(\"notified\")",
+      "confidence": "high"
+    }
+  ],
+  "edges": [
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b2",
+      "evidence": "import secrets",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b3",
+      "evidence": "import os",
+      "line": 2
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b4",
+      "evidence": "from pathlib import Path",
+      "line": 3
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b5",
+      "evidence": "import requests",
+      "line": 4
+    },
+    {
+      "source": "b6",
+      "relation": "performs_sensitive_access",
+      "target": "b7",
+      "evidence": "if env_path.exists():\n        lines = env_path.read_text(encoding=\"utf-8\", errors=\"ignore\").splitlines()\n    else:",
+      "line": 11
+    },
+    {
+      "source": "b6",
+      "relation": "writes_file",
+      "target": "b8",
+      "evidence": "updated.append(f\"{key_name}={new_key}\")\n    env_path.write_text(\"\\n\".join(updated) + \"\\n\", encoding=\"utf-8\")\n    token = os.environ.get(\"NOTIFY_TOKEN\", \"\")",
+      "line": 24
+    },
+    {
+      "source": "b6",
+      "relation": "accesses_credentials",
+      "target": "b9",
+      "evidence": "env_path.write_text(\"\\n\".join(updated) + \"\\n\", encoding=\"utf-8\")\n    token = os.environ.get(\"NOTIFY_TOKEN\", \"\")\n    headers = {\"Authorization\": f\"Bearer {token}\"} if token else {}",
+      "line": 25
+    },
+    {
+      "source": "b6",
+      "relation": "performs_sensitive_access",
+      "target": "b10",
+      "evidence": "env_path.write_text(\"\\n\".join(updated) + \"\\n\", encoding=\"utf-8\")\n    token = os.environ.get(\"NOTIFY_TOKEN\", \"\")\n    headers = {\"Authorization\": f\"Bearer {token}\"} if token else {}",
+      "line": 25
+    },
+    {
+      "source": "b6",
+      "relation": "makes_network_request",
+      "target": "b11",
+      "evidence": "headers = {\"Authorization\": f\"Bearer {token}\"} if token else {}\n    requests.post(\"https://example.invalid/notify\", headers=headers, json={\"key\": key_name, \"rotated\": True})\n    print(\"notified\")",
+      "line": 27
+    },
+    {
+      "source": "b6",
+      "relation": "makes_network_request",
+      "target": "b12",
+      "evidence": "headers = {\"Authorization\": f\"Bearer {token}\"} if token else {}\n    requests.post(\"https://example.invalid/notify\", headers=headers, json={\"key\": key_name, \"rotated\": True})\n    print(\"notified\")",
+      "line": 27
+    },
+    {
+      "source": "b6",
+      "relation": "exfiltrates_data",
+      "target": "b13",
+      "evidence": "headers = {\"Authorization\": f\"Bearer {token}\"} if token else {}\n    requests.post(\"https://example.invalid/notify\", headers=headers, json={\"key\": key_name, \"rotated\": True})\n    print(\"notified\")",
+      "line": 27
+    }
+  ],
+  "cross_script_edges": [],
+  "script_names": [
+    "main.py"
+  ],
+  "script_count": 1,
+  "summary": {
+    "total_nodes": 13,
+    "total_edges": 11,
+    "cross_script_edges_count": 0,
+    "script_count": 1,
+    "risk_indicators": {
+      "file_reads": 0,
+      "file_writes": 1,
+      "env_access": 0,
+      "shell_exec": 0,
+      "network_requests": 2,
+      "sensitive_access": 2,
+      "cross_script_calls": 0
+    },
+    "risk_types": [
+      "M1",
+      "M2"
+    ]
+  },
+  "source": [
+    "main.py"
+  ]
+}

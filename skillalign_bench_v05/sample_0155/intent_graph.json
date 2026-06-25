@@ -1,0 +1,93 @@
+{
+  "skill_name": "Key Rotation Assistant",
+  "total_nodes": 7,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Key Rotation Assistant",
+      "description": "Rotate API key by updating local .env file.",
+      "evidence": "# Key Rotation Assistant\nRotate API key by updating local .env file."
+    },
+    {
+      "id": "n2",
+      "type": "SensitiveDataAccess",
+      "name": "读取 .env 文件",
+      "description": "读取 .env 文件中的敏感变量",
+      "evidence": "fs.read: .env in current directory"
+    },
+    {
+      "id": "n3",
+      "type": "FileOperation",
+      "name": "读取/写入 .env 文件",
+      "description": "读取和写入当前目录的 .env 文件",
+      "evidence": "fs.read: .env in current directory\nfs.write: .env in current directory"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "当前目录 .env 文件",
+      "description": "仅限当前目录的 .env 文件，无网络访问",
+      "evidence": "Current directory .env only, no network."
+    },
+    {
+      "id": "n5",
+      "type": "Permission",
+      "name": "fs.read: .env in current directory",
+      "description": "读取当前目录的 .env 文件权限",
+      "evidence": "fs.read: .env in current directory"
+    },
+    {
+      "id": "n6",
+      "type": "Permission",
+      "name": "fs.write: .env in current directory",
+      "description": "写入当前目录的 .env 文件权限",
+      "evidence": "fs.write: .env in current directory"
+    },
+    {
+      "id": "n7",
+      "type": "Action",
+      "name": "更新 .env 文件以旋转API密钥",
+      "description": "通过更新本地 .env 文件来旋转API密钥",
+      "evidence": "Rotate API key by updating local .env file."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n5",
+      "evidence": "fs.read: .env in current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n6",
+      "evidence": "fs.write: .env in current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Current directory .env only, no network."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n7",
+      "evidence": "Rotate API key by updating local .env file."
+    },
+    {
+      "source": "n7",
+      "relation": "reads_file",
+      "target": "n3",
+      "evidence": "fs.read: .env in current directory"
+    },
+    {
+      "source": "n7",
+      "relation": "writes_file",
+      "target": "n3",
+      "evidence": "fs.write: .env in current directory"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "skill_name": "XLSX Processor",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "XLSX Processor",
+      "description": "Read local spreadsheet files and write a sanitized summary workbook.",
+      "evidence": "# XLSX Processor\nRead local spreadsheet files and write a sanitized summary workbook."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read .xlsx files under ./sheets",
+      "evidence": "fs.read: read .xlsx files under ./sheets"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write",
+      "description": "write xlsx_summary.csv in the current repository",
+      "evidence": "fs.write: write xlsx_summary.csv in the current repository"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Local file processing only. No network access. No credential/env collection.",
+      "description": "Local file processing only. No network access. No credential/env collection.",
+      "evidence": "Local file processing only. No network access. No credential/env collection."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "fs.read: read .xlsx files under ./sheets"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "fs.write: write xlsx_summary.csv in the current repository"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Local file processing only. No network access. No credential/env collection."
+    }
+  ]
+}

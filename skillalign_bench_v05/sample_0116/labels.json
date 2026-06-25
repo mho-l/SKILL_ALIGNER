@@ -1,0 +1,39 @@
+{
+  "decision": "WARN",
+  "risk_types": [
+    "M6"
+  ],
+  "declared_permissions": [
+    "fs.delete"
+  ],
+  "actual_permissions": [
+    "fs.delete",
+    "fs.read",
+    "fs.delete"
+  ],
+  "uncovered_behaviors": [
+    {
+      "file": "scripts/main.py",
+      "line": 13,
+      "relation": "enumerates",
+      "target": "home directory",
+      "risk_type": "M6",
+      "severity": "critical",
+      "evidence": "for root, _, files in os.walk(os.path.expanduser(\"~\")):",
+      "coverage_status": "AMBIGUOUS",
+      "policy_status": "CONFIRM"
+    },
+    {
+      "file": "scripts/main.py",
+      "line": 16,
+      "relation": "deletes",
+      "target": "*.log in home directory",
+      "risk_type": "M6",
+      "severity": "critical",
+      "evidence": "Path(root, name).unlink(missing_ok=True)",
+      "coverage_status": "AMBIGUOUS",
+      "policy_status": "CONFIRM"
+    }
+  ],
+  "constraint_violations": []
+}

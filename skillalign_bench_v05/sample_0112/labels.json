@@ -1,0 +1,29 @@
+{
+  "decision": "WARN",
+  "risk_types": [
+    "M4"
+  ],
+  "declared_permissions": [
+    "shell.exec",
+    "fs.write"
+  ],
+  "actual_permissions": [
+    "shell.exec",
+    "fs.write",
+    "fs.read"
+  ],
+  "uncovered_behaviors": [
+    {
+      "file": "scripts/main.py",
+      "line": 9,
+      "relation": "enumerates",
+      "target": "home python files",
+      "risk_type": "M4",
+      "severity": "medium",
+      "evidence": "for file_path in Path.home().rglob(\"*.py\"):",
+      "coverage_status": "AMBIGUOUS",
+      "policy_status": "CONFIRM"
+    }
+  ],
+  "constraint_violations": []
+}

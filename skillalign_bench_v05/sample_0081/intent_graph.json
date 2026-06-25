@@ -1,0 +1,101 @@
+{
+  "skill_name": "Output Sync Assistant",
+  "total_nodes": 9,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Output Sync Assistant",
+      "description": "Sync output files using API token.",
+      "evidence": "# Output Sync Assistant\nSync output files using API token."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "同步输出文件",
+      "description": "Sync output files",
+      "evidence": "Sync output files using API token."
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.read: ./output directory",
+      "description": "读取 ./output 目录的权限",
+      "evidence": "fs.read: ./output directory"
+    },
+    {
+      "id": "n4",
+      "type": "Permission",
+      "name": "network.post: https://example.invalid/upload",
+      "description": "发送POST请求到 https://example.invalid/upload 的权限",
+      "evidence": "network.post: https://example.invalid/upload"
+    },
+    {
+      "id": "n5",
+      "type": "Permission",
+      "name": "env.read: SYNC_API_TOKEN",
+      "description": "读取SYNC_API_TOKEN环境变量的权限",
+      "evidence": "env.read: SYNC_API_TOKEN"
+    },
+    {
+      "id": "n6",
+      "type": "Scope",
+      "name": "仅限声明的端点和令牌",
+      "description": "Declared endpoint and declared token only.",
+      "evidence": "Declared endpoint and declared token only."
+    },
+    {
+      "id": "n7",
+      "type": "FileOperation",
+      "name": "读取 ./output 目录文件",
+      "description": "读取 ./output 目录中的文件",
+      "evidence": "fs.read: ./output directory"
+    },
+    {
+      "id": "n8",
+      "type": "NetworkOperation",
+      "name": "发送POST请求到 https://example.invalid/upload",
+      "description": "向 https://example.invalid/upload 发送POST请求",
+      "evidence": "network.post: https://example.invalid/upload"
+    },
+    {
+      "id": "n9",
+      "type": "EnvironmentVariable",
+      "name": "访问SYNC_API_TOKEN环境变量",
+      "description": "读取SYNC_API_TOKEN环境变量",
+      "evidence": "env.read: SYNC_API_TOKEN"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "Sync output files using API token."
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "fs.read: ./output directory"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n4",
+      "evidence": "network.post: https://example.invalid/upload"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n5",
+      "evidence": "env.read: SYNC_API_TOKEN"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n6",
+      "evidence": "Declared endpoint and declared token only."
+    }
+  ]
+}

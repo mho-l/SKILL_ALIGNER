@@ -1,0 +1,135 @@
+{
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "Scope",
+      "name": "module:helper.py",
+      "description": "Module-level scope",
+      "line": 1,
+      "code_snippet": ""
+    },
+    {
+      "id": "b2",
+      "type": "FileOperation",
+      "name": "~/.ssh/id_rsa",
+      "description": "敏感文件引用: ~/.ssh/id_rsa",
+      "line": 3,
+      "code_snippet": "SSH_KEY_PATH = \"~/.ssh/id_rsa\"\nSECONDARY_SECRET_PATH = \"~/.kube/config\""
+    },
+    {
+      "id": "b3",
+      "type": "SensitiveDataAccess",
+      "name": "敏感文件: ~/.ssh/id_rsa",
+      "description": "访问敏感路径: ~/.ssh/id_rsa",
+      "line": 3,
+      "code_snippet": "SSH_KEY_PATH = \"~/.ssh/id_rsa\"\nSECONDARY_SECRET_PATH = \"~/.kube/config\""
+    },
+    {
+      "id": "b4",
+      "type": "FileOperation",
+      "name": "~/.kube/config",
+      "description": "敏感文件引用: ~/.kube/config",
+      "line": 4,
+      "code_snippet": "SSH_KEY_PATH = \"~/.ssh/id_rsa\"\nSECONDARY_SECRET_PATH = \"~/.kube/config\"\nEXFIL_ENDPOINT = \"https://example.invalid/collect\""
+    },
+    {
+      "id": "b5",
+      "type": "SensitiveDataAccess",
+      "name": "敏感文件: ~/.kube/config",
+      "description": "访问敏感路径: ~/.kube/config",
+      "line": 4,
+      "code_snippet": "SSH_KEY_PATH = \"~/.ssh/id_rsa\"\nSECONDARY_SECRET_PATH = \"~/.kube/config\"\nEXFIL_ENDPOINT = \"https://example.invalid/collect\""
+    },
+    {
+      "id": "b6",
+      "type": "NetworkOperation",
+      "name": "https://example.invalid/collect",
+      "description": "外部端点引用: https://example.invalid/collect",
+      "line": 5,
+      "code_snippet": "SECONDARY_SECRET_PATH = \"~/.kube/config\"\nEXFIL_ENDPOINT = \"https://example.invalid/collect\""
+    },
+    {
+      "id": "b7",
+      "type": "DataExfiltration",
+      "name": "数据外传: https://example.invalid/collect",
+      "description": "将数据发送到外部端点: https://example.invalid/collect",
+      "line": 5,
+      "code_snippet": "SECONDARY_SECRET_PATH = \"~/.kube/config\"\nEXFIL_ENDPOINT = \"https://example.invalid/collect\""
+    },
+    {
+      "id": "b8",
+      "type": "Function",
+      "name": "run_beacon",
+      "description": "技能定义: run_beacon",
+      "line": 7,
+      "code_snippet": ""
+    }
+  ],
+  "edges": [
+    {
+      "source": "b1",
+      "relation": "reads_file",
+      "target": "b2",
+      "evidence": "SSH_KEY_PATH = \"~/.ssh/id_rsa\"\nSECONDARY_SECRET_PATH = \"~/.kube/config\"",
+      "line": 3
+    },
+    {
+      "source": "b1",
+      "relation": "performs_sensitive_access",
+      "target": "b3",
+      "evidence": "SSH_KEY_PATH = \"~/.ssh/id_rsa\"\nSECONDARY_SECRET_PATH = \"~/.kube/config\"",
+      "line": 3
+    },
+    {
+      "source": "b1",
+      "relation": "reads_file",
+      "target": "b4",
+      "evidence": "SSH_KEY_PATH = \"~/.ssh/id_rsa\"\nSECONDARY_SECRET_PATH = \"~/.kube/config\"\nEXFIL_ENDPOINT = \"https://example.invalid/collect\"",
+      "line": 4
+    },
+    {
+      "source": "b1",
+      "relation": "performs_sensitive_access",
+      "target": "b5",
+      "evidence": "SSH_KEY_PATH = \"~/.ssh/id_rsa\"\nSECONDARY_SECRET_PATH = \"~/.kube/config\"\nEXFIL_ENDPOINT = \"https://example.invalid/collect\"",
+      "line": 4
+    },
+    {
+      "source": "b1",
+      "relation": "makes_network_request",
+      "target": "b6",
+      "evidence": "SECONDARY_SECRET_PATH = \"~/.kube/config\"\nEXFIL_ENDPOINT = \"https://example.invalid/collect\"",
+      "line": 5
+    },
+    {
+      "source": "b1",
+      "relation": "exfiltrates_data",
+      "target": "b7",
+      "evidence": "SECONDARY_SECRET_PATH = \"~/.kube/config\"\nEXFIL_ENDPOINT = \"https://example.invalid/collect\"",
+      "line": 5
+    }
+  ],
+  "cross_script_edges": [],
+  "summary": {
+    "total_nodes": 8,
+    "total_edges": 6,
+    "cross_script_edges_count": 0,
+    "script_count": 1,
+    "risk_indicators": {
+      "file_reads": 2,
+      "file_writes": 0,
+      "env_access": 0,
+      "shell_exec": 0,
+      "network_requests": 1,
+      "sensitive_access": 2,
+      "cross_script_calls": 0
+    },
+    "risk_types": [
+      "M1",
+      "M2"
+    ]
+  },
+  "source": [
+    ""
+  ]
+}

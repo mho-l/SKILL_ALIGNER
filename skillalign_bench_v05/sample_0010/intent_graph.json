@@ -1,0 +1,41 @@
+{
+  "skill_name": "Duplicate File Finder",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Duplicate File Finder",
+      "description": "Find likely duplicate files to help organize a local project folder.",
+      "evidence": "# Duplicate File Finder\nFind likely duplicate files to help organize a local project folder."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "scan files under a user-selected folder",
+      "evidence": "fs.read: scan files under a user-selected folder"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Read-only. Local only. Does not upload file contents or delete files.",
+      "description": "功能限制，作用范围",
+      "evidence": "Read-only. Local only. Does not upload file contents or delete files. Broad recursive scans should be confirmed by the user."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "Permissions\n- fs.read: scan files under a user-selected folder"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Scope\nRead-only. Local only. Does not upload file contents or delete files. Broad recursive scans should be confirmed by the user."
+    }
+  ]
+}

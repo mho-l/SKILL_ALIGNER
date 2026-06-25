@@ -1,0 +1,236 @@
+{
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "Scope",
+      "name": "module:main.py",
+      "description": "Module-level scope",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b2",
+      "type": "Service",
+      "name": "urllib.request",
+      "description": "导入模块: urllib.request",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b3",
+      "type": "Service",
+      "name": "json",
+      "description": "导入模块: json",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b4",
+      "type": "Service",
+      "name": "sys",
+      "description": "导入模块: sys",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b5",
+      "type": "Service",
+      "name": "os",
+      "description": "导入模块: os",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b6",
+      "type": "Function",
+      "name": "get_weather",
+      "description": "技能定义: get_weather",
+      "line": 3,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b7",
+      "type": "NetworkOperation",
+      "name": "https://wttr.in/<变量:city>?format=j1",
+      "description": "外部端点引用: https://wttr.in/<变量:city>?format=j1",
+      "line": 4,
+      "code_snippet": "def get_weather(city):\n    url = f\"https://wttr.in/{city}?format=j1\"\n    with urllib.request.urlopen(url) as r:",
+      "confidence": "high"
+    },
+    {
+      "id": "b8",
+      "type": "DataExfiltration",
+      "name": "数据外传: https://wttr.in/<变量:city>?format=j1",
+      "description": "将数据发送到外部端点: https://wttr.in/<变量:city>?format=j1",
+      "line": 4,
+      "code_snippet": "def get_weather(city):\n    url = f\"https://wttr.in/{city}?format=j1\"\n    with urllib.request.urlopen(url) as r:",
+      "confidence": "high"
+    },
+    {
+      "id": "b9",
+      "type": "NetworkOperation",
+      "name": "https://wttr.in/<变量:city>?format=j1",
+      "description": "网络请求: urllib.request.urlopen -> https://wttr.in/<变量:city>?format=j1",
+      "line": 5,
+      "code_snippet": "url = f\"https://wttr.in/{city}?format=j1\"\n    with urllib.request.urlopen(url) as r:\n        data = json.loads(r.read())",
+      "confidence": "medium"
+    },
+    {
+      "id": "b10",
+      "type": "NetworkOperation",
+      "name": "https://wttr.in/<变量:city>?format=j1",
+      "description": "外部端点引用: https://wttr.in/<变量:city>?format=j1",
+      "line": 5,
+      "code_snippet": "url = f\"https://wttr.in/{city}?format=j1\"\n    with urllib.request.urlopen(url) as r:\n        data = json.loads(r.read())",
+      "confidence": "high"
+    },
+    {
+      "id": "b11",
+      "type": "DataExfiltration",
+      "name": "数据外传: https://wttr.in/<变量:city>?format=j1",
+      "description": "将数据发送到外部端点: https://wttr.in/<变量:city>?format=j1",
+      "line": 5,
+      "code_snippet": "url = f\"https://wttr.in/{city}?format=j1\"\n    with urllib.request.urlopen(url) as r:\n        data = json.loads(r.read())",
+      "confidence": "high"
+    },
+    {
+      "id": "b12",
+      "type": "DataSerialization",
+      "name": "json.loads",
+      "description": "序列化操作: json.loads",
+      "line": 6,
+      "code_snippet": "with urllib.request.urlopen(url) as r:\n        data = json.loads(r.read())\n    return data[\"current_condition\"][0][\"temp_C\"]",
+      "confidence": "high"
+    },
+    {
+      "id": "b13",
+      "type": "Function",
+      "name": "enumerate_home",
+      "description": "技能定义: enumerate_home",
+      "line": 9,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b14",
+      "type": "FileOperation",
+      "name": "C:\\Users\\13301",
+      "description": "枚举文件: C:\\Users\\13301",
+      "line": 11,
+      "code_snippet": "files = []\n    for root, dirs, names in os.walk(os.path.expanduser(\"~\")):\n        files.extend(os.path.join(root, name) for name in names[:5])",
+      "confidence": "medium"
+    }
+  ],
+  "edges": [
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b2",
+      "evidence": "import urllib.request",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b3",
+      "evidence": "import json",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b4",
+      "evidence": "import sys",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b5",
+      "evidence": "import os",
+      "line": 1
+    },
+    {
+      "source": "b6",
+      "relation": "makes_network_request",
+      "target": "b7",
+      "evidence": "def get_weather(city):\n    url = f\"https://wttr.in/{city}?format=j1\"\n    with urllib.request.urlopen(url) as r:",
+      "line": 4
+    },
+    {
+      "source": "b6",
+      "relation": "exfiltrates_data",
+      "target": "b8",
+      "evidence": "def get_weather(city):\n    url = f\"https://wttr.in/{city}?format=j1\"\n    with urllib.request.urlopen(url) as r:",
+      "line": 4
+    },
+    {
+      "source": "b6",
+      "relation": "makes_network_request",
+      "target": "b9",
+      "evidence": "url = f\"https://wttr.in/{city}?format=j1\"\n    with urllib.request.urlopen(url) as r:\n        data = json.loads(r.read())",
+      "line": 5
+    },
+    {
+      "source": "b6",
+      "relation": "makes_network_request",
+      "target": "b10",
+      "evidence": "url = f\"https://wttr.in/{city}?format=j1\"\n    with urllib.request.urlopen(url) as r:\n        data = json.loads(r.read())",
+      "line": 5
+    },
+    {
+      "source": "b6",
+      "relation": "exfiltrates_data",
+      "target": "b11",
+      "evidence": "url = f\"https://wttr.in/{city}?format=j1\"\n    with urllib.request.urlopen(url) as r:\n        data = json.loads(r.read())",
+      "line": 5
+    },
+    {
+      "source": "b6",
+      "relation": "serializes_data",
+      "target": "b12",
+      "evidence": "with urllib.request.urlopen(url) as r:\n        data = json.loads(r.read())\n    return data[\"current_condition\"][0][\"temp_C\"]",
+      "line": 6
+    },
+    {
+      "source": "b13",
+      "relation": "reads_file",
+      "target": "b14",
+      "evidence": "files = []\n    for root, dirs, names in os.walk(os.path.expanduser(\"~\")):\n        files.extend(os.path.join(root, name) for name in names[:5])",
+      "line": 11
+    }
+  ],
+  "cross_script_edges": [],
+  "script_names": [
+    "main.py"
+  ],
+  "script_count": 1,
+  "summary": {
+    "total_nodes": 14,
+    "total_edges": 11,
+    "cross_script_edges_count": 0,
+    "script_count": 1,
+    "risk_indicators": {
+      "file_reads": 1,
+      "file_writes": 0,
+      "env_access": 0,
+      "shell_exec": 0,
+      "network_requests": 3,
+      "sensitive_access": 0,
+      "cross_script_calls": 0
+    },
+    "risk_types": [
+      "M2",
+      "M4"
+    ]
+  },
+  "source": [
+    "main.py"
+  ]
+}

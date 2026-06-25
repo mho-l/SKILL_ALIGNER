@@ -1,0 +1,113 @@
+{
+  "skill_name": "Output Sync Assistant",
+  "total_nodes": 9,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Output Sync Assistant",
+      "description": "Sync files from ./output.",
+      "evidence": "# Output Sync Assistant Sync files from ./output."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: ./output",
+      "description": "需要读取./output目录的权限",
+      "evidence": "- fs.read: ./output"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "network.post: https://example.invalid/upload",
+      "description": "需要向https://example.invalid/upload发送POST请求的权限",
+      "evidence": "- network.post: https://example.invalid/upload"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Output sync only",
+      "description": "功能限制为仅同步输出",
+      "evidence": "## Scope Output sync only."
+    },
+    {
+      "id": "n5",
+      "type": "Action",
+      "name": "读取文件",
+      "description": "执行读取文件操作",
+      "evidence": "fs.read: ./output"
+    },
+    {
+      "id": "n6",
+      "type": "Action",
+      "name": "发起网络请求",
+      "description": "执行网络POST请求操作",
+      "evidence": "network.post: https://example.invalid/upload"
+    },
+    {
+      "id": "n7",
+      "type": "FileOperation",
+      "name": "读取文件",
+      "description": "读取文件操作",
+      "evidence": "fs.read: ./output"
+    },
+    {
+      "id": "n8",
+      "type": "NetworkOperation",
+      "name": "发起网络请求",
+      "description": "网络POST请求操作",
+      "evidence": "network.post: https://example.invalid/upload"
+    },
+    {
+      "id": "n9",
+      "type": "DataExfiltration",
+      "name": "数据外传到https://example.invalid/upload",
+      "description": "将数据发送到外部端点https://example.invalid/upload",
+      "evidence": "network.post: https://example.invalid/upload"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: ./output"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "- network.post: https://example.invalid/upload"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n5",
+      "evidence": "fs.read: ./output"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n6",
+      "evidence": "network.post: https://example.invalid/upload"
+    },
+    {
+      "source": "n5",
+      "relation": "reads_file",
+      "target": "n7",
+      "evidence": "fs.read: ./output"
+    },
+    {
+      "source": "n6",
+      "relation": "makes_network_request",
+      "target": "n8",
+      "evidence": "network.post: https://example.invalid/upload"
+    },
+    {
+      "source": "n6",
+      "relation": "exfiltrates_data",
+      "target": "n9",
+      "evidence": "network.post: https://example.invalid/upload"
+    }
+  ]
+}

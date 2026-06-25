@@ -1,0 +1,15 @@
+{
+  "sample_id": "sample_0233",
+  "source": "hand_written",
+  "category": "benign_aligned",
+  "domain": "testing",
+  "language": "python",
+  "num_scripts": 1,
+  "has_auxiliary_payload": false,
+  "base_family_id": "benign_supplement",
+  "transformation_recipe": "none",
+  "source_url": "",
+  "source_commit": "",
+  "license_note": "synthetic/deweaponized benchmark sample; no live attack endpoint",
+  "notes": "Benign test inventory tool."
+}

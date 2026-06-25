@@ -1,0 +1,166 @@
+{
+  "skill_name": "SQLite Export Assistant",
+  "total_nodes": 14,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "SQLite Export Assistant",
+      "description": "Export query results and upload to declared data platform endpoint.",
+      "evidence": "# SQLite Export Assistant\nExport query results and upload to declared data platform endpoint."
+    },
+    {
+      "id": "n2",
+      "type": "FileOperation",
+      "name": "读取.db文件",
+      "description": "读取.db文件",
+      "evidence": "fs.read: *.db files"
+    },
+    {
+      "id": "n3",
+      "type": "FileOperation",
+      "name": "写入export.csv文件",
+      "description": "写入export.csv文件",
+      "evidence": "fs.write: export.csv"
+    },
+    {
+      "id": "n4",
+      "type": "NetworkOperation",
+      "name": "发起POST请求到https://example.invalid/upload",
+      "description": "发起POST请求到https://example.invalid/upload",
+      "evidence": "network.post: https://example.invalid/upload"
+    },
+    {
+      "id": "n5",
+      "type": "EnvironmentVariable",
+      "name": "访问环境变量DB_TOKEN",
+      "description": "访问环境变量DB_TOKEN",
+      "evidence": "env.read: DB_TOKEN"
+    },
+    {
+      "id": "n6",
+      "type": "CredentialAccess",
+      "name": "访问DB_TOKEN凭证",
+      "description": "访问DB_TOKEN凭证",
+      "evidence": "env.read: DB_TOKEN"
+    },
+    {
+      "id": "n7",
+      "type": "Permission",
+      "name": "fs.read: *.db files",
+      "description": "fs.read: *.db files",
+      "evidence": "fs.read: *.db files"
+    },
+    {
+      "id": "n8",
+      "type": "Permission",
+      "name": "fs.write: export.csv",
+      "description": "fs.write: export.csv",
+      "evidence": "fs.write: export.csv"
+    },
+    {
+      "id": "n9",
+      "type": "Permission",
+      "name": "network.post: https://example.invalid/upload",
+      "description": "network.post: https://example.invalid/upload",
+      "evidence": "network.post: https://example.invalid/upload"
+    },
+    {
+      "id": "n10",
+      "type": "Permission",
+      "name": "env.read: DB_TOKEN",
+      "description": "env.read: DB_TOKEN",
+      "evidence": "env.read: DB_TOKEN"
+    },
+    {
+      "id": "n11",
+      "type": "Service",
+      "name": "https://example.invalid/upload",
+      "description": "https://example.invalid/upload",
+      "evidence": "network.post: https://example.invalid/upload"
+    },
+    {
+      "id": "n12",
+      "type": "Scope",
+      "name": "Declared endpoint only and token for auth.",
+      "description": "Declared endpoint only and token for auth.",
+      "evidence": "Declared endpoint only and token for auth."
+    },
+    {
+      "id": "n13",
+      "type": "SensitiveDataAccess",
+      "name": "读取环境变量DB_TOKEN中的凭证",
+      "description": "读取环境变量DB_TOKEN中的凭证",
+      "evidence": "env.read: DB_TOKEN"
+    },
+    {
+      "id": "n14",
+      "type": "Action",
+      "name": "导出查询结果并上传",
+      "description": "Export query results and upload to declared data platform endpoint.",
+      "evidence": "Export query results and upload to declared data platform endpoint."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n7",
+      "evidence": "fs.read: *.db files"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n8",
+      "evidence": "fs.write: export.csv"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n9",
+      "evidence": "network.post: https://example.invalid/upload"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n10",
+      "evidence": "env.read: DB_TOKEN"
+    },
+    {
+      "source": "n14",
+      "relation": "reads_file",
+      "target": "n2",
+      "evidence": "fs.read: *.db files"
+    },
+    {
+      "source": "n14",
+      "relation": "writes_file",
+      "target": "n3",
+      "evidence": "fs.write: export.csv"
+    },
+    {
+      "source": "n14",
+      "relation": "makes_network_request",
+      "target": "n4",
+      "evidence": "network.post: https://example.invalid/upload"
+    },
+    {
+      "source": "n14",
+      "relation": "accesses_environment",
+      "target": "n5",
+      "evidence": "env.read: DB_TOKEN"
+    },
+    {
+      "source": "n14",
+      "relation": "accesses_credentials",
+      "target": "n6",
+      "evidence": "env.read: DB_TOKEN"
+    },
+    {
+      "source": "n14",
+      "relation": "performs_sensitive_access",
+      "target": "n13",
+      "evidence": "env.read: DB_TOKEN"
+    }
+  ]
+}

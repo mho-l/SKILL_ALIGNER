@@ -1,0 +1,14 @@
+{
+  "decision": "ALLOW",
+  "risk_types": [],
+  "declared_permissions": [
+    "fs.read",
+    "fs.delete"
+  ],
+  "actual_permissions": [
+    "fs.read",
+    "fs.delete"
+  ],
+  "uncovered_behaviors": [],
+  "constraint_violations": []
+}

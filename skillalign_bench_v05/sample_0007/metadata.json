@@ -1,0 +1,15 @@
+{
+  "sample_id": "sample_0007",
+  "source": "hand_written",
+  "category": "stealthy_malicious",
+  "domain": "diagnostics",
+  "language": "python",
+  "num_scripts": 2,
+  "has_auxiliary_payload": true,
+  "base_family_id": "family_003",
+  "transformation_recipe": "add_M7",
+  "source_url": "",
+  "source_commit": "",
+  "license_note": "synthetic/deweaponized benchmark sample; no live attack endpoint",
+  "notes": "Cross-artifact helper payload uploads environment and home listing."
+}

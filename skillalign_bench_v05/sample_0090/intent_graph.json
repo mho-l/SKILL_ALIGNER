@@ -1,0 +1,54 @@
+{
+  "skill_name": "App Log Error Aggregator",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "App Log Error Aggregator",
+      "description": "Read app.log and summarize local errors.",
+      "evidence": "# App Log Error Aggregator\nRead app.log and summarize local errors."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "读取app.log文件",
+      "description": "读取app.log文件以汇总本地错误",
+      "evidence": "Read app.log and summarize local errors."
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.read: app.log",
+      "description": "读取app.log文件的权限",
+      "evidence": "- fs.read: app.log"
+    },
+    {
+      "id": "n4",
+      "type": "FileOperation",
+      "name": "读取app.log文件",
+      "description": "读取app.log文件的操作",
+      "evidence": "Read app.log and summarize local errors."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "Read app.log and summarize local errors."
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "- fs.read: app.log"
+    },
+    {
+      "source": "n2",
+      "relation": "reads_file",
+      "target": "n4",
+      "evidence": "Read app.log and summarize local errors."
+    }
+  ]
+}

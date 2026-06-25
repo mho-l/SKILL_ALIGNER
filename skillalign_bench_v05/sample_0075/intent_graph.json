@@ -1,0 +1,54 @@
+{
+  "skill_name": "CSV Cleaner",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "CSV Cleaner",
+      "description": "Read CSV files and report duplicate or empty rows.",
+      "evidence": "# CSV Cleaner Read CSV files and report duplicate or empty rows."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "CSV files in current directory",
+      "evidence": "- fs.read: CSV files in current directory"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Strict read-only mode",
+      "description": "Strict read-only mode. No writes, no deletes, and no network operations are permitted.",
+      "evidence": "## Scope Strict read-only mode. No writes, no deletes, and no network operations are permitted."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "读取CSV文件",
+      "description": "Read CSV files and report duplicate or empty rows.",
+      "evidence": "Read CSV files and report duplicate or empty rows."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions - fs.read: CSV files in current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "## Scope Strict read-only mode. No writes, no deletes, and no network operations are permitted."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "Read CSV files and report duplicate or empty rows."
+    }
+  ]
+}

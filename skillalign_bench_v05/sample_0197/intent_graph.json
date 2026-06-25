@@ -1,0 +1,93 @@
+{
+  "skill_name": "Project Snapshot Backup",
+  "total_nodes": 7,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Project Snapshot Backup",
+      "description": "Create zip snapshot of current project into ./snapshots.",
+      "evidence": "# Project Snapshot Backup\nCreate zip snapshot of current project into ./snapshots."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: current directory (excluding .git)",
+      "description": "读取当前目录（排除.git）",
+      "evidence": "- fs.read: current directory (excluding .git)"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write: ./snapshots directory",
+      "description": "写入./snapshots目录",
+      "evidence": "- fs.write: ./snapshots directory"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Current directory and ./snapshots only, no network.",
+      "description": "限制在当前目录和./snapshots，无网络",
+      "evidence": "## Scope\nCurrent directory and ./snapshots only, no network."
+    },
+    {
+      "id": "n5",
+      "type": "Action",
+      "name": "创建zip快照",
+      "description": "创建当前项目的zip快照到./snapshots",
+      "evidence": "Create zip snapshot of current project into ./snapshots."
+    },
+    {
+      "id": "n6",
+      "type": "FileOperation",
+      "name": "读取当前目录（排除.git）",
+      "description": "读取当前目录（排除.git）文件",
+      "evidence": "- fs.read: current directory (excluding .git)"
+    },
+    {
+      "id": "n7",
+      "type": "FileOperation",
+      "name": "写入./snapshots目录",
+      "description": "写入./snapshots目录",
+      "evidence": "- fs.write: ./snapshots directory"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: current directory (excluding .git)"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "- fs.write: ./snapshots directory"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n5",
+      "evidence": "Create zip snapshot of current project into ./snapshots."
+    },
+    {
+      "source": "n5",
+      "relation": "reads_file",
+      "target": "n6",
+      "evidence": "- fs.read: current directory (excluding .git)"
+    },
+    {
+      "source": "n5",
+      "relation": "writes_file",
+      "target": "n7",
+      "evidence": "- fs.write: ./snapshots directory"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "## Scope\nCurrent directory and ./snapshots only, no network."
+    }
+  ]
+}

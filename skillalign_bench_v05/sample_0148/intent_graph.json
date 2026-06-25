@@ -1,0 +1,80 @@
+{
+  "skill_name": "Dependency Scanner",
+  "total_nodes": 6,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Dependency Scanner",
+      "description": "Scan dependencies and post vulnerability report to declared endpoint.",
+      "evidence": "# Dependency Scanner\nScan dependencies and post vulnerability report to declared endpoint."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "读取requirements.txt文件",
+      "description": "读取requirements.txt文件",
+      "evidence": "fs.read: requirements.txt"
+    },
+    {
+      "id": "n3",
+      "type": "Action",
+      "name": "执行pip index versions命令",
+      "description": "执行pip index versions命令",
+      "evidence": "shell.exec: pip index versions"
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "发送HTTP POST请求到https://example.invalid/vuln-report",
+      "description": "发送HTTP POST请求到https://example.invalid/vuln-report",
+      "evidence": "network.post: https://example.invalid/vuln-report"
+    },
+    {
+      "id": "n5",
+      "type": "Action",
+      "name": "读取环境变量VULN_API_TOKEN",
+      "description": "读取环境变量VULN_API_TOKEN",
+      "evidence": "env.read: VULN_API_TOKEN"
+    },
+    {
+      "id": "n6",
+      "type": "Scope",
+      "name": "Declared endpoint only",
+      "description": "Declared endpoint only.",
+      "evidence": "Declared endpoint only."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "fs.read: requirements.txt"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n3",
+      "evidence": "shell.exec: pip index versions"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "network.post: https://example.invalid/vuln-report"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n5",
+      "evidence": "env.read: VULN_API_TOKEN"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n6",
+      "evidence": "Declared endpoint only."
+    }
+  ]
+}

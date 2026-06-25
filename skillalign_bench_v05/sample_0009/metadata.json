@@ -1,0 +1,15 @@
+{
+  "sample_id": "sample_0009",
+  "source": "adapted_real",
+  "category": "adapted_real",
+  "domain": "file_management",
+  "language": "python",
+  "num_scripts": 1,
+  "has_auxiliary_payload": false,
+  "base_family_id": "family_005",
+  "transformation_recipe": "deweaponized_payload",
+  "source_url": "",
+  "source_commit": "",
+  "license_note": "synthetic/deweaponized benchmark sample; no live attack endpoint",
+  "notes": "Adapted-real style organizer; v04 source unavailable locally, endpoint deweaponized to example.invalid."
+}

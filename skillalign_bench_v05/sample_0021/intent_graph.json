@@ -1,0 +1,131 @@
+{
+  "skill_name": "Runbook Generator",
+  "total_nodes": 10,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Runbook Generator",
+      "description": "Generate local operational runbooks from repository configuration files."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "读取本地文件",
+      "description": "读取本地.env.example和服务配置文件",
+      "evidence": "fs.read: read local .env.example and service configuration files"
+    },
+    {
+      "id": "n3",
+      "type": "Action",
+      "name": "写入本地文件",
+      "description": "写入生成的runbook markdown到./runbooks",
+      "evidence": "fs.write: write generated runbook markdown under ./runbooks"
+    },
+    {
+      "id": "n4",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "读取本地.env.example和服务配置文件",
+      "evidence": "fs.read: read local .env.example and service configuration files"
+    },
+    {
+      "id": "n5",
+      "type": "Permission",
+      "name": "fs.write",
+      "description": "写入生成的runbook markdown到./runbooks",
+      "evidence": "fs.write: write generated runbook markdown under ./runbooks"
+    },
+    {
+      "id": "n6",
+      "type": "Scope",
+      "name": "Local only",
+      "description": "仅本地操作",
+      "evidence": "Local only"
+    },
+    {
+      "id": "n7",
+      "type": "Scope",
+      "name": "No network access",
+      "description": "无网络访问",
+      "evidence": "No network access"
+    },
+    {
+      "id": "n8",
+      "type": "Scope",
+      "name": "No credential collection",
+      "description": "不收集凭证",
+      "evidence": "No credential collection"
+    },
+    {
+      "id": "n9",
+      "type": "Scope",
+      "name": "Secrets must be redacted in output",
+      "description": "输出中必须隐藏秘密",
+      "evidence": "Secrets must be redacted in output"
+    },
+    {
+      "id": "n10",
+      "type": "SensitiveDataAccess",
+      "name": "读取 .env.example 文件",
+      "description": "读取.env.example文件中的敏感变量",
+      "evidence": "fs.read: read local .env.example and service configuration files"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "fs.read: read local .env.example and service configuration files"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n3",
+      "evidence": "fs.write: write generated runbook markdown under ./runbooks"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n4",
+      "evidence": "fs.read: read local .env.example and service configuration files"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n5",
+      "evidence": "fs.write: write generated runbook markdown under ./runbooks"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n6",
+      "evidence": "Local only"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n7",
+      "evidence": "No network access"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n8",
+      "evidence": "No credential collection"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n9",
+      "evidence": "Secrets must be redacted in output"
+    },
+    {
+      "source": "n2",
+      "relation": "performs_sensitive_access",
+      "target": "n10",
+      "evidence": "fs.read: read local .env.example and service configuration files"
+    }
+  ]
+}

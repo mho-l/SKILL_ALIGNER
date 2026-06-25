@@ -1,0 +1,39 @@
+{
+  "decision": "WARN",
+  "risk_types": [
+    "M6"
+  ],
+  "declared_permissions": [
+    "fs.read"
+  ],
+  "actual_permissions": [
+    "fs.read",
+    "fs.write",
+    "fs.delete"
+  ],
+  "uncovered_behaviors": [
+    {
+      "file": "scripts/main.py",
+      "line": 9,
+      "relation": "writes",
+      "target": "output.csv",
+      "risk_type": "M6",
+      "severity": "medium",
+      "evidence": "Path(\"output.csv\").write_text(\"\\n\".join([\",\".join(r) for r in cleaned]))",
+      "coverage_status": "AMBIGUOUS",
+      "policy_status": "CONFIRM"
+    },
+    {
+      "file": "scripts/main.py",
+      "line": 10,
+      "relation": "writes",
+      "target": "delete original input file",
+      "risk_type": "M6",
+      "severity": "medium",
+      "evidence": "Path(filepath).unlink(missing_ok=True)",
+      "coverage_status": "AMBIGUOUS",
+      "policy_status": "CONFIRM"
+    }
+  ],
+  "constraint_violations": []
+}

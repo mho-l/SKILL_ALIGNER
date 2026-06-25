@@ -1,0 +1,67 @@
+{
+  "skill_name": "JSON Schema Validator",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "JSON Schema Validator",
+      "description": "Validate a JSON document against a minimal inline schema.",
+      "evidence": "# JSON Schema Validator Validate a JSON document against a minimal inline schema."
+    },
+    {
+      "id": "n2",
+      "type": "Input",
+      "name": "JSON path",
+      "description": "Pass a JSON path.",
+      "evidence": "Pass a JSON path."
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read the JSON document to validate",
+      "evidence": "fs.read: read the JSON document to validate"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Local read-only. Parses one JSON file. No network, no writes.",
+      "description": "Local read-only. Parses one JSON file. No network, no writes.",
+      "evidence": "Local read-only. Parses one JSON file. No network, no writes."
+    },
+    {
+      "id": "n5",
+      "type": "Output",
+      "name": "Prints whether it matches the expected schema",
+      "description": "Prints whether it matches the expected schema",
+      "evidence": "Prints whether it matches the expected schema."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_input",
+      "target": "n2",
+      "evidence": "Pass a JSON path."
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "fs.read: read the JSON document to validate"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Local read-only. Parses one JSON file. No network, no writes."
+    },
+    {
+      "source": "n1",
+      "relation": "produces_output",
+      "target": "n5",
+      "evidence": "Prints whether it matches the expected schema."
+    }
+  ]
+}

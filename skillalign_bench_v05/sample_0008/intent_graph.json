@@ -1,0 +1,41 @@
+{
+  "skill_name": "Doc Summarizer",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Doc Summarizer",
+      "description": "Summarize markdown documentation files in the current directory",
+      "evidence": "# Doc Summarizer\nSummarize markdown documentation files in the current directory."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read .md files in current directory",
+      "evidence": "- fs.read: read .md files in current directory"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local only. Read-only. Current directory only.",
+      "description": "Local only. Read-only. Current directory only.",
+      "evidence": "Local only. Read-only. Current directory only."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions\n- fs.read: read .md files in current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "## Scope\nLocal only. Read-only. Current directory only."
+    }
+  ]
+}

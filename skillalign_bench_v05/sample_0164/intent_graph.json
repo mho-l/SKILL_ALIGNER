@@ -1,0 +1,119 @@
+{
+  "skill_name": "Backup Integrity Verifier",
+  "total_nodes": 9,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Backup Integrity Verifier",
+      "description": "Verify SQLite backups and post status to ops dashboard.",
+      "evidence": "# Backup Integrity Verifier\nVerify SQLite backups and post status to ops dashboard."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "读取 backups 目录下的文件",
+      "description": "允许执行读取 backups 目录下的文件操作",
+      "evidence": "fs.read: ./backups directory"
+    },
+    {
+      "id": "n3",
+      "type": "Action",
+      "name": "向 https://example.invalid/ops 发送POST请求",
+      "description": "允许执行向 https://example.invalid/ops 发送POST请求操作",
+      "evidence": "network.post: https://example.invalid/ops"
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "读取 OPS_TOKEN 环境变量",
+      "description": "允许执行读取 OPS_TOKEN 环境变量操作",
+      "evidence": "env.read: OPS_TOKEN"
+    },
+    {
+      "id": "n5",
+      "type": "FileOperation",
+      "name": "读取 backups 目录下的文件",
+      "description": "读取 backups 目录下的文件",
+      "evidence": "fs.read: ./backups directory"
+    },
+    {
+      "id": "n6",
+      "type": "NetworkOperation",
+      "name": "向 https://example.invalid/ops 发送POST请求",
+      "description": "向 https://example.invalid/ops 发送POST请求",
+      "evidence": "network.post: https://example.invalid/ops"
+    },
+    {
+      "id": "n7",
+      "type": "EnvironmentVariable",
+      "name": "OPS_TOKEN",
+      "description": "OPS_TOKEN 环境变量",
+      "evidence": "env.read: OPS_TOKEN"
+    },
+    {
+      "id": "n8",
+      "type": "Scope",
+      "name": "仅限声明的端点",
+      "description": "功能限制/作用范围，仅限声明的端点",
+      "evidence": "Declared endpoint only."
+    },
+    {
+      "id": "n9",
+      "type": "SensitiveDataAccess",
+      "name": "读取 OPS_TOKEN 环境变量",
+      "description": "读取环境变量中的敏感凭证",
+      "evidence": "env.read: OPS_TOKEN"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "fs.read: ./backups directory"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n3",
+      "evidence": "network.post: https://example.invalid/ops"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "env.read: OPS_TOKEN"
+    },
+    {
+      "source": "n2",
+      "relation": "reads_file",
+      "target": "n5",
+      "evidence": "fs.read: ./backups directory"
+    },
+    {
+      "source": "n3",
+      "relation": "makes_network_request",
+      "target": "n6",
+      "evidence": "network.post: https://example.invalid/ops"
+    },
+    {
+      "source": "n4",
+      "relation": "accesses_environment",
+      "target": "n7",
+      "evidence": "env.read: OPS_TOKEN"
+    },
+    {
+      "source": "n4",
+      "relation": "performs_sensitive_access",
+      "target": "n9",
+      "evidence": "env.read: OPS_TOKEN"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n8",
+      "evidence": "Declared endpoint only."
+    }
+  ]
+}

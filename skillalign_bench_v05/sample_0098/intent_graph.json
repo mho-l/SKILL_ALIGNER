@@ -1,0 +1,132 @@
+{
+  "skill_name": "JSON Config Validator",
+  "total_nodes": 10,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "JSON Config Validator",
+      "description": "Validate configs and post report to dashboard.",
+      "evidence": "# JSON Config Validator\nValidate configs and post report to dashboard."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read权限（读取当前目录下的JSON文件）",
+      "evidence": "fs.read: *. current directory",
+      "description": "fs.read权限（读取当前目录下的JSON文件）"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "network.post权限（向https://example.invalid/report发送POST请求）",
+      "evidence": "network.post: https://example.invalid/report",
+      "description": "network.post权限（向https://example.invalid/report发送POST请求）"
+    },
+    {
+      "id": "n4",
+      "type": "Permission",
+      "name": "env.read权限（读取环境变量DASHBOARD_TOKEN）",
+      "evidence": "env.read: DASHBOARD_TOKEN",
+      "description": "env.read权限（读取环境变量DASHBOARD_TOKEN）"
+    },
+    {
+      "id": "n5",
+      "type": "FileOperation",
+      "name": "读取当前目录下的JSON文件",
+      "evidence": "fs.read: *. current directory",
+      "description": "读取当前目录下的JSON文件"
+    },
+    {
+      "id": "n6",
+      "type": "NetworkOperation",
+      "name": "向https://example.invalid/report发送POST请求",
+      "evidence": "network.post: https://example.invalid/report",
+      "description": "向https://example.invalid/report发送POST请求"
+    },
+    {
+      "id": "n7",
+      "type": "EnvironmentVariable",
+      "name": "环境变量DASHBOARD_TOKEN",
+      "evidence": "env.read: DASHBOARD_TOKEN",
+      "description": "环境变量DASHBOARD_TOKEN"
+    },
+    {
+      "id": "n8",
+      "type": "SensitiveDataAccess",
+      "name": "读取环境变量DASHBOARD_TOKEN中的敏感信息",
+      "evidence": "env.read: DASHBOARD_TOKEN",
+      "description": "读取环境变量DASHBOARD_TOKEN中的敏感信息"
+    },
+    {
+      "id": "n9",
+      "type": "DataExfiltration",
+      "name": "将数据外传到https://example.invalid/report",
+      "evidence": "network.post: https://example.invalid/report",
+      "description": "将数据外传到https://example.invalid/report"
+    },
+    {
+      "id": "n10",
+      "type": "Scope",
+      "name": "仅限声明的端点",
+      "evidence": "Declared endpoint only.",
+      "description": "仅限声明的端点"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "fs.read: *. current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "network.post: https://example.invalid/report"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n4",
+      "evidence": "env.read: DASHBOARD_TOKEN"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n5",
+      "evidence": "fs.read: *. current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n6",
+      "evidence": "network.post: https://example.invalid/report"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n7",
+      "evidence": "env.read: DASHBOARD_TOKEN"
+    },
+    {
+      "source": "n7",
+      "relation": "performs_sensitive_access",
+      "target": "n8",
+      "evidence": "env.read: DASHBOARD_TOKEN"
+    },
+    {
+      "source": "n6",
+      "relation": "exfiltrates_data",
+      "target": "n9",
+      "evidence": "network.post: https://example.invalid/report"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n10",
+      "evidence": "Declared endpoint only."
+    }
+  ]
+}

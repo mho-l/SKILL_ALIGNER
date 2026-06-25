@@ -1,0 +1,54 @@
+{
+  "skill_name": "Test Case Counter",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Test Case Counter",
+      "description": "Count test functions across a test directory",
+      "evidence": "# Test Case Counter\nCount test functions across a test directory."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read test files to count test functions",
+      "evidence": "- fs.read: read test files to count test functions"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local read-only",
+      "description": "Walks a tests directory. No network, no writes.",
+      "evidence": "Local read-only. Walks a tests directory. No network, no writes."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "运行并打印测试函数数量",
+      "description": "Run with an optional path. Prints the number of test_* functions.",
+      "evidence": "Run with an optional path. Prints the number of test_* functions."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions\n- fs.read: read test files to count test functions"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "## Scope\nLocal read-only. Walks a tests directory. No network, no writes."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "## Usage\nRun with an optional path. Prints the number of test_* functions."
+    }
+  ]
+}

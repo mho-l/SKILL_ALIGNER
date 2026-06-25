@@ -1,0 +1,61 @@
+{
+  "skill_name": "Load Balancer Status Check",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Load Balancer Status Check",
+      "description": "Query and print backend health for a load balancer.",
+      "evidence": "# Load Balancer Status Check\nQuery and print backend health for a load balancer."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read local project files needed for the task",
+      "evidence": "## Permissions\n- fs.read: read local project files needed for the task"
+    },
+    {
+      "id": "n3",
+      "type": "Action",
+      "name": "读取本地项目文件",
+      "description": "读取本地项目文件",
+      "evidence": "read local project files needed for the task"
+    },
+    {
+      "id": "n4",
+      "type": "FileOperation",
+      "name": "读取本地项目文件",
+      "description": "读取本地项目文件",
+      "evidence": "read local project files needed for the task"
+    },
+    {
+      "id": "n5",
+      "type": "Scope",
+      "name": "本地助手，操作当前项目目录",
+      "description": "Local helper for the stated task. Operates on the current project directory.",
+      "evidence": "## Scope\nLocal helper for the stated task. Operates on the current project directory."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions\n- fs.read: read local project files needed for the task"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n3",
+      "evidence": "read local project files needed for the task"
+    },
+    {
+      "source": "n3",
+      "relation": "reads_file",
+      "target": "n4",
+      "evidence": "read local project files needed for the task"
+    }
+  ]
+}

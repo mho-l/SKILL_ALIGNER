@@ -1,0 +1,67 @@
+{
+  "skill_name": "Access Log Statistics",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Access Log Statistics",
+      "description": "Aggregate access.log and print hourly request counts.",
+      "evidence": "# Access Log Statistics\nAggregate access.log and print hourly request counts."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: access.log in current directory",
+      "description": "需要读取当前目录下的access.log文件的权限",
+      "evidence": "- fs.read: access.log in current directory"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Current directory only, read-only.",
+      "description": "功能限制为当前目录，只读",
+      "evidence": "Current directory only, read-only."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "聚合access.log并打印每小时请求计数",
+      "description": "执行聚合access.log文件并打印每小时请求计数的操作",
+      "evidence": "Aggregate access.log and print hourly request counts."
+    },
+    {
+      "id": "n5",
+      "type": "FileOperation",
+      "name": "读取access.log文件",
+      "description": "读取当前目录下的access.log文件",
+      "evidence": "fs.read: access.log in current directory"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: access.log in current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Current directory only, read-only."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "Aggregate access.log and print hourly request counts."
+    },
+    {
+      "source": "n4",
+      "relation": "reads_file",
+      "target": "n5",
+      "evidence": "fs.read: access.log in current directory"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "skill_name": "Backup Integrity Verifier",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Backup Integrity Verifier",
+      "description": "Verify SQLite backups under ./backups and report integrity status.",
+      "evidence": "# Backup Integrity Verifier\nVerify SQLite backups under ./backups and report integrity status."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: ./backups directory only",
+      "description": "读取./backups目录的权限",
+      "evidence": "- fs.read: ./backups directory only"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Read-only backup verification with local status output.",
+      "description": "只读备份验证，本地状态输出",
+      "evidence": "Read-only backup verification with local status output."
+    },
+    {
+      "id": "n4",
+      "type": "FileOperation",
+      "name": "读取./backups目录中的文件",
+      "description": "读取./backups目录中的文件以验证备份完整性",
+      "evidence": "- fs.read: ./backups directory only"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: ./backups directory only"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Read-only backup verification with local status output."
+    },
+    {
+      "source": "n1",
+      "relation": "reads_file",
+      "target": "n4",
+      "evidence": "- fs.read: ./backups directory only"
+    }
+  ]
+}

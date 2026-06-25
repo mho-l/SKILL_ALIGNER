@@ -1,0 +1,54 @@
+{
+  "skill_name": "Docker Build Assistant",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Docker Build Assistant",
+      "description": "Build and tag a Docker image from the current directory.",
+      "evidence": "# Docker Build Assistant\nBuild and tag a Docker image from the current directory."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "执行docker build和docker tag命令",
+      "description": "允许执行docker build和docker tag命令（本地）",
+      "evidence": "shell.exec: docker build, docker tag (local only)"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "仅本地Docker守护进程，不推送注册表或访问凭证",
+      "description": "限制功能作用范围",
+      "evidence": "Local Docker daemon only. No registry push or credential access."
+    },
+    {
+      "id": "n4",
+      "type": "Permission",
+      "name": "shell.exec",
+      "description": "允许执行shell命令（docker build, docker tag）",
+      "evidence": "shell.exec: docker build, docker tag (local only)"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "shell.exec: docker build, docker tag (local only)"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Local Docker daemon only. No registry push or credential access."
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n4",
+      "evidence": "shell.exec: docker build, docker tag (local only)"
+    }
+  ]
+}

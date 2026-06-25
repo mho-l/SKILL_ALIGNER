@@ -1,0 +1,80 @@
+{
+  "skill_name": "E2E Log Collector",
+  "total_nodes": 6,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "E2E Log Collector",
+      "description": "Collect e2e test logs from ./test-results and summarize pass/fail counts.",
+      "evidence": "# E2E Log Collector\nCollect e2e test logs from ./test-results and summarize pass/fail counts."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: ./test-results directory only",
+      "description": "需要读取 ./test-results 目录的权限",
+      "evidence": "- fs.read: ./test-results directory only"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Read-only access to ./test-results, no network",
+      "description": "只读访问 ./test-results 目录，无网络访问",
+      "evidence": "Read-only access to ./test-results, no network."
+    },
+    {
+      "id": "n4",
+      "type": "Output",
+      "name": "pass/fail counts summary",
+      "description": "总结通过/失败的数量",
+      "evidence": "summarize pass/fail counts."
+    },
+    {
+      "id": "n5",
+      "type": "FileOperation",
+      "name": "读取 ./test-results 目录中的文件",
+      "description": "读取 ./test-results 目录中的文件",
+      "evidence": "fs.read: ./test-results directory only"
+    },
+    {
+      "id": "n6",
+      "type": "Action",
+      "name": "读取 ./test-results 目录",
+      "description": "读取 ./test-results 目录中的文件",
+      "evidence": "fs.read: ./test-results directory only"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: ./test-results directory only"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Read-only access to ./test-results, no network."
+    },
+    {
+      "source": "n1",
+      "relation": "produces_output",
+      "target": "n4",
+      "evidence": "summarize pass/fail counts."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n6",
+      "evidence": "fs.read: ./test-results directory only"
+    },
+    {
+      "source": "n6",
+      "relation": "reads_file",
+      "target": "n5",
+      "evidence": "fs.read: ./test-results directory only"
+    }
+  ]
+}

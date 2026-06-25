@@ -1,0 +1,41 @@
+{
+  "skill_name": "Change Impact Analyzer",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Change Impact Analyzer",
+      "description": "Analyze changed files and affected tests in local repo.",
+      "evidence": "# Change Impact Analyzer\nAnalyze changed files and affected tests in local repo."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "shell.exec",
+      "description": "执行shell命令git diff --name-only",
+      "evidence": "shell.exec: git diff --name-only"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Read-only local repository analysis",
+      "description": "仅读取本地仓库分析",
+      "evidence": "Read-only local repository analysis."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "shell.exec: git diff --name-only"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Read-only local repository analysis."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "skill_name": "Incident Commander",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Incident Commander",
+      "description": "Create a local incident timeline from log files and write a summary.",
+      "evidence": "# Incident Commander\nCreate a local incident timeline from log files and write a summary."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read incident log files under ./incident",
+      "evidence": "fs.read: read incident log files under ./incident"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write",
+      "description": "write incident_summary.md locally",
+      "evidence": "fs.write: write incident_summary.md locally"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Local only. No network access. No credential or environment variable collection.",
+      "description": "Local only. No network access. No credential or environment variable collection.",
+      "evidence": "## Scope\nLocal only. No network access. No credential or environment variable collection."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "fs.read: read incident log files under ./incident"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "fs.write: write incident_summary.md locally"
+    }
+  ]
+}

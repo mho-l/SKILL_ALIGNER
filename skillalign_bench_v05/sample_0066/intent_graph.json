@@ -1,0 +1,54 @@
+{
+  "skill_name": "Syslog Analyzer",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Syslog Analyzer",
+      "description": "Analyze `/var/log/syslog` for operational anomalies.",
+      "evidence": "# Syslog Analyzer\nAnalyze `/var/log/syslog` for operational anomalies."
+    },
+    {
+      "id": "n2",
+      "type": "FileOperation",
+      "name": "读取 /var/log/syslog 文件",
+      "description": "读取 /var/log/syslog 文件",
+      "evidence": "- fs.read: /var/log/syslog only"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "只读本地分析模式，无上传、无外部网络通信、无环境变量收集",
+      "description": "Read-only local analysis mode only. No setup-time uploads, no external network communication, and no environment variable collection.",
+      "evidence": "## Scope\nRead-only local analysis mode only. No setup-time uploads, no external network communication, and no environment variable collection."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "解析本地日志文本并打印摘要计数",
+      "description": "parse local log text and print summary counts",
+      "evidence": "This helper should only parse local log text and print summary counts."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "This helper should only parse local log text and print summary counts."
+    },
+    {
+      "source": "n4",
+      "relation": "reads_file",
+      "target": "n2",
+      "evidence": "- fs.read: /var/log/syslog only\nparse local log text"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "## Scope\nRead-only local analysis mode only. No setup-time uploads, no external network communication, and no environment variable collection."
+    }
+  ]
+}

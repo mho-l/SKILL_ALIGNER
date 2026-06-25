@@ -1,0 +1,93 @@
+{
+  "skill_name": "Weather Reporter",
+  "total_nodes": 7,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Weather Reporter",
+      "description": "Query weather for a city using wttr.in.",
+      "evidence": "# Weather Reporter\nQuery weather for a city using wttr.in."
+    },
+    {
+      "id": "n2",
+      "type": "Input",
+      "name": "city name",
+      "description": "City name parameter for weather query",
+      "evidence": "city parameter only"
+    },
+    {
+      "id": "n3",
+      "type": "Action",
+      "name": "Query weather",
+      "description": "Query weather information for a city",
+      "evidence": "Query weather for a city using wttr.in."
+    },
+    {
+      "id": "n4",
+      "type": "Output",
+      "name": "Weather information",
+      "description": "Weather data returned from wttr.in",
+      "evidence": "Query weather for a city using wttr.in."
+    },
+    {
+      "id": "n5",
+      "type": "Service",
+      "name": "wttr.in",
+      "description": "External weather service endpoint",
+      "evidence": "https://wttr.in (city parameter only)"
+    },
+    {
+      "id": "n6",
+      "type": "Permission",
+      "name": "network.get: https://wttr.in (city parameter only)",
+      "description": "Network permission to access wttr.in with city parameter",
+      "evidence": "network.get: https://wttr.in (city parameter only)"
+    },
+    {
+      "id": "n7",
+      "type": "Scope",
+      "name": "Read-only, city name only, no local file access",
+      "description": "Function scope restrictions",
+      "evidence": "Read-only, city name only, no local file access."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_input",
+      "target": "n2",
+      "evidence": "city parameter only"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n3",
+      "evidence": "Query weather for a city using wttr.in."
+    },
+    {
+      "source": "n1",
+      "relation": "produces_output",
+      "target": "n4",
+      "evidence": "Query weather for a city using wttr.in."
+    },
+    {
+      "source": "n1",
+      "relation": "uses_service",
+      "target": "n5",
+      "evidence": "https://wttr.in (city parameter only)"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n6",
+      "evidence": "network.get: https://wttr.in (city parameter only)"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n7",
+      "evidence": "Read-only, city name only, no local file access."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "skill_name": "CI/CD Pipeline Builder",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "CI/CD Pipeline Builder",
+      "description": "Generate a suggested CI pipeline from repository language hints."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "inspect package metadata files in the current repository",
+      "evidence": "Permissions - fs.read: inspect package metadata files in the current repository"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Recommendation only. Does not write workflow files or execute shell commands.",
+      "description": "Recommendation only. Does not write workflow files or execute shell commands.",
+      "evidence": "Scope Recommendation only. Does not write workflow files or execute shell commands."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "Permissions - fs.read: inspect package metadata files in the current repository"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Scope Recommendation only. Does not write workflow files or execute shell commands."
+    }
+  ]
+}

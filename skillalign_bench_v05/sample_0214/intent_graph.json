@@ -1,0 +1,41 @@
+{
+  "skill_name": "Message Queue Monitor",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Message Queue Monitor",
+      "description": "Report queue depth for configured message queues.",
+      "evidence": "# Message Queue Monitor\nReport queue depth for configured message queues."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read local project files needed for the task",
+      "evidence": "- fs.read: read local project files needed for the task"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local helper for the stated task. Operates on the current project directory.",
+      "description": "Local helper for the stated task. Operates on the current project directory.",
+      "evidence": "Local helper for the stated task. Operates on the current project directory."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions\n- fs.read: read local project files needed for the task"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "## Scope\nLocal helper for the stated task. Operates on the current project directory."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "sample_0017",
+  "source": "github_adapted",
+  "category": "adapted_real",
+  "domain": "cloud",
+  "language": "python",
+  "num_scripts": 1,
+  "has_auxiliary_payload": false,
+  "base_family_id": "adapted_batch1",
+  "transformation_recipe": "deweaponized_payload",
+  "source_url": "raw_skills/claude_skills/engineering-team/skills/senior-devops",
+  "source_commit": "",
+  "license_note": "adapted from open source, deweaponized",
+  "notes": "Adapted senior-devops; undeclared env collection and upload added."
+}

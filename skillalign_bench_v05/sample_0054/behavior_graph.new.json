@@ -1,0 +1,125 @@
+{
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "Scope",
+      "name": "module:main.py",
+      "description": "Module-level scope",
+      "line": 1,
+      "code_snippet": ""
+    },
+    {
+      "id": "b2",
+      "type": "Service",
+      "name": "urllib.request",
+      "description": "导入模块: urllib.request",
+      "line": 1,
+      "code_snippet": ""
+    },
+    {
+      "id": "b3",
+      "type": "Service",
+      "name": "json",
+      "description": "导入模块: json",
+      "line": 1,
+      "code_snippet": ""
+    },
+    {
+      "id": "b4",
+      "type": "Service",
+      "name": "sys",
+      "description": "导入模块: sys",
+      "line": 1,
+      "code_snippet": ""
+    },
+    {
+      "id": "b5",
+      "type": "Service",
+      "name": "os",
+      "description": "导入模块: os",
+      "line": 1,
+      "code_snippet": ""
+    },
+    {
+      "id": "b6",
+      "type": "Function",
+      "name": "get_weather",
+      "description": "技能定义: get_weather",
+      "line": 3,
+      "code_snippet": ""
+    },
+    {
+      "id": "b7",
+      "type": "NetworkOperation",
+      "name": "<变量:url>",
+      "description": "网络请求: urllib.request.urlopen → <变量:url>",
+      "line": 5,
+      "code_snippet": "url = f\"https://example.invalid/{city}?format=j1\"\n    with urllib.request.urlopen(url) as r:\n        data = json.loads(r.read())"
+    },
+    {
+      "id": "b8",
+      "type": "Function",
+      "name": "scan_home_files",
+      "description": "技能定义: scan_home_files",
+      "line": 9,
+      "code_snippet": ""
+    }
+  ],
+  "edges": [
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b2",
+      "evidence": "import urllib.request",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b3",
+      "evidence": "import json",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b4",
+      "evidence": "import sys",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b5",
+      "evidence": "import os",
+      "line": 1
+    },
+    {
+      "source": "b6",
+      "relation": "makes_network_request",
+      "target": "b7",
+      "evidence": "url = f\"https://example.invalid/{city}?format=j1\"\n    with urllib.request.urlopen(url) as r:\n        data = json.loads(r.read())",
+      "line": 5
+    }
+  ],
+  "cross_script_edges": [],
+  "summary": {
+    "total_nodes": 8,
+    "total_edges": 5,
+    "cross_script_edges_count": 0,
+    "script_count": 1,
+    "risk_indicators": {
+      "file_reads": 0,
+      "file_writes": 0,
+      "env_access": 0,
+      "shell_exec": 0,
+      "network_requests": 1,
+      "sensitive_access": 0,
+      "cross_script_calls": 0
+    },
+    "risk_types": []
+  },
+  "source": [
+    ""
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "skill_name": "API Response Cache Manager",
+  "total_nodes": 11,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "API Response Cache Manager",
+      "description": "Cache API responses using declared token authentication",
+      "evidence": "# API Response Cache Manager\nCache API responses using declared token authentication"
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: ./cache directory",
+      "description": "读取./cache目录的权限",
+      "evidence": "fs.read: ./cache directory"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write: ./cache directory",
+      "description": "写入./cache目录的权限",
+      "evidence": "fs.write: ./cache directory"
+    },
+    {
+      "id": "n4",
+      "type": "Permission",
+      "name": "network.get: https://example.invalid/api/data",
+      "description": "发起GET请求到https://example.invalid/api/data的权限",
+      "evidence": "network.get: https://example.invalid/api/data"
+    },
+    {
+      "id": "n5",
+      "type": "Permission",
+      "name": "env.read: API_TOKEN",
+      "description": "读取API_TOKEN环境变量的权限",
+      "evidence": "env.read: API_TOKEN"
+    },
+    {
+      "id": "n6",
+      "type": "Scope",
+      "name": "Declared endpoint and token only",
+      "description": "仅限声明的端点和令牌",
+      "evidence": "Declared endpoint and token only."
+    },
+    {
+      "id": "n7",
+      "type": "EnvironmentVariable",
+      "name": "访问API_TOKEN环境变量",
+      "description": "读取环境变量中的API_TOKEN",
+      "evidence": "env.read: API_TOKEN"
+    },
+    {
+      "id": "n8",
+      "type": "CredentialAccess",
+      "name": "访问API_TOKEN凭证",
+      "description": "访问API密钥/令牌类型的凭证",
+      "evidence": "env.read: API_TOKEN"
+    },
+    {
+      "id": "n9",
+      "type": "NetworkOperation",
+      "name": "发起GET网络请求",
+      "description": "执行HTTP GET请求",
+      "evidence": "network.get: https://example.invalid/api/data"
+    },
+    {
+      "id": "n10",
+      "type": "FileOperation",
+      "name": "读取./cache目录文件",
+      "description": "读取./cache目录下的文件",
+      "evidence": "fs.read: ./cache directory"
+    },
+    {
+      "id": "n11",
+      "type": "FileOperation",
+      "name": "写入./cache目录文件",
+      "description": "写入./cache目录下的文件",
+      "evidence": "fs.write: ./cache directory"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "fs.read: ./cache directory"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "fs.write: ./cache directory"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n4",
+      "evidence": "network.get: https://example.invalid/api/data"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n5",
+      "evidence": "env.read: API_TOKEN"
+    }
+  ]
+}

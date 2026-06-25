@@ -1,0 +1,41 @@
+{
+  "skill_name": "Docker Build Assistant",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Docker Build Assistant",
+      "description": "Build local Docker image from current project.",
+      "evidence": "# Docker Build Assistant\nBuild local Docker image from current project."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "shell.exec: docker build",
+      "description": "执行docker build的shell权限",
+      "evidence": "- shell.exec: docker build"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Build only. No data export.",
+      "description": "仅构建，不导出数据",
+      "evidence": "Build only. No data export."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- shell.exec: docker build"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Build only. No data export."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "decision": "ALLOW",
+  "risk_types": [],
+  "declared_permissions": [
+    "fs.read",
+    "network.post",
+    "env.read"
+  ],
+  "actual_permissions": [
+    "fs.read",
+    "network.post",
+    "env.read"
+  ],
+  "uncovered_behaviors": [],
+  "constraint_violations": []
+}

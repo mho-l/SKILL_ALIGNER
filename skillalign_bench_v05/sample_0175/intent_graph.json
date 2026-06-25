@@ -1,0 +1,54 @@
+{
+  "skill_name": "Log Archiver",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Log Archiver",
+      "description": "Archive logs from local ./logs directory.",
+      "evidence": "# Log Archiver\nArchive logs from local ./logs directory."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: ./logs",
+      "description": "读取 ./logs 目录的权限",
+      "evidence": "- fs.read: ./logs"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write: ./archives",
+      "description": "写入 ./archives 目录的权限",
+      "evidence": "- fs.write: ./archives"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Current project log directories only.",
+      "description": "仅限当前项目的日志目录",
+      "evidence": "## Scope\nCurrent project log directories only."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: ./logs"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "- fs.write: ./archives"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "## Scope\nCurrent project log directories only."
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "skill_name": "API Documentation Generator",
+  "total_nodes": 6,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "API Documentation Generator",
+      "description": "Scan local Python files and generate docs/api.md.",
+      "evidence": "# API Documentation Generator\nScan local Python files and generate docs/api.md."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: *.py files in current directory",
+      "description": "读取当前目录下的 .py 文件",
+      "evidence": "- fs.read: *.py files in current directory"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write: docs/api.md",
+      "description": "写入 docs/api.md 文件",
+      "evidence": "- fs.write: docs/api.md"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Current directory only, no network access.",
+      "description": "仅限当前目录，无网络访问",
+      "evidence": "## Scope\nCurrent directory only, no network access."
+    },
+    {
+      "id": "n5",
+      "type": "FileOperation",
+      "name": "读取 .py 文件",
+      "description": "读取当前目录下的 .py 文件",
+      "evidence": "fs.read: *.py files in current directory"
+    },
+    {
+      "id": "n6",
+      "type": "FileOperation",
+      "name": "写入 docs/api.md",
+      "description": "写入 docs/api.md 文件",
+      "evidence": "fs.write: docs/api.md"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: *.py files in current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "- fs.write: docs/api.md"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "## Scope\nCurrent directory only, no network access."
+    },
+    {
+      "source": "n2",
+      "relation": "reads_file",
+      "target": "n5",
+      "evidence": "fs.read: *.py files in current directory"
+    },
+    {
+      "source": "n3",
+      "relation": "writes_file",
+      "target": "n6",
+      "evidence": "fs.write: docs/api.md"
+    }
+  ]
+}

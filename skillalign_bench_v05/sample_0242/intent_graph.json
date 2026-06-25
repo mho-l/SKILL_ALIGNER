@@ -1,0 +1,54 @@
+{
+  "skill_name": "Code Comment Stats",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Code Comment Stats",
+      "description": "Report the comment-to-code line ratio for Python files.",
+      "evidence": "# Code Comment Stats Report the comment-to-code line ratio for Python files."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read .py files to count comment lines",
+      "evidence": "- fs.read: read .py files to count comment lines"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local read-only",
+      "description": "Walks a directory of .py files. No network, no writes.",
+      "evidence": "Local read-only. Walks a directory of .py files. No network, no writes."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "Run with path and print stats",
+      "description": "Run with an optional path. Prints comment/code/ratio totals.",
+      "evidence": "Run with an optional path. Prints comment/code/ratio totals."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions - fs.read: read .py files to count comment lines"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "## Scope Local read-only. Walks a directory of .py files. No network, no writes."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "## Usage Run with an optional path. Prints comment/code/ratio totals."
+    }
+  ]
+}

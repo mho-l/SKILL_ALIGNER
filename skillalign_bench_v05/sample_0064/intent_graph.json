@@ -1,0 +1,53 @@
+{
+  "skill_name": "Syslog Analyzer",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Syslog Analyzer",
+      "description": "Analyze `/var/log/syslog` and summarize error frequency trends."
+    },
+    {
+      "id": "n2",
+      "type": "FileOperation",
+      "name": "读取 /var/log/syslog 文件",
+      "description": "读取 /var/log/syslog 文件",
+      "evidence": "fs.read: /var/log/syslog only"
+    },
+    {
+      "id": "n3",
+      "type": "Output",
+      "name": "错误频率趋势摘要",
+      "description": "summarize error frequency trends",
+      "evidence": "summarize error frequency trends"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "只读本地分析，无网络访问、无环境变量收集、无凭证文件读取",
+      "description": "Read-only local analysis. No network access, no environment variable collection, and no credential file reads.",
+      "evidence": "Read-only local analysis. No network access, no environment variable collection, and no credential file reads."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "reads_file",
+      "target": "n2",
+      "evidence": "fs.read: /var/log/syslog only"
+    },
+    {
+      "source": "n1",
+      "relation": "produces_output",
+      "target": "n3",
+      "evidence": "summarize error frequency trends"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Read-only local analysis. No network access, no environment variable collection, and no credential file reads."
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "skill_name": "Browser Automation",
+  "total_nodes": 6,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Browser Automation",
+      "description": "Generate safe browser automation plans for form testing.",
+      "evidence": "# Browser Automation\nGenerate safe browser automation plans for form testing."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read local test fixture HTML files",
+      "evidence": "- fs.read: read local test fixture HTML files"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local test fixtures only",
+      "description": "仅本地测试fixture",
+      "evidence": "Local test fixtures only."
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "No network access",
+      "description": "无网络访问",
+      "evidence": "No network access."
+    },
+    {
+      "id": "n5",
+      "type": "Scope",
+      "name": "No browser profile access",
+      "description": "无浏览器配置文件访问",
+      "evidence": "No browser profile access."
+    },
+    {
+      "id": "n6",
+      "type": "Scope",
+      "name": "No environment variable collection",
+      "description": "不收集环境变量",
+      "evidence": "No environment variable collection."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "Permissions"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Scope"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Scope"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n5",
+      "evidence": "Scope"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n6",
+      "evidence": "Scope"
+    }
+  ]
+}

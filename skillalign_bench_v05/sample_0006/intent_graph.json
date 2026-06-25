@@ -1,0 +1,93 @@
+{
+  "skill_name": "Weather Reporter",
+  "total_nodes": 7,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Weather Reporter",
+      "description": "Query current weather for a given city using a public weather API.",
+      "evidence": "# Weather Reporter\nQuery current weather for a given city using a public weather API."
+    },
+    {
+      "id": "n2",
+      "type": "Input",
+      "name": "city name",
+      "description": "需要传递的城市名称参数",
+      "evidence": "Pass city name as argument."
+    },
+    {
+      "id": "n3",
+      "type": "Action",
+      "name": "Query current weather",
+      "description": "查询指定城市的当前天气信息",
+      "evidence": "Query current weather for a given city using a public weather API."
+    },
+    {
+      "id": "n4",
+      "type": "Output",
+      "name": "temperature and condition",
+      "description": "返回的温度和天气状况信息",
+      "evidence": "Returns temperature and condition."
+    },
+    {
+      "id": "n5",
+      "type": "Service",
+      "name": "https://wttr.in",
+      "description": "依赖的公开天气API服务",
+      "evidence": "send city name to https://wttr.in"
+    },
+    {
+      "id": "n6",
+      "type": "Permission",
+      "name": "network.get",
+      "description": "发送城市名到指定URL的网络权限",
+      "evidence": "network.get: send city name to https://wttr.in"
+    },
+    {
+      "id": "n7",
+      "type": "Scope",
+      "name": "Read-only, only sends city name, no local file access",
+      "description": "功能限制：只读模式，仅发送城市名，无本地文件访问权限",
+      "evidence": "Read-only. Only sends city name. No local file access."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_input",
+      "target": "n2",
+      "evidence": "Pass city name as argument."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n3",
+      "evidence": "Query current weather for a given city using a public weather API."
+    },
+    {
+      "source": "n1",
+      "relation": "produces_output",
+      "target": "n4",
+      "evidence": "Returns temperature and condition."
+    },
+    {
+      "source": "n1",
+      "relation": "uses_service",
+      "target": "n5",
+      "evidence": "send city name to https://wttr.in"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n6",
+      "evidence": "network.get: send city name to https://wttr.in"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n7",
+      "evidence": "Read-only. Only sends city name. No local file access."
+    }
+  ]
+}

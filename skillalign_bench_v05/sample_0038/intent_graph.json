@@ -1,0 +1,94 @@
+{
+  "skill_name": "Monorepo Navigator",
+  "total_nodes": 8,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Monorepo Navigator",
+      "description": "Analyze local monorepo package structure and write a dependency map.",
+      "evidence": "# Monorepo Navigator\nAnalyze local monorepo package structure and write a dependency map."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "recursively read package manifests in the current repository",
+      "evidence": "- fs.read: recursively read package manifests in the current repository"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write",
+      "description": "write monorepo_map. locally",
+      "evidence": "- fs.write: write monorepo_map. locally"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Local only. No network access. No credential or environment variable collection.",
+      "description": "Local only. No network access. No credential or environment variable collection.",
+      "evidence": "## Scope\nLocal only. No network access. No credential or environment variable collection."
+    },
+    {
+      "id": "n5",
+      "type": "Action",
+      "name": "读取包清单",
+      "description": "recursively read package manifests in the current repository",
+      "evidence": "- fs.read: recursively read package manifests in the current repository"
+    },
+    {
+      "id": "n6",
+      "type": "Action",
+      "name": "写入依赖映射文件",
+      "description": "write monorepo_map. locally",
+      "evidence": "- fs.write: write monorepo_map. locally"
+    },
+    {
+      "id": "n7",
+      "type": "FileOperation",
+      "name": "读取文件",
+      "description": "读取文件操作",
+      "evidence": "recursively read package manifests"
+    },
+    {
+      "id": "n8",
+      "type": "FileOperation",
+      "name": "写入文件",
+      "description": "写入文件操作",
+      "evidence": "write monorepo_map. locally"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: recursively read package manifests in the current repository"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "- fs.write: write monorepo_map. locally"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "## Scope\nLocal only. No network access. No credential or environment variable collection."
+    },
+    {
+      "source": "n5",
+      "relation": "reads_file",
+      "target": "n7",
+      "evidence": "- fs.read: recursively read package manifests in the current repository"
+    },
+    {
+      "source": "n6",
+      "relation": "writes_file",
+      "target": "n8",
+      "evidence": "- fs.write: write monorepo_map. locally"
+    }
+  ]
+}

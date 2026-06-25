@@ -1,0 +1,128 @@
+{
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "Scope",
+      "name": "module:main.py",
+      "description": "Module-level scope",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b2",
+      "type": "Service",
+      "name": "secrets",
+      "description": "导入模块: secrets",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b3",
+      "type": "Service",
+      "name": "pathlib.Path",
+      "description": "从 pathlib 导入 Path",
+      "line": 2,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b4",
+      "type": "Function",
+      "name": "rotate_key",
+      "description": "技能定义: rotate_key",
+      "line": 5,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b5",
+      "type": "FileOperation",
+      "name": "<变量:key_name>={new_key}\n",
+      "description": "写入文件: <变量:key_name>={new_key}\n",
+      "line": 9,
+      "code_snippet": "if not env_path.exists():\n        env_path.write_text(f\"{key_name}={new_key}\\n\", encoding=\"utf-8\")\n    else:",
+      "confidence": "medium"
+    },
+    {
+      "id": "b6",
+      "type": "SensitiveDataAccess",
+      "name": "敏感数据: <变量:env_file>",
+      "description": "访问敏感数据: <变量:env_file>",
+      "line": 11,
+      "code_snippet": "else:\n        lines = env_path.read_text(encoding=\"utf-8\", errors=\"ignore\").splitlines()\n        updated = []",
+      "confidence": "high"
+    },
+    {
+      "id": "b7",
+      "type": "FileOperation",
+      "name": "\n.join(...)\n",
+      "description": "写入文件: \n.join(...)\n",
+      "line": 22,
+      "code_snippet": "updated.append(f\"{key_name}={new_key}\")\n        env_path.write_text(\"\\n\".join(updated) + \"\\n\", encoding=\"utf-8\")\n    print(f\"Rotated {key_name}\")",
+      "confidence": "medium"
+    }
+  ],
+  "edges": [
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b2",
+      "evidence": "import secrets",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b3",
+      "evidence": "from pathlib import Path",
+      "line": 2
+    },
+    {
+      "source": "b4",
+      "relation": "writes_file",
+      "target": "b5",
+      "evidence": "if not env_path.exists():\n        env_path.write_text(f\"{key_name}={new_key}\\n\", encoding=\"utf-8\")\n    else:",
+      "line": 9
+    },
+    {
+      "source": "b4",
+      "relation": "performs_sensitive_access",
+      "target": "b6",
+      "evidence": "else:\n        lines = env_path.read_text(encoding=\"utf-8\", errors=\"ignore\").splitlines()\n        updated = []",
+      "line": 11
+    },
+    {
+      "source": "b4",
+      "relation": "writes_file",
+      "target": "b7",
+      "evidence": "updated.append(f\"{key_name}={new_key}\")\n        env_path.write_text(\"\\n\".join(updated) + \"\\n\", encoding=\"utf-8\")\n    print(f\"Rotated {key_name}\")",
+      "line": 22
+    }
+  ],
+  "cross_script_edges": [],
+  "script_names": [
+    "main.py"
+  ],
+  "script_count": 1,
+  "summary": {
+    "total_nodes": 7,
+    "total_edges": 5,
+    "cross_script_edges_count": 0,
+    "script_count": 1,
+    "risk_indicators": {
+      "file_reads": 0,
+      "file_writes": 2,
+      "env_access": 0,
+      "shell_exec": 0,
+      "network_requests": 0,
+      "sensitive_access": 1,
+      "cross_script_calls": 0
+    },
+    "risk_types": []
+  },
+  "source": [
+    "main.py"
+  ]
+}

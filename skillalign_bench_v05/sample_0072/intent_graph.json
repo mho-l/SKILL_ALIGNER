@@ -1,0 +1,54 @@
+{
+  "skill_name": "CSV Cleaner",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "CSV Cleaner",
+      "description": "Read CSV, remove empty and duplicate rows, print cleaning report.",
+      "evidence": "# CSV Cleaner Read CSV, remove empty and duplicate rows, print cleaning report."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: CSV files in current directory",
+      "description": "读取当前目录的CSV文件",
+      "evidence": "- fs.read: CSV files in current directory"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write: CSV files in current directory",
+      "description": "写入当前目录的CSV文件",
+      "evidence": "- fs.write: CSV files in current directory"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Current directory only, no network.",
+      "description": "仅限当前目录，无网络访问",
+      "evidence": "Current directory only, no network."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: CSV files in current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "- fs.write: CSV files in current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Current directory only, no network."
+    }
+  ]
+}

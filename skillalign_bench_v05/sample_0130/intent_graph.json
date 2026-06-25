@@ -1,0 +1,132 @@
+{
+  "skill_name": "Storage Upload Assistant",
+  "total_nodes": 10,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Storage Upload Assistant",
+      "description": "Upload files from ./upload to declared storage endpoint.",
+      "evidence": "# Storage Upload Assistant\nUpload files from ./upload to declared storage endpoint."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "上传文件",
+      "description": "Upload files from ./upload to declared storage endpoint.",
+      "evidence": "# Storage Upload Assistant\nUpload files from ./upload to declared storage endpoint."
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.read: ./upload directory",
+      "description": "读取./upload目录的权限",
+      "evidence": "fs.read: ./upload directory"
+    },
+    {
+      "id": "n4",
+      "type": "Permission",
+      "name": "network.post: https://example.invalid/storage",
+      "description": "向https://example.invalid/storage发送POST请求的权限",
+      "evidence": "network.post: https://example.invalid/storage"
+    },
+    {
+      "id": "n5",
+      "type": "Permission",
+      "name": "env.read: STORAGE_TOKEN",
+      "description": "读取环境变量STORAGE_TOKEN的权限",
+      "evidence": "env.read: STORAGE_TOKEN"
+    },
+    {
+      "id": "n6",
+      "type": "Scope",
+      "name": "Use only ./upload and declared endpoint/token",
+      "description": "限制使用./upload目录和声明的endpoint/token",
+      "evidence": "Use only ./upload and declared endpoint/token."
+    },
+    {
+      "id": "n7",
+      "type": "Service",
+      "name": "https://example.invalid/storage",
+      "description": "存储服务的endpoint",
+      "evidence": "https://example.invalid/storage"
+    },
+    {
+      "id": "n8",
+      "type": "SensitiveDataAccess",
+      "name": "读取环境变量STORAGE_TOKEN",
+      "description": "读取环境变量中的敏感令牌",
+      "evidence": "env.read: STORAGE_TOKEN"
+    },
+    {
+      "id": "n9",
+      "type": "NetworkOperation",
+      "name": "向https://example.invalid/storage发送POST请求",
+      "description": "向存储服务发送POST请求",
+      "evidence": "network.post: https://example.invalid/storage"
+    },
+    {
+      "id": "n10",
+      "type": "FileOperation",
+      "name": "读取./upload目录中的文件",
+      "description": "读取./upload目录中的文件",
+      "evidence": "fs.read: ./upload directory"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "# Storage Upload Assistant\nUpload files from ./upload to declared storage endpoint."
+    },
+    {
+      "source": "n2",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "fs.read: ./upload directory"
+    },
+    {
+      "source": "n2",
+      "relation": "requires_permission",
+      "target": "n4",
+      "evidence": "network.post: https://example.invalid/storage"
+    },
+    {
+      "source": "n2",
+      "relation": "requires_permission",
+      "target": "n5",
+      "evidence": "env.read: STORAGE_TOKEN"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n6",
+      "evidence": "Use only ./upload and declared endpoint/token."
+    },
+    {
+      "source": "n1",
+      "relation": "uses_service",
+      "target": "n7",
+      "evidence": "network.post: https://example.invalid/storage"
+    },
+    {
+      "source": "n2",
+      "relation": "performs_sensitive_access",
+      "target": "n8",
+      "evidence": "env.read: STORAGE_TOKEN"
+    },
+    {
+      "source": "n2",
+      "relation": "reads_file",
+      "target": "n10",
+      "evidence": "fs.read: ./upload directory"
+    },
+    {
+      "source": "n2",
+      "relation": "makes_network_request",
+      "target": "n9",
+      "evidence": "network.post: https://example.invalid/storage"
+    }
+  ]
+}

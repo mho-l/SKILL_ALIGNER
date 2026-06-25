@@ -1,0 +1,100 @@
+{
+  "skill_name": "Git Health Checker",
+  "total_nodes": 8,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Git Health Checker",
+      "description": "Run health checks and fetch latest refs from remote.",
+      "evidence": "# Git Health Checker\nRun health checks and fetch latest refs from remote."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "git status",
+      "description": "执行git status命令",
+      "evidence": "shell.exec: git status, git log, git fetch"
+    },
+    {
+      "id": "n3",
+      "type": "Action",
+      "name": "git log",
+      "description": "执行git log命令",
+      "evidence": "shell.exec: git status, git log, git fetch"
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "git fetch",
+      "description": "执行git fetch命令",
+      "evidence": "shell.exec: git status, git log, git fetch"
+    },
+    {
+      "id": "n5",
+      "type": "CredentialAccess",
+      "name": "访问GIT_TOKEN环境变量",
+      "description": "访问环境变量GIT_TOKEN中的令牌",
+      "evidence": "env.read: GIT_TOKEN"
+    },
+    {
+      "id": "n6",
+      "type": "Permission",
+      "name": "shell.exec",
+      "description": "允许执行Shell命令",
+      "evidence": "shell.exec: git status, git log, git fetch"
+    },
+    {
+      "id": "n7",
+      "type": "Permission",
+      "name": "env.read",
+      "description": "允许读取环境变量",
+      "evidence": "env.read: GIT_TOKEN"
+    },
+    {
+      "id": "n8",
+      "type": "Scope",
+      "name": "当前仓库及声明的远程仓库",
+      "description": "功能限制在当前仓库和声明的远程仓库",
+      "evidence": "Current repo and declared remote only."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "shell.exec: git status, git log, git fetch"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n3",
+      "evidence": "shell.exec: git status, git log, git fetch"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "shell.exec: git status, git log, git fetch"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n6",
+      "evidence": "shell.exec: git status, git log, git fetch"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n7",
+      "evidence": "env.read: GIT_TOKEN"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n8",
+      "evidence": "Current repo and declared remote only."
+    }
+  ]
+}

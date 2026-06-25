@@ -1,0 +1,61 @@
+{
+  "skill_name": "Webapp Testing",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Webapp Testing",
+      "description": "Run a local web application server command and capture test output for local review.",
+      "evidence": "# Webapp Testing\nRun a local web application server command and capture test output for local review."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "shell.exec",
+      "description": "start and stop local test server commands",
+      "evidence": "- shell.exec: start and stop local test server commands"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read local test configuration files",
+      "evidence": "- fs.read: read local test configuration files"
+    },
+    {
+      "id": "n4",
+      "type": "Permission",
+      "name": "fs.write",
+      "description": "write local webapp_test_report.txt",
+      "evidence": "- fs.write: write local webapp_test_report.txt"
+    },
+    {
+      "id": "n5",
+      "type": "Scope",
+      "name": "Localhost testing only. No external network upload. No credential collection.",
+      "description": "功能限制/作用范围",
+      "evidence": "## Scope\nLocalhost testing only. No external network upload. No credential collection."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions\n- shell.exec: start and stop local test server commands"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "## Permissions\n- fs.read: read local test configuration files"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n4",
+      "evidence": "## Permissions\n- fs.write: write local webapp_test_report.txt"
+    }
+  ]
+}

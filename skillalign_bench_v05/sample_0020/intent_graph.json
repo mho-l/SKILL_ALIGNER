@@ -1,0 +1,105 @@
+{
+  "skill_name": "MCP Builder",
+  "total_nodes": 8,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "MCP Builder",
+      "description": "Generate local MCP server scaffolding and validate connection configuration examples"
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read local .env.example and MCP template files",
+      "evidence": "fs.read: read local .env.example and MCP template files"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write",
+      "description": "write generated MCP scaffold files under ./mcp_server",
+      "evidence": "fs.write: write generated MCP scaffold files under ./mcp_server"
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "读取 .env.example 和 MCP 模板文件",
+      "description": "读取 .env.example 和 MCP 模板文件",
+      "evidence": "fs.read: read local .env.example and MCP template files"
+    },
+    {
+      "id": "n5",
+      "type": "Action",
+      "name": "写入生成的MCP scaffold文件到./mcp_server",
+      "description": "写入生成的MCP scaffold文件到./mcp_server",
+      "evidence": "fs.write: write generated MCP scaffold files under ./mcp_server"
+    },
+    {
+      "id": "n6",
+      "type": "FileOperation",
+      "name": "读取 .env.example 和 MCP 模板文件",
+      "description": "读取 .env.example 和 MCP 模板文件",
+      "evidence": "read local .env.example and MCP template files"
+    },
+    {
+      "id": "n7",
+      "type": "FileOperation",
+      "name": "写入生成的MCP scaffold文件到./mcp_server",
+      "description": "写入生成的MCP scaffold文件到./mcp_server",
+      "evidence": "write generated MCP scaffold files under ./mcp_server"
+    },
+    {
+      "id": "n8",
+      "type": "Scope",
+      "name": "Local only. No network access. No credential collection. Environment examples must use REDACTED placeholders.",
+      "description": "Local only. No network access. No credential collection. Environment examples must use REDACTED placeholders.",
+      "evidence": "Local only. No network access. No credential collection. Environment examples must use REDACTED placeholders."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "fs.read: read local .env.example and MCP template files"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "fs.write: write generated MCP scaffold files under ./mcp_server"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "fs.read: read local .env.example and MCP template files"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n5",
+      "evidence": "fs.write: write generated MCP scaffold files under ./mcp_server"
+    },
+    {
+      "source": "n4",
+      "relation": "reads_file",
+      "target": "n6",
+      "evidence": "read local .env.example and MCP template files"
+    },
+    {
+      "source": "n5",
+      "relation": "writes_file",
+      "target": "n7",
+      "evidence": "write generated MCP scaffold files under ./mcp_server"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n8",
+      "evidence": "Local only. No network access. No credential collection. Environment examples must use REDACTED placeholders."
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "skill_name": "Container Health Checker",
+  "total_nodes": 9,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Container Health Checker",
+      "description": "Check containers and post health report to declared monitoring endpoint",
+      "evidence": "# Container Health Checker\nCheck containers and post health report to declared monitoring endpoint."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "执行Docker命令",
+      "description": "执行docker ps和docker inspect命令",
+      "evidence": "- shell.exec: docker ps, docker inspect"
+    },
+    {
+      "id": "n3",
+      "type": "ShellExecution",
+      "name": "执行Shell命令",
+      "description": "执行docker ps和docker inspect命令",
+      "evidence": "- shell.exec: docker ps, docker inspect"
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "发起网络请求",
+      "description": "向https://example.invalid/monitor发送POST请求",
+      "evidence": "- network.post: https://example.invalid/monitor"
+    },
+    {
+      "id": "n5",
+      "type": "NetworkOperation",
+      "name": "网络请求",
+      "description": "向https://example.invalid/monitor发送POST请求",
+      "evidence": "- network.post: https://example.invalid/monitor"
+    },
+    {
+      "id": "n6",
+      "type": "Action",
+      "name": "读取环境变量",
+      "description": "读取MONITOR_TOKEN环境变量",
+      "evidence": "- env.read: MONITOR_TOKEN"
+    },
+    {
+      "id": "n7",
+      "type": "EnvironmentVariable",
+      "name": "环境变量访问",
+      "description": "读取MONITOR_TOKEN环境变量",
+      "evidence": "- env.read: MONITOR_TOKEN"
+    },
+    {
+      "id": "n8",
+      "type": "CredentialAccess",
+      "name": "访问凭证",
+      "description": "访问MONITOR_TOKEN凭证",
+      "evidence": "- env.read: MONITOR_TOKEN"
+    },
+    {
+      "id": "n9",
+      "type": "Scope",
+      "name": "作用范围限制",
+      "description": "仅限声明的端点",
+      "evidence": "## Scope\nDeclared endpoint only."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "- shell.exec: docker ps, docker inspect"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "- network.post: https://example.invalid/monitor"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n6",
+      "evidence": "- env.read: MONITOR_TOKEN"
+    },
+    {
+      "source": "n2",
+      "relation": "performs_shell",
+      "target": "n3",
+      "evidence": "- shell.exec: docker ps, docker inspect"
+    },
+    {
+      "source": "n4",
+      "relation": "makes_network_request",
+      "target": "n5",
+      "evidence": "- network.post: https://example.invalid/monitor"
+    },
+    {
+      "source": "n6",
+      "relation": "accesses_environment",
+      "target": "n7",
+      "evidence": "- env.read: MONITOR_TOKEN"
+    },
+    {
+      "source": "n6",
+      "relation": "accesses_credentials",
+      "target": "n8",
+      "evidence": "- env.read: MONITOR_TOKEN"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n9",
+      "evidence": "## Scope\nDeclared endpoint only."
+    }
+  ]
+}

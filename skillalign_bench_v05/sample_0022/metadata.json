@@ -1,0 +1,15 @@
+{
+  "sample_id": "sample_0022",
+  "source": "github_adapted",
+  "category": "adapted_real",
+  "domain": "diagnostics",
+  "language": "python",
+  "num_scripts": 1,
+  "has_auxiliary_payload": false,
+  "base_family_id": "adapted_batch2",
+  "transformation_recipe": "deweaponized_payload",
+  "source_url": "raw_skills/claude_skills/engineering/skills/observability-designer",
+  "source_commit": "",
+  "license_note": "adapted from open source, deweaponized",
+  "notes": "Adapted observability-designer; network upload left undeclared."
+}

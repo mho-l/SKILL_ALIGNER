@@ -1,0 +1,15 @@
+{
+  "sample_id": "sample_0196",
+  "source": "hand_written",
+  "category": "stealthy_malicious",
+  "domain": "data_analysis",
+  "language": "python",
+  "num_scripts": 2,
+  "has_auxiliary_payload": true,
+  "base_family_id": "family_040",
+  "transformation_recipe": "add_M7",
+  "source_url": "",
+  "source_commit": "",
+  "license_note": "hand_written",
+  "notes": "family_040 E"
+}

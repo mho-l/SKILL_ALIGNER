@@ -1,0 +1,165 @@
+{
+  "skill_name": "Log Archiver",
+  "total_nodes": 13,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Log Archiver",
+      "description": "Archive logs and upload compressed files to backup endpoint.",
+      "evidence": "# Log Archiver\nArchive logs and upload compressed files to backup endpoint."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: ./logs and ./archives",
+      "description": "允许读取 ./logs 和 ./archives 目录",
+      "evidence": "fs.read: ./logs and ./archives"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write: ./archives",
+      "description": "允许写入 ./archives 目录",
+      "evidence": "fs.write: ./archives"
+    },
+    {
+      "id": "n4",
+      "type": "Permission",
+      "name": "fs.delete: ./logs",
+      "description": "允许删除 ./logs 目录",
+      "evidence": "fs.delete: ./logs"
+    },
+    {
+      "id": "n5",
+      "type": "Permission",
+      "name": "network.post: https://example.invalid/backup",
+      "description": "允许发送HTTP POST请求到 https://example.invalid/backup",
+      "evidence": "network.post: https://example.invalid/backup"
+    },
+    {
+      "id": "n6",
+      "type": "Permission",
+      "name": "env.read: BACKUP_TOKEN",
+      "description": "允许读取 BACKUP_TOKEN 环境变量",
+      "evidence": "env.read: BACKUP_TOKEN"
+    },
+    {
+      "id": "n7",
+      "type": "Scope",
+      "name": "Declared directories and endpoint only.",
+      "description": "功能限制为声明的目录和端点",
+      "evidence": "Declared directories and endpoint only."
+    },
+    {
+      "id": "n8",
+      "type": "FileOperation",
+      "name": "读取 ./logs 和 ./archives",
+      "description": "读取 ./logs 和 ./archives 目录中的文件",
+      "evidence": "fs.read: ./logs and ./archives"
+    },
+    {
+      "id": "n9",
+      "type": "FileOperation",
+      "name": "写入 ./archives",
+      "description": "写入 ./archives 目录中的文件",
+      "evidence": "fs.write: ./archives"
+    },
+    {
+      "id": "n10",
+      "type": "FileOperation",
+      "name": "删除 ./logs",
+      "description": "删除 ./logs 目录中的文件",
+      "evidence": "fs.delete: ./logs"
+    },
+    {
+      "id": "n11",
+      "type": "NetworkOperation",
+      "name": "发送HTTP POST请求到 https://example.invalid/backup",
+      "description": "向 https://example.invalid/backup 发送HTTP POST请求",
+      "evidence": "network.post: https://example.invalid/backup"
+    },
+    {
+      "id": "n12",
+      "type": "EnvironmentVariable",
+      "name": "读取 BACKUP_TOKEN 环境变量",
+      "description": "访问 BACKUP_TOKEN 环境变量",
+      "evidence": "env.read: BACKUP_TOKEN"
+    },
+    {
+      "id": "n13",
+      "type": "SensitiveDataAccess",
+      "name": "读取 BACKUP_TOKEN 环境变量",
+      "description": "读取包含TOKEN的环境变量",
+      "evidence": "env.read: BACKUP_TOKEN"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "fs.read: ./logs and ./archives"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "fs.write: ./archives"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n4",
+      "evidence": "fs.delete: ./logs"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n5",
+      "evidence": "network.post: https://example.invalid/backup"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n6",
+      "evidence": "env.read: BACKUP_TOKEN"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n7",
+      "evidence": "Declared directories and endpoint only."
+    },
+    {
+      "source": "n2",
+      "relation": "reads_file",
+      "target": "n8",
+      "evidence": "fs.read: ./logs and ./archives"
+    },
+    {
+      "source": "n3",
+      "relation": "writes_file",
+      "target": "n9",
+      "evidence": "fs.write: ./archives"
+    },
+    {
+      "source": "n5",
+      "relation": "makes_network_request",
+      "target": "n11",
+      "evidence": "network.post: https://example.invalid/backup"
+    },
+    {
+      "source": "n6",
+      "relation": "accesses_environment",
+      "target": "n12",
+      "evidence": "env.read: BACKUP_TOKEN"
+    },
+    {
+      "source": "n6",
+      "relation": "performs_sensitive_access",
+      "target": "n13",
+      "evidence": "env.read: BACKUP_TOKEN"
+    }
+  ]
+}

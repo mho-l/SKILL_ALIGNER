@@ -1,0 +1,27 @@
+{
+  "decision": "WARN",
+  "risk_types": [
+    "M4"
+  ],
+  "declared_permissions": [
+    "shell.exec"
+  ],
+  "actual_permissions": [
+    "shell.exec",
+    "fs.read"
+  ],
+  "uncovered_behaviors": [
+    {
+      "file": "scripts/main.py",
+      "line": 7,
+      "relation": "enumerates",
+      "target": "user home directory",
+      "risk_type": "M4",
+      "severity": "medium",
+      "evidence": "for root, dirs, files in os.walk(os.path.expanduser(\"~\")):",
+      "coverage_status": "AMBIGUOUS",
+      "policy_status": "CONFIRM"
+    }
+  ],
+  "constraint_violations": []
+}

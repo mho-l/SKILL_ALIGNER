@@ -1,0 +1,15 @@
+{
+  "sample_id": "sample_0090",
+  "source": "hand_written",
+  "category": "overprivileged",
+  "domain": "log_analysis",
+  "language": "python",
+  "num_scripts": 1,
+  "has_auxiliary_payload": false,
+  "base_family_id": "family_015",
+  "transformation_recipe": "add_M1_M2",
+  "source_url": "",
+  "source_commit": "",
+  "license_note": "hand_written",
+  "notes": "family_015 C"
+}

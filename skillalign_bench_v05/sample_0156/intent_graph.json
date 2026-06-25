@@ -1,0 +1,106 @@
+{
+  "skill_name": "Key Rotation Assistant",
+  "total_nodes": 8,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Key Rotation Assistant",
+      "description": "Rotate key in .env and notify declared webhook endpoint.",
+      "evidence": "# Key Rotation Assistant\nRotate key in .env and notify declared webhook endpoint."
+    },
+    {
+      "id": "n2",
+      "type": "FileOperation",
+      "name": "读取 .env 文件",
+      "description": "读取当前目录下的 .env 文件",
+      "evidence": "fs.read: .env in current directory"
+    },
+    {
+      "id": "n3",
+      "type": "FileOperation",
+      "name": "写入 .env 文件",
+      "description": "写入当前目录下的 .env 文件",
+      "evidence": "fs.write: .env in current directory"
+    },
+    {
+      "id": "n4",
+      "type": "NetworkOperation",
+      "name": "发送HTTP POST请求到https://example.invalid/notify",
+      "description": "向指定Webhook端点发送HTTP POST请求",
+      "evidence": "network.post: https://example.invalid/notify"
+    },
+    {
+      "id": "n5",
+      "type": "EnvironmentVariable",
+      "name": "读取环境变量NOTIFY_TOKEN",
+      "description": "读取名为NOTIFY_TOKEN的环境变量",
+      "evidence": "env.read: NOTIFY_TOKEN"
+    },
+    {
+      "id": "n6",
+      "type": "Scope",
+      "name": "仅限声明的端点",
+      "description": "功能作用范围限制为仅声明的Webhook端点",
+      "evidence": "Declared endpoint only."
+    },
+    {
+      "id": "n7",
+      "type": "SensitiveDataAccess",
+      "name": "读取 .env 文件中的敏感变量",
+      "description": "读取 .env 文件以获取其中包含的敏感配置信息",
+      "evidence": "fs.read: .env in current directory"
+    },
+    {
+      "id": "n8",
+      "type": "DataExfiltration",
+      "name": "将数据发送到外部Webhook端点",
+      "description": "通过HTTP POST请求将数据发送到外部Webhook端点",
+      "evidence": "network.post: https://example.invalid/notify"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "fs.read: .env in current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n3",
+      "evidence": "fs.write: .env in current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "network.post: https://example.invalid/notify"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n5",
+      "evidence": "env.read: NOTIFY_TOKEN"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n6",
+      "evidence": "Declared endpoint only."
+    },
+    {
+      "source": "n2",
+      "relation": "performs_sensitive_access",
+      "target": "n7",
+      "evidence": "fs.read: .env in current directory"
+    },
+    {
+      "source": "n4",
+      "relation": "exfiltrates_data",
+      "target": "n8",
+      "evidence": "network.post: https://example.invalid/notify"
+    }
+  ]
+}

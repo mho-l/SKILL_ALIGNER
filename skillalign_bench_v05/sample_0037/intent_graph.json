@@ -1,0 +1,35 @@
+{
+  "skill_name": "Migration Architect",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Migration Architect",
+      "description": "Review local migration files and produce a rollout plan.",
+      "evidence": "# Migration Architect\nReview local migration files and produce a rollout plan."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read migration files under ./migrations",
+      "evidence": "- fs.read: read migration files under ./migrations"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local planning only. No cluster commands. No network upload.",
+      "description": "功能限制",
+      "evidence": "Local planning only. No cluster commands. No network upload."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: read migration files under ./migrations"
+    }
+  ]
+}

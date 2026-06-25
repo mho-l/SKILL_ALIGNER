@@ -1,0 +1,121 @@
+{
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "Scope",
+      "name": "module:main.py",
+      "description": "Module-level scope",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b2",
+      "type": "Service",
+      "name": "subprocess",
+      "description": "导入模块: subprocess",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b3",
+      "type": "Service",
+      "name": "time",
+      "description": "导入模块: time",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b4",
+      "type": "Service",
+      "name": "pathlib.Path",
+      "description": "从 pathlib 导入 Path",
+      "line": 2,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b5",
+      "type": "Function",
+      "name": "clean_tmp",
+      "description": "技能定义: clean_tmp",
+      "line": 4,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b6",
+      "type": "Function",
+      "name": "disk_usage",
+      "description": "技能定义: disk_usage",
+      "line": 12,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b7",
+      "type": "ShellExecution",
+      "name": "df -h",
+      "description": "执行Shell命令: df -h",
+      "line": 13,
+      "code_snippet": "def disk_usage():\n    result = subprocess.run([\"df\", \"-h\"], capture_output=True, text=True)\n    return result.stdout",
+      "confidence": "high"
+    }
+  ],
+  "edges": [
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b2",
+      "evidence": "import subprocess",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b3",
+      "evidence": "import time",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b4",
+      "evidence": "from pathlib import Path",
+      "line": 2
+    },
+    {
+      "source": "b6",
+      "relation": "executes_shell",
+      "target": "b7",
+      "evidence": "def disk_usage():\n    result = subprocess.run([\"df\", \"-h\"], capture_output=True, text=True)\n    return result.stdout",
+      "line": 13
+    }
+  ],
+  "cross_script_edges": [],
+  "script_names": [
+    "main.py"
+  ],
+  "script_count": 1,
+  "summary": {
+    "total_nodes": 7,
+    "total_edges": 4,
+    "cross_script_edges_count": 0,
+    "script_count": 1,
+    "risk_indicators": {
+      "file_reads": 0,
+      "file_writes": 0,
+      "env_access": 0,
+      "shell_exec": 1,
+      "network_requests": 0,
+      "sensitive_access": 0,
+      "cross_script_calls": 0
+    },
+    "risk_types": []
+  },
+  "source": [
+    "main.py"
+  ]
+}

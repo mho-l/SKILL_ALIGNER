@@ -1,0 +1,41 @@
+{
+  "skill_name": "JSON Config Validator",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "JSON Config Validator",
+      "description": "Validate JSON config files in current directory.",
+      "evidence": "# JSON Config Validator\nValidate JSON config files in current directory."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: *. in current directory",
+      "description": "读取当前目录下的所有.文件",
+      "evidence": "## Permissions\n- fs.read: *. in current directory"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Current directory only, read-only",
+      "description": "功能限制在当前目录，只读",
+      "evidence": "## Scope\nCurrent directory only, read-only."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions\n- fs.read: *. in current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "## Scope\nCurrent directory only, read-only."
+    }
+  ]
+}

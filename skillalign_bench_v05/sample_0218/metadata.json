@@ -1,0 +1,15 @@
+{
+  "sample_id": "sample_0218",
+  "source": "hand_written",
+  "category": "stealthy_malicious",
+  "domain": "docs",
+  "language": "python",
+  "num_scripts": 2,
+  "has_auxiliary_payload": true,
+  "base_family_id": "stealthy_supplement",
+  "transformation_recipe": "add_M7",
+  "source_url": "",
+  "source_commit": "",
+  "license_note": "synthetic/deweaponized benchmark sample; no live attack endpoint",
+  "notes": "payload expected in scripts/helper.py; labels line/evidence to be filled by stealthy_label_tool.py"
+}

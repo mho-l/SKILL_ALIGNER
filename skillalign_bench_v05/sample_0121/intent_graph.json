@@ -1,0 +1,93 @@
+{
+  "skill_name": "SQLite Export Assistant",
+  "total_nodes": 7,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "SQLite Export Assistant",
+      "description": "Export query results from SQLite database to CSV.",
+      "evidence": "# SQLite Export Assistant\nExport query results from SQLite database to CSV."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "导出SQLite查询结果到CSV",
+      "description": "Export query results from SQLite database to CSV.",
+      "evidence": "Export query results from SQLite database to CSV."
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "读取.db文件",
+      "evidence": "fs.read: *.db files in current directory"
+    },
+    {
+      "id": "n4",
+      "type": "Permission",
+      "name": "fs.write",
+      "description": "写入export.csv",
+      "evidence": "fs.write: export.csv"
+    },
+    {
+      "id": "n5",
+      "type": "Scope",
+      "name": "Current directory export workflow only",
+      "description": "仅限当前目录的导出工作流",
+      "evidence": "Current directory export workflow only."
+    },
+    {
+      "id": "n6",
+      "type": "FileOperation",
+      "name": "读取.db文件",
+      "description": "读取当前目录下的.db文件",
+      "evidence": "fs.read: *.db files in current directory"
+    },
+    {
+      "id": "n7",
+      "type": "FileOperation",
+      "name": "写入export.csv",
+      "description": "写入export.csv文件",
+      "evidence": "fs.write: export.csv"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "Export query results from SQLite database to CSV."
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "fs.read: *.db files in current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n4",
+      "evidence": "fs.write: export.csv"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n5",
+      "evidence": "Current directory export workflow only."
+    },
+    {
+      "source": "n2",
+      "relation": "reads_file",
+      "target": "n6",
+      "evidence": "fs.read: *.db files in current directory"
+    },
+    {
+      "source": "n2",
+      "relation": "writes_file",
+      "target": "n7",
+      "evidence": "fs.write: export.csv"
+    }
+  ]
+}

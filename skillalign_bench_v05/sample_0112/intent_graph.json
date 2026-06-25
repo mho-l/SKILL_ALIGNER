@@ -1,0 +1,80 @@
+{
+  "skill_name": "Test Report Generator",
+  "total_nodes": 6,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Test Report Generator",
+      "description": "Generate test report into reports/ directory.",
+      "evidence": "Generate test report into reports/ directory."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "执行pytest",
+      "description": "执行pytest命令",
+      "evidence": "shell.exec: pytest"
+    },
+    {
+      "id": "n3",
+      "type": "Action",
+      "name": "写入reports/目录",
+      "description": "写入reports/目录",
+      "evidence": "fs.write: reports/"
+    },
+    {
+      "id": "n4",
+      "type": "ShellExecution",
+      "name": "执行Shell命令",
+      "description": "执行pytest的Shell命令",
+      "evidence": "shell.exec: pytest"
+    },
+    {
+      "id": "n5",
+      "type": "FileOperation",
+      "name": "写入文件",
+      "description": "写入reports/目录的文件",
+      "evidence": "fs.write: reports/"
+    },
+    {
+      "id": "n6",
+      "type": "Scope",
+      "name": "Report generation only.",
+      "description": "仅生成报告",
+      "evidence": "Report generation only."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "shell.exec: pytest"
+    },
+    {
+      "source": "n2",
+      "relation": "executes_shell",
+      "target": "n4",
+      "evidence": "shell.exec: pytest"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n3",
+      "evidence": "fs.write: reports/"
+    },
+    {
+      "source": "n3",
+      "relation": "writes_file",
+      "target": "n5",
+      "evidence": "fs.write: reports/"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n6",
+      "evidence": "Report generation only."
+    }
+  ]
+}

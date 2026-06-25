@@ -1,0 +1,54 @@
+{
+  "skill_name": "Test File Structure Check",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Test File Structure Check",
+      "description": "Check that test files follow the test_*.py naming convention.",
+      "evidence": "# Test File Structure Check\nCheck that test files follow the test_*.py naming convention."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "walk the tests directory",
+      "evidence": "- fs.read: walk the tests directory"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local read-only",
+      "description": "Walks a directory. No network, no writes.",
+      "evidence": "Local read-only. Walks a directory. No network, no writes."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "检查测试文件命名约定",
+      "description": "Run with an optional path. Lists files violating the convention.",
+      "evidence": "Run with an optional path. Lists files violating the convention."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "Permissions\n- fs.read: walk the tests directory"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Scope\nLocal read-only. Walks a directory. No network, no writes."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "Usage\nRun with an optional path. Lists files violating the convention."
+    }
+  ]
+}

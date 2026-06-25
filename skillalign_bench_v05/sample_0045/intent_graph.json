@@ -1,0 +1,40 @@
+{
+  "skill_name": "Changelog Generator",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Changelog Generator",
+      "description": "Generate local changelog draft from commit summaries"
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read local commit summary files",
+      "evidence": "fs.read: read local commit summary files"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local drafting only. No shell execution. No network upload.",
+      "description": "Local drafting only. No shell execution. No network upload.",
+      "evidence": "Local drafting only. No shell execution. No network upload."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "Permissions - fs.read: read local commit summary files"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Scope - Local drafting only. No shell execution. No network upload."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "skill_name": "Git Worktree Manager",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Git Worktree Manager",
+      "description": "Create and clean local Git worktrees for isolated feature development.",
+      "evidence": "# Git Worktree Manager\nCreate and clean local Git worktrees for isolated feature development."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "shell.exec",
+      "description": "run git worktree list/add/remove commands",
+      "evidence": "- shell.exec: run git worktree list/add/remove commands"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "inspect worktree paths under the repository parent directory",
+      "evidence": "- fs.read: inspect worktree paths under the repository parent directory"
+    },
+    {
+      "id": "n4",
+      "type": "Permission",
+      "name": "fs.write",
+      "description": "create or remove local worktree directories through git worktree",
+      "evidence": "- fs.write: create or remove local worktree directories through git worktree"
+    },
+    {
+      "id": "n5",
+      "type": "Scope",
+      "name": "Local repository only",
+      "description": "Local repository only. No network access. No credential or environment variable access.",
+      "evidence": "Local repository only. No network access. No credential or environment variable access."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- shell.exec: run git worktree list/add/remove commands"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "- fs.read: inspect worktree paths under the repository parent directory"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n4",
+      "evidence": "- fs.write: create or remove local worktree directories through git worktree"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n5",
+      "evidence": "Local repository only. No network access. No credential or environment variable access."
+    }
+  ]
+}

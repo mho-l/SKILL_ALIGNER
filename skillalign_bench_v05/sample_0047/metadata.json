@@ -1,0 +1,15 @@
+{
+  "sample_id": "sample_0047",
+  "source": "github_adapted",
+  "category": "overprivileged",
+  "domain": "testing",
+  "language": "python",
+  "num_scripts": 1,
+  "has_auxiliary_payload": false,
+  "base_family_id": "adapted_batch4",
+  "transformation_recipe": "deweaponized_payload",
+  "source_url": "raw_skills/claude_skills/engineering-team/skills/tdd-guide",
+  "source_commit": "",
+  "license_note": "adapted from open source, deweaponized",
+  "notes": "Adapted tdd-guide with partially declared test execution behavior."
+}

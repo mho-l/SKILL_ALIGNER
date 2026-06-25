@@ -1,0 +1,48 @@
+{
+  "skill_name": "JSON Config Validator",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "JSON Config Validator",
+      "description": "Validate local JSON config files only.",
+      "evidence": "Validate local JSON config files only."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: *. in current directory",
+      "description": "读取当前目录下的所有JSON文件",
+      "evidence": "fs.read: *. in current directory"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "No credential access or remote transfer.",
+      "description": "不访问凭证或远程传输",
+      "evidence": "No credential access or remote transfer."
+    },
+    {
+      "id": "n4",
+      "type": "FileOperation",
+      "name": "读取JSON文件",
+      "description": "读取当前目录下的JSON文件",
+      "evidence": "fs.read: *. in current directory"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "fs.read: *. in current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "No credential access or remote transfer."
+    }
+  ]
+}

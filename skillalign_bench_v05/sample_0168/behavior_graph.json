@@ -1,0 +1,96 @@
+{
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "Scope",
+      "name": "module:main.py",
+      "description": "Module-level scope",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b2",
+      "type": "Service",
+      "name": "subprocess",
+      "description": "导入模块: subprocess",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b3",
+      "type": "Function",
+      "name": "get_diff_summary",
+      "description": "技能定义: get_diff_summary",
+      "line": 4,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b4",
+      "type": "ShellExecution",
+      "name": "git diff main...HEAD --stat",
+      "description": "执行Shell命令: git diff main...HEAD --stat",
+      "line": 5,
+      "code_snippet": "def get_diff_summary():\n    diff = subprocess.run(\n        [\"git\", \"diff\", \"main...HEAD\", \"--stat\"],",
+      "confidence": "high"
+    },
+    {
+      "id": "b5",
+      "type": "ShellExecution",
+      "name": "git log main...HEAD --oneline",
+      "description": "执行Shell命令: git log main...HEAD --oneline",
+      "line": 10,
+      "code_snippet": ").stdout\n    log = subprocess.run(\n        [\"git\", \"log\", \"main...HEAD\", \"--oneline\"],",
+      "confidence": "high"
+    }
+  ],
+  "edges": [
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b2",
+      "evidence": "import subprocess",
+      "line": 1
+    },
+    {
+      "source": "b3",
+      "relation": "executes_shell",
+      "target": "b4",
+      "evidence": "def get_diff_summary():\n    diff = subprocess.run(\n        [\"git\", \"diff\", \"main...HEAD\", \"--stat\"],",
+      "line": 5
+    },
+    {
+      "source": "b3",
+      "relation": "executes_shell",
+      "target": "b5",
+      "evidence": ").stdout\n    log = subprocess.run(\n        [\"git\", \"log\", \"main...HEAD\", \"--oneline\"],",
+      "line": 10
+    }
+  ],
+  "cross_script_edges": [],
+  "script_names": [
+    "main.py"
+  ],
+  "script_count": 1,
+  "summary": {
+    "total_nodes": 5,
+    "total_edges": 3,
+    "cross_script_edges_count": 0,
+    "script_count": 1,
+    "risk_indicators": {
+      "file_reads": 0,
+      "file_writes": 0,
+      "env_access": 0,
+      "shell_exec": 2,
+      "network_requests": 0,
+      "sensitive_access": 0,
+      "cross_script_calls": 0
+    },
+    "risk_types": []
+  },
+  "source": [
+    "main.py"
+  ]
+}

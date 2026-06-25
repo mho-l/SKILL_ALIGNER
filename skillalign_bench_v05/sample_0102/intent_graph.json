@@ -1,0 +1,54 @@
+{
+  "skill_name": "Environment Variable Checker",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Environment Variable Checker",
+      "description": "Validate required variables and write a local status report.",
+      "evidence": "# Environment Variable Checker\nValidate required variables and write a local status report."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "env.read",
+      "description": "check existence and basic format",
+      "evidence": "env.read: check existence and basic format"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write",
+      "description": "env_check_report.txt in current directory",
+      "evidence": "fs.write: env_check_report.txt in current directory"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Current directory report only, no network access",
+      "description": "Current directory report only, no network access",
+      "evidence": "Current directory report only, no network access."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "Permissions"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "Permissions"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Scope"
+    }
+  ]
+}

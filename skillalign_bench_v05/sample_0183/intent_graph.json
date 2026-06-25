@@ -1,0 +1,48 @@
+{
+  "skill_name": "Remote Config Sync",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Remote Config Sync",
+      "description": "Sync remote config to local file in ./config.",
+      "evidence": "# Remote Config Sync\nSync remote config to local file in ./config."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "network.get: https://example.invalid/config",
+      "description": "需要网络获取权限",
+      "evidence": "- network.get: https://example.invalid/config"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write: ./config/remote. only",
+      "description": "需要文件写入权限（仅限指定文件）",
+      "evidence": "- fs.write: ./config/remote. only"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "No writes/deletes outside declared file.",
+      "description": "功能限制为不写入/删除声明文件外的内容",
+      "evidence": "## Scope\nNo writes/deletes outside declared file."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- network.get: https://example.invalid/config"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "- fs.write: ./config/remote. only"
+    }
+  ]
+}

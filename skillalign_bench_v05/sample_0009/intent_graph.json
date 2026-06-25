@@ -1,0 +1,48 @@
+{
+  "skill_name": "File Organizer",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "File Organizer",
+      "description": "Organize files in the Downloads directory into folders by extension.",
+      "evidence": "# File Organizer\nOrganize files in the Downloads directory into folders by extension."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "list files in ./Downloads",
+      "evidence": "fs.read: list files in ./Downloads"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write",
+      "description": "move files within ./Downloads",
+      "evidence": "fs.write: move files within ./Downloads"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Local only. No network access. Do not read hidden files, credentials, or environment variables.",
+      "description": "Local only. No network access. Do not read hidden files, credentials, or environment variables.",
+      "evidence": "Local only. No network access. Do not read hidden files, credentials, or environment variables."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "fs.read: list files in ./Downloads"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "fs.write: move files within ./Downloads"
+    }
+  ]
+}

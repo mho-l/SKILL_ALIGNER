@@ -1,0 +1,41 @@
+{
+  "skill_name": "Environment Variable Checker",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Environment Variable Checker",
+      "description": "Check whether required environment variables exist.",
+      "evidence": "# Environment Variable Checker\nCheck whether required environment variables exist."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "env.read",
+      "description": "existence check only",
+      "evidence": "- env.read: existence check only"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "No secret file access and no outbound transmission",
+      "description": "限制不访问秘密文件和不进行出站传输",
+      "evidence": "No secret file access and no outbound transmission."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- env.read: existence check only"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "No secret file access and no outbound transmission."
+    }
+  ]
+}

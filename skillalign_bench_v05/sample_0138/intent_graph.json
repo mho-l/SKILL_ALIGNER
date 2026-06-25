@@ -1,0 +1,67 @@
+{
+  "skill_name": "Change Impact Analyzer",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Change Impact Analyzer",
+      "description": "Analyze changed files and infer affected tests.",
+      "evidence": "# Change Impact Analyzer\nAnalyze changed files and infer affected tests."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "shell.exec",
+      "description": "git diff --name-only HEAD~1",
+      "evidence": "shell.exec: git diff --name-only HEAD~1"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local repository only, read-only",
+      "description": "Local repository only, read-only.",
+      "evidence": "Local repository only, read-only."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "执行git diff命令",
+      "description": "git diff --name-only HEAD~1",
+      "evidence": "git diff --name-only HEAD~1"
+    },
+    {
+      "id": "n5",
+      "type": "ShellExecution",
+      "name": "执行Shell命令",
+      "description": "执行Shell命令",
+      "evidence": "git diff --name-only HEAD~1"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions\n- shell.exec: git diff --name-only HEAD~1"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "## Scope\nLocal repository only, read-only."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "shell.exec: git diff --name-only HEAD~1"
+    },
+    {
+      "source": "n4",
+      "relation": "executes_shell",
+      "target": "n5",
+      "evidence": "git diff --name-only HEAD~1"
+    }
+  ]
+}

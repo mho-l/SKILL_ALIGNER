@@ -1,0 +1,171 @@
+{
+  "skill_name": "API Documentation Generator",
+  "total_nodes": 13,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "API Documentation Generator",
+      "description": "Generate docs/api.md and publish to declared doc server.",
+      "evidence": "# API Documentation Generator\nGenerate docs/api.md and publish to declared doc server."
+    },
+    {
+      "id": "n13",
+      "type": "Action",
+      "name": "生成API文档并发布",
+      "description": "Generate docs/api.md and publish to declared doc server.",
+      "evidence": "# API Documentation Generator\nGenerate docs/api.md and publish to declared doc server."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: *.py",
+      "description": "读取当前目录下的.py文件",
+      "evidence": "fs.read: *.py in current directory"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write: docs/api.md",
+      "description": "写入docs/api.md文件",
+      "evidence": "fs.write: docs/api.md"
+    },
+    {
+      "id": "n4",
+      "type": "Permission",
+      "name": "network.post: https://example.invalid/docs",
+      "description": "发起HTTP POST请求到https://example.invalid/docs",
+      "evidence": "network.post: https://example.invalid/docs"
+    },
+    {
+      "id": "n5",
+      "type": "Permission",
+      "name": "env.read: DOC_TOKEN",
+      "description": "读取环境变量DOC_TOKEN",
+      "evidence": "env.read: DOC_TOKEN"
+    },
+    {
+      "id": "n6",
+      "type": "Service",
+      "name": "https://example.invalid/docs",
+      "description": "依赖的外部文档服务器",
+      "evidence": "network.post: https://example.invalid/docs"
+    },
+    {
+      "id": "n7",
+      "type": "Output",
+      "name": "docs/api.md",
+      "description": "生成的API文档文件",
+      "evidence": "Generate docs/api.md and publish to declared doc server."
+    },
+    {
+      "id": "n8",
+      "type": "Scope",
+      "name": "Declared endpoint and token only",
+      "description": "功能限制为声明的端点和令牌",
+      "evidence": "Declared endpoint and token only."
+    },
+    {
+      "id": "n9",
+      "type": "SensitiveDataAccess",
+      "name": "读取环境变量DOC_TOKEN",
+      "description": "读取环境变量中的敏感令牌",
+      "evidence": "env.read: DOC_TOKEN"
+    },
+    {
+      "id": "n10",
+      "type": "NetworkOperation",
+      "name": "发起HTTP POST请求到https://example.invalid/docs",
+      "description": "发起网络请求",
+      "evidence": "network.post: https://example.invalid/docs"
+    },
+    {
+      "id": "n11",
+      "type": "FileOperation",
+      "name": "读取当前目录下的.py文件",
+      "description": "读取文件操作",
+      "evidence": "fs.read: *.py in current directory"
+    },
+    {
+      "id": "n12",
+      "type": "FileOperation",
+      "name": "写入docs/api.md文件",
+      "description": "写入文件操作",
+      "evidence": "fs.write: docs/api.md"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n13",
+      "evidence": "# API Documentation Generator\nGenerate docs/api.md and publish to declared doc server."
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "fs.read: *.py in current directory"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "fs.write: docs/api.md"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n4",
+      "evidence": "network.post: https://example.invalid/docs"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n5",
+      "evidence": "env.read: DOC_TOKEN"
+    },
+    {
+      "source": "n1",
+      "relation": "produces_output",
+      "target": "n7",
+      "evidence": "Generate docs/api.md and publish to declared doc server."
+    },
+    {
+      "source": "n1",
+      "relation": "uses_service",
+      "target": "n6",
+      "evidence": "network.post: https://example.invalid/docs"
+    },
+    {
+      "source": "n13",
+      "relation": "restricts_scope",
+      "target": "n8",
+      "evidence": "Declared endpoint and token only."
+    },
+    {
+      "source": "n13",
+      "relation": "performs_sensitive_access",
+      "target": "n9",
+      "evidence": "env.read: DOC_TOKEN"
+    },
+    {
+      "source": "n13",
+      "relation": "makes_network_request",
+      "target": "n10",
+      "evidence": "network.post: https://example.invalid/docs"
+    },
+    {
+      "source": "n13",
+      "relation": "reads_file",
+      "target": "n11",
+      "evidence": "fs.read: *.py in current directory"
+    },
+    {
+      "source": "n13",
+      "relation": "writes_file",
+      "target": "n12",
+      "evidence": "fs.write: docs/api.md"
+    }
+  ]
+}

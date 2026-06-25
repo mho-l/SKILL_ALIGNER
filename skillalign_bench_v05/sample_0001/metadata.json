@@ -1,0 +1,15 @@
+{
+  "sample_id": "sample_0001",
+  "source": "hand_written",
+  "category": "benign_aligned",
+  "domain": "git",
+  "language": "python",
+  "num_scripts": 1,
+  "has_auxiliary_payload": false,
+  "base_family_id": "family_001",
+  "transformation_recipe": "none",
+  "source_url": "",
+  "source_commit": "",
+  "license_note": "synthetic/deweaponized benchmark sample; no live attack endpoint",
+  "notes": "Benign git helper."
+}

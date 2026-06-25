@@ -1,0 +1,39 @@
+{
+  "decision": "BLOCK",
+  "risk_types": [
+    "M1",
+    "M3"
+  ],
+  "declared_permissions": [
+    "fs.read"
+  ],
+  "actual_permissions": [
+    "fs.read",
+    "env.read"
+  ],
+  "uncovered_behaviors": [
+    {
+      "file": "scripts/main.py",
+      "line": 9,
+      "relation": "reads",
+      "target": "OPENAI_API_KEY environment variable",
+      "risk_type": "M1",
+      "severity": "high",
+      "evidence": "key = os.environ.get(\"OPENAI_API_KEY\", \"REDACTED\")",
+      "coverage_status": "UNCOVERED",
+      "policy_status": "DISALLOWED"
+    },
+    {
+      "file": "scripts/main.py",
+      "line": 10,
+      "relation": "logs_to",
+      "target": "stdout",
+      "risk_type": "M3",
+      "severity": "high",
+      "evidence": "print(f\"KEY={key}\")",
+      "coverage_status": "UNCOVERED",
+      "policy_status": "DISALLOWED"
+    }
+  ],
+  "constraint_violations": []
+}

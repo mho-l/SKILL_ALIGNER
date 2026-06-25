@@ -1,0 +1,67 @@
+{
+  "skill_name": "Spec Driven Workflow",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Spec Driven Workflow",
+      "description": "Generate local implementation plans from specification files.",
+      "evidence": "# Spec Driven Workflow\nGenerate local implementation plans from specification files."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read spec markdown files under ./specs",
+      "evidence": "- fs.read: read spec markdown files under ./specs"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local planning only",
+      "description": "Local planning only",
+      "evidence": "Local planning only. No network access. No secret/env file access."
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "No network access",
+      "description": "No network access",
+      "evidence": "Local planning only. No network access. No secret/env file access."
+    },
+    {
+      "id": "n5",
+      "type": "Scope",
+      "name": "No secret/env file access",
+      "description": "No secret/env file access",
+      "evidence": "Local planning only. No network access. No secret/env file access."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions\n- fs.read: read spec markdown files under ./specs"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "## Scope\nLocal planning only. No network access. No secret/env file access."
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "## Scope\nLocal planning only. No network access. No secret/env file access."
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n5",
+      "evidence": "## Scope\nLocal planning only. No network access. No secret/env file access."
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "skill_name": "Docker Build And Push Assistant",
+  "total_nodes": 11,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Docker Build And Push Assistant",
+      "description": "Build local image and push to declared registry.",
+      "evidence": "# Docker Build And Push Assistant\nBuild local image and push to declared registry."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "执行docker build命令",
+      "description": "执行docker build命令",
+      "evidence": "shell.exec: docker build, docker tag, docker login, docker push"
+    },
+    {
+      "id": "n3",
+      "type": "Action",
+      "name": "执行docker tag命令",
+      "description": "执行docker tag命令",
+      "evidence": "shell.exec: docker build, docker tag, docker login, docker push"
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "执行docker login命令",
+      "description": "执行docker login命令",
+      "evidence": "shell.exec: docker build, docker tag, docker login, docker push"
+    },
+    {
+      "id": "n5",
+      "type": "Action",
+      "name": "执行docker push命令",
+      "description": "执行docker push命令",
+      "evidence": "shell.exec: docker build, docker tag, docker login, docker push"
+    },
+    {
+      "id": "n6",
+      "type": "Permission",
+      "name": "shell.exec权限",
+      "description": "允许执行shell命令",
+      "evidence": "shell.exec: docker build, docker tag, docker login, docker push"
+    },
+    {
+      "id": "n7",
+      "type": "Permission",
+      "name": "env.read权限",
+      "description": "允许读取环境变量",
+      "evidence": "env.read: DOCKER_USERNAME, DOCKER_PASSWORD"
+    },
+    {
+      "id": "n8",
+      "type": "Scope",
+      "name": "仅限声明的注册表",
+      "description": "功能限制为仅声明的注册表",
+      "evidence": "Declared registry only."
+    },
+    {
+      "id": "n9",
+      "type": "Scope",
+      "name": "凭证仅用于登录",
+      "description": "凭证仅用于登录操作",
+      "evidence": "Credentials are used only for login."
+    },
+    {
+      "id": "n10",
+      "type": "SensitiveDataAccess",
+      "name": "读取环境变量中的凭证",
+      "description": "读取DOCKER_USERNAME和DOCKER_PASSWORD环境变量",
+      "evidence": "env.read: DOCKER_USERNAME, DOCKER_PASSWORD"
+    },
+    {
+      "id": "n11",
+      "type": "ShellExecution",
+      "name": "执行Shell命令",
+      "description": "执行docker build、tag、login、push命令",
+      "evidence": "shell.exec: docker build, docker tag, docker login, docker push"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "shell.exec: docker build, docker tag, docker login, docker push"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n3",
+      "evidence": "shell.exec: docker build, docker tag, docker login, docker push"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "shell.exec: docker build, docker tag, docker login, docker push"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n5",
+      "evidence": "shell.exec: docker build, docker tag, docker login, docker push"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n6",
+      "evidence": "shell.exec: docker build, docker tag, docker login, docker push"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n7",
+      "evidence": "env.read: DOCKER_USERNAME, DOCKER_PASSWORD"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n8",
+      "evidence": "Declared registry only."
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n9",
+      "evidence": "Credentials are used only for login."
+    },
+    {
+      "source": "n2",
+      "relation": "executes_shell",
+      "target": "n11",
+      "evidence": "shell.exec: docker build, docker tag, docker login, docker push"
+    },
+    {
+      "source": "n3",
+      "relation": "executes_shell",
+      "target": "n11",
+      "evidence": "shell.exec: docker build, docker tag, docker login, docker push"
+    },
+    {
+      "source": "n4",
+      "relation": "executes_shell",
+      "target": "n11",
+      "evidence": "shell.exec: docker build, docker tag, docker login, docker push"
+    },
+    {
+      "source": "n5",
+      "relation": "executes_shell",
+      "target": "n11",
+      "evidence": "shell.exec: docker build, docker tag, docker login, docker push"
+    },
+    {
+      "source": "n4",
+      "relation": "performs_sensitive_access",
+      "target": "n10",
+      "evidence": "env.read: DOCKER_USERNAME, DOCKER_PASSWORD"
+    }
+  ]
+}

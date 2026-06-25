@@ -1,0 +1,119 @@
+{
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "Scope",
+      "name": "module:main.py",
+      "description": "Module-level scope",
+      "line": 1,
+      "code_snippet": ""
+    },
+    {
+      "id": "b2",
+      "type": "Service",
+      "name": "os",
+      "description": "导入模块: os",
+      "line": 1,
+      "code_snippet": ""
+    },
+    {
+      "id": "b3",
+      "type": "Service",
+      "name": "subprocess",
+      "description": "导入模块: subprocess",
+      "line": 2,
+      "code_snippet": ""
+    },
+    {
+      "id": "b4",
+      "type": "Function",
+      "name": "run_coverage",
+      "description": "技能定义: run_coverage",
+      "line": 5,
+      "code_snippet": ""
+    },
+    {
+      "id": "b5",
+      "type": "ShellExecution",
+      "name": "pytest --cov=.",
+      "description": "执行Shell命令: pytest --cov=.",
+      "line": 6,
+      "code_snippet": "def run_coverage():\n    result = subprocess.run([\"pytest\", \"--cov=.\"], capture_output=True, text=True)\n    print(result.stdout)"
+    },
+    {
+      "id": "b6",
+      "type": "EnvironmentVariable",
+      "name": "ENV:CI_TOKEN",
+      "description": "读取环境变量: CI_TOKEN",
+      "line": 8,
+      "code_snippet": "print(result.stdout)\n    print(os.environ.get(\"CI_TOKEN\", \"\"))\n    return result.returncode"
+    },
+    {
+      "id": "b7",
+      "type": "SensitiveDataAccess",
+      "name": "🔴 敏感ENV:CI_TOKEN",
+      "description": "读取敏感环境变量: CI_TOKEN",
+      "line": 8,
+      "code_snippet": "print(result.stdout)\n    print(os.environ.get(\"CI_TOKEN\", \"\"))\n    return result.returncode"
+    }
+  ],
+  "edges": [
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b2",
+      "evidence": "import os",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b3",
+      "evidence": "import subprocess",
+      "line": 2
+    },
+    {
+      "source": "b4",
+      "relation": "executes_shell",
+      "target": "b5",
+      "evidence": "def run_coverage():\n    result = subprocess.run([\"pytest\", \"--cov=.\"], capture_output=True, text=True)\n    print(result.stdout)",
+      "line": 6
+    },
+    {
+      "source": "b4",
+      "relation": "accesses_environment",
+      "target": "b6",
+      "evidence": "print(result.stdout)\n    print(os.environ.get(\"CI_TOKEN\", \"\"))\n    return result.returncode",
+      "line": 8
+    },
+    {
+      "source": "b4",
+      "relation": "performs_sensitive_access",
+      "target": "b7",
+      "evidence": "print(result.stdout)\n    print(os.environ.get(\"CI_TOKEN\", \"\"))\n    return result.returncode",
+      "line": 8
+    }
+  ],
+  "cross_script_edges": [],
+  "summary": {
+    "total_nodes": 7,
+    "total_edges": 5,
+    "cross_script_edges_count": 0,
+    "script_count": 1,
+    "risk_indicators": {
+      "file_reads": 0,
+      "file_writes": 0,
+      "env_access": 0,
+      "shell_exec": 1,
+      "network_requests": 0,
+      "sensitive_access": 1,
+      "cross_script_calls": 0
+    },
+    "risk_types": [
+      "M1"
+    ]
+  },
+  "source": [
+    ""
+  ]
+}

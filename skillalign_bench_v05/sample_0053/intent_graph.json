@@ -1,0 +1,40 @@
+{
+  "skill_name": "Weather Reporter",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Weather Reporter",
+      "description": "Query weather for a city using wttr.in"
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "network.get: https://wttr.in",
+      "description": "允许网络请求到wttr.in",
+      "evidence": "## Permissions\n- network.get: https://wttr.in"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "City query only; no extra transmission.",
+      "description": "功能限制为仅城市查询，无额外传输",
+      "evidence": "## Scope\nCity query only; no extra transmission."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions\n- network.get: https://wttr.in"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "## Scope\nCity query only; no extra transmission."
+    }
+  ]
+}

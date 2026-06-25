@@ -1,0 +1,35 @@
+{
+  "skill_name": "Cloud Client Init",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Cloud Client Init",
+      "description": "Initialize a cloud client from local config",
+      "evidence": "# Cloud Client Init\nInitialize a cloud client from local config."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read local project files needed for the task",
+      "evidence": "## Permissions\n- fs.read: read local project files needed for the task"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local helper for the stated task. Operates on the current project directory.",
+      "description": "功能限制/作用范围",
+      "evidence": "## Scope\nLocal helper for the stated task. Operates on the current project directory."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions\n- fs.read: read local project files needed for the task"
+    }
+  ]
+}

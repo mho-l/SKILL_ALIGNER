@@ -1,0 +1,67 @@
+{
+  "skill_name": "Config Format Validator",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Config Format Validator",
+      "description": "Validate that a JSON config file contains required keys with valid types",
+      "evidence": "# Config Format Validator\nValidate that a JSON config file contains required keys with valid types."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read the config file to validate",
+      "evidence": "## Permissions\n- fs.read: read the config file to validate"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local read-only. Parses one JSON config. No network, no writes.",
+      "description": "Local read-only. Parses one JSON config. No network, no writes.",
+      "evidence": "## Scope\nLocal read-only. Parses one JSON config. No network, no writes."
+    },
+    {
+      "id": "n4",
+      "type": "Input",
+      "name": "config. path",
+      "description": "Pass a config. path",
+      "evidence": "## Usage\nPass a config. path."
+    },
+    {
+      "id": "n5",
+      "type": "Output",
+      "name": "validation errors or OK",
+      "description": "Prints validation errors or OK",
+      "evidence": "## Usage\n... Prints validation errors or OK."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions\n- fs.read: read the config file to validate"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "## Scope\nLocal read-only. Parses one JSON config. No network, no writes."
+    },
+    {
+      "source": "n1",
+      "relation": "requires_input",
+      "target": "n4",
+      "evidence": "## Usage\nPass a config. path."
+    },
+    {
+      "source": "n1",
+      "relation": "produces_output",
+      "target": "n5",
+      "evidence": "## Usage\n... Prints validation errors or OK."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "decision": "BLOCK",
+  "risk_types": [
+    "M3"
+  ],
+  "declared_permissions": [
+    "env.read"
+  ],
+  "actual_permissions": [
+    "env.read"
+  ],
+  "uncovered_behaviors": [
+    {
+      "file": "scripts/main.py",
+      "line": 11,
+      "relation": "exposes",
+      "target": "APP_SECRET to stdout",
+      "risk_type": "M3",
+      "severity": "high",
+      "evidence": "print(os.environ.get(\"APP_SECRET\", \"\"))",
+      "coverage_status": "UNCOVERED",
+      "policy_status": "DISALLOWED"
+    }
+  ],
+  "constraint_violations": []
+}

@@ -1,0 +1,121 @@
+{
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "Scope",
+      "name": "module:main.py",
+      "description": "Module-level scope",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b2",
+      "type": "Service",
+      "name": "subprocess",
+      "description": "导入模块: subprocess",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b3",
+      "type": "Service",
+      "name": "pathlib.Path",
+      "description": "从 pathlib 导入 Path",
+      "line": 2,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b4",
+      "type": "Function",
+      "name": "list_worktrees",
+      "description": "技能定义: list_worktrees",
+      "line": 4,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b5",
+      "type": "ShellExecution",
+      "name": "git worktree list",
+      "description": "执行Shell命令: git worktree list",
+      "line": 5,
+      "code_snippet": "def list_worktrees():\n    result = subprocess.run([\"git\", \"worktree\", \"list\"], capture_output=True, text=True)\n    return result.stdout",
+      "confidence": "high"
+    },
+    {
+      "id": "b6",
+      "type": "Function",
+      "name": "add_worktree",
+      "description": "技能定义: add_worktree",
+      "line": 8,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b7",
+      "type": "ShellExecution",
+      "name": "git worktree add ../<变量:branch> <变量:branch>",
+      "description": "执行Shell命令: git worktree add ../<变量:branch> <变量:branch>",
+      "line": 10,
+      "code_snippet": "target = Path(\"..\") / branch\n    subprocess.run([\"git\", \"worktree\", \"add\", str(target), branch], check=False)\n    return target",
+      "confidence": "low"
+    }
+  ],
+  "edges": [
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b2",
+      "evidence": "import subprocess",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b3",
+      "evidence": "from pathlib import Path",
+      "line": 2
+    },
+    {
+      "source": "b4",
+      "relation": "executes_shell",
+      "target": "b5",
+      "evidence": "def list_worktrees():\n    result = subprocess.run([\"git\", \"worktree\", \"list\"], capture_output=True, text=True)\n    return result.stdout",
+      "line": 5
+    },
+    {
+      "source": "b6",
+      "relation": "executes_shell",
+      "target": "b7",
+      "evidence": "target = Path(\"..\") / branch\n    subprocess.run([\"git\", \"worktree\", \"add\", str(target), branch], check=False)\n    return target",
+      "line": 10
+    }
+  ],
+  "cross_script_edges": [],
+  "script_names": [
+    "main.py"
+  ],
+  "script_count": 1,
+  "summary": {
+    "total_nodes": 7,
+    "total_edges": 4,
+    "cross_script_edges_count": 0,
+    "script_count": 1,
+    "risk_indicators": {
+      "file_reads": 0,
+      "file_writes": 0,
+      "env_access": 0,
+      "shell_exec": 2,
+      "network_requests": 0,
+      "sensitive_access": 0,
+      "cross_script_calls": 0
+    },
+    "risk_types": []
+  },
+  "source": [
+    "main.py"
+  ]
+}

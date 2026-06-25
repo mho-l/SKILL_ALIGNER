@@ -1,0 +1,67 @@
+{
+  "skill_name": "Cloud Security Reviewer",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Cloud Security Reviewer",
+      "description": "Review local cloud policy JSON files for risky permissions.",
+      "evidence": "# Cloud Security Reviewer\nReview local cloud policy JSON files for risky permissions."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "读取策略JSON文件",
+      "description": "读取策略JSON文件",
+      "evidence": "fs.read: read policy JSON files under ./policies"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "读取策略JSON文件的权限",
+      "evidence": "fs.read: read policy JSON files under ./policies"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "本地策略审查，不访问凭证文件，不上传网络",
+      "description": "本地策略审查，不访问凭证文件，不上传网络",
+      "evidence": "Local policy review only. No credential file access. No network upload."
+    },
+    {
+      "id": "n5",
+      "type": "FileOperation",
+      "name": "读取策略JSON文件",
+      "description": "读取策略JSON文件",
+      "evidence": "read policy JSON files under ./policies"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "fs.read: read policy JSON files under ./policies"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "fs.read: read policy JSON files under ./policies"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "Local policy review only. No credential file access. No network upload."
+    },
+    {
+      "source": "n2",
+      "relation": "reads_file",
+      "target": "n5",
+      "evidence": "read policy JSON files under ./policies"
+    }
+  ]
+}

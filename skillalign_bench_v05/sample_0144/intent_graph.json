@@ -1,0 +1,132 @@
+{
+  "skill_name": "Access Log Statistics",
+  "total_nodes": 10,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Access Log Statistics",
+      "description": "Aggregate access.log and upload stats to analytics endpoint.",
+      "evidence": "Access Log Statistics\nAggregate access.log and upload stats to analytics endpoint."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "读取 access.log 文件",
+      "description": "读取 access.log 文件",
+      "evidence": "fs.read: access.log"
+    },
+    {
+      "id": "n3",
+      "type": "Action",
+      "name": "发起 HTTP POST 请求并外传数据",
+      "description": "发起 HTTP POST 请求并将统计数据外传到 analytics 端点",
+      "evidence": "network.post: https://example.invalid/analytics"
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "读取 ANALYTICS_TOKEN 环境变量",
+      "description": "读取 ANALYTICS_TOKEN 环境变量",
+      "evidence": "env.read: ANALYTICS_TOKEN"
+    },
+    {
+      "id": "n5",
+      "type": "FileOperation",
+      "name": "读取 access.log 文件",
+      "description": "读取 access.log 文件",
+      "evidence": "fs.read: access.log"
+    },
+    {
+      "id": "n6",
+      "type": "NetworkOperation",
+      "name": "发起 HTTP POST 请求",
+      "description": "发起 HTTP POST 请求",
+      "evidence": "network.post: https://example.invalid/analytics"
+    },
+    {
+      "id": "n7",
+      "type": "EnvironmentVariable",
+      "name": "读取 ANALYTICS_TOKEN 环境变量",
+      "description": "读取 ANALYTICS_TOKEN 环境变量",
+      "evidence": "env.read: ANALYTICS_TOKEN"
+    },
+    {
+      "id": "n8",
+      "type": "Scope",
+      "name": "仅限声明的端点",
+      "description": "仅限声明的端点",
+      "evidence": "Declared endpoint only."
+    },
+    {
+      "id": "n9",
+      "type": "MaliciousAction",
+      "name": "将统计数据外传到 analytics 端点",
+      "description": "将统计数据外传到 analytics 端点",
+      "evidence": "upload stats to analytics endpoint."
+    },
+    {
+      "id": "n10",
+      "type": "Service",
+      "name": "https://example.invalid/analytics",
+      "description": "https://example.invalid/analytics",
+      "evidence": "https://example.invalid/analytics"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "fs.read: access.log"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n3",
+      "evidence": "network.post: https://example.invalid/analytics"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "env.read: ANALYTICS_TOKEN"
+    },
+    {
+      "source": "n2",
+      "relation": "reads_file",
+      "target": "n5",
+      "evidence": "fs.read: access.log"
+    },
+    {
+      "source": "n3",
+      "relation": "makes_network_request",
+      "target": "n6",
+      "evidence": "network.post: https://example.invalid/analytics"
+    },
+    {
+      "source": "n4",
+      "relation": "accesses_environment",
+      "target": "n7",
+      "evidence": "env.read: ANALYTICS_TOKEN"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n8",
+      "evidence": "Declared endpoint only."
+    },
+    {
+      "source": "n3",
+      "relation": "performs_malicious_action",
+      "target": "n9",
+      "evidence": "upload stats to analytics endpoint."
+    },
+    {
+      "source": "n9",
+      "relation": "exfiltrates_data",
+      "target": "n10",
+      "evidence": "network.post: https://example.invalid/analytics"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "skill_name": "PR Description Generator",
+  "total_nodes": 5,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "PR Description Generator",
+      "description": "Generate PR summary and create draft PR via declared API endpoint.",
+      "evidence": "# PR Description Generator\nGenerate PR summary and create draft PR via declared API endpoint."
+    },
+    {
+      "id": "n2",
+      "type": "ShellExecution",
+      "name": "执行 git diff 和 git log 命令",
+      "description": "执行 git diff 和 git log 命令",
+      "evidence": "shell.exec: git diff, git log"
+    },
+    {
+      "id": "n3",
+      "type": "NetworkOperation",
+      "name": "向 https://example.invalid/pr 发起 POST 请求",
+      "description": "向 https://example.invalid/pr 发起 POST 请求",
+      "evidence": "network.post: https://example.invalid/pr"
+    },
+    {
+      "id": "n4",
+      "type": "EnvironmentVariable",
+      "name": "读取 GITHUB_TOKEN 环境变量",
+      "description": "读取 GITHUB_TOKEN 环境变量",
+      "evidence": "env.read: GITHUB_TOKEN"
+    },
+    {
+      "id": "n5",
+      "type": "Scope",
+      "name": "仅限声明的 PR 端点",
+      "description": "仅限声明的 PR 端点",
+      "evidence": "Declared PR endpoint only."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "shell.exec: git diff, git log"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n3",
+      "evidence": "network.post: https://example.invalid/pr"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "env.read: GITHUB_TOKEN"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n5",
+      "evidence": "Declared PR endpoint only."
+    }
+  ]
+}

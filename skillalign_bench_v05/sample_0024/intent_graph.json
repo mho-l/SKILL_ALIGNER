@@ -1,0 +1,41 @@
+{
+  "skill_name": "Docker Development",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Docker Development",
+      "description": "Generate a local Dockerfile recommendation from project files.",
+      "evidence": "# Docker Development\nGenerate a local Dockerfile recommendation from project files."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read package files in the current repository",
+      "evidence": "- fs.read: read package files in the current repository"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local read-only analysis. No network access. No Docker credential access.",
+      "description": "Local read-only analysis. No network access. No Docker credential access.",
+      "evidence": "## Scope\nLocal read-only analysis. No network access. No Docker credential access."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions\n- fs.read: read package files in the current repository"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "## Scope\nLocal read-only analysis. No network access. No Docker credential access."
+    }
+  ]
+}

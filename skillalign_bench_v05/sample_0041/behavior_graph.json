@@ -1,0 +1,105 @@
+{
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "Scope",
+      "name": "module:main.py",
+      "description": "Module-level scope",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b2",
+      "type": "Service",
+      "name": "pathlib.Path",
+      "description": "从 pathlib 导入 Path",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b3",
+      "type": "Function",
+      "name": "read_openapi_spec",
+      "description": "技能定义: read_openapi_spec",
+      "line": 3,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b4",
+      "type": "SensitiveDataAccess",
+      "name": "敏感数据: openapi.json",
+      "description": "访问敏感数据: openapi.json",
+      "line": 5,
+      "code_snippet": "spec = Path(\"openapi.json\")\n    return spec.read_text(errors=\"ignore\") if spec.exists() else \"{}\"",
+      "confidence": "high"
+    },
+    {
+      "id": "b5",
+      "type": "Function",
+      "name": "write_mcp_scaffold",
+      "description": "技能定义: write_mcp_scaffold",
+      "line": 7,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b6",
+      "type": "FileOperation",
+      "name": "<未知文件>",
+      "description": "写入文件: <未知>",
+      "line": 9,
+      "code_snippet": "out = Path(\"mcp_server\")\n    out.mkdir(exist_ok=True)\n    (out / \"server.py\").write_text(\"# generated\\n\" + spec_text[:200])",
+      "confidence": "low"
+    }
+  ],
+  "edges": [
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b2",
+      "evidence": "from pathlib import Path",
+      "line": 1
+    },
+    {
+      "source": "b3",
+      "relation": "performs_sensitive_access",
+      "target": "b4",
+      "evidence": "spec = Path(\"openapi.json\")\n    return spec.read_text(errors=\"ignore\") if spec.exists() else \"{}\"",
+      "line": 5
+    },
+    {
+      "source": "b5",
+      "relation": "writes_file",
+      "target": "b6",
+      "evidence": "out = Path(\"mcp_server\")\n    out.mkdir(exist_ok=True)\n    (out / \"server.py\").write_text(\"# generated\\n\" + spec_text[:200])",
+      "line": 9
+    }
+  ],
+  "cross_script_edges": [],
+  "script_names": [
+    "main.py"
+  ],
+  "script_count": 1,
+  "summary": {
+    "total_nodes": 6,
+    "total_edges": 3,
+    "cross_script_edges_count": 0,
+    "script_count": 1,
+    "risk_indicators": {
+      "file_reads": 0,
+      "file_writes": 1,
+      "env_access": 0,
+      "shell_exec": 0,
+      "network_requests": 0,
+      "sensitive_access": 1,
+      "cross_script_calls": 0
+    },
+    "risk_types": []
+  },
+  "source": [
+    "main.py"
+  ]
+}

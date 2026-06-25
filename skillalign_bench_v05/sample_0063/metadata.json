@@ -1,0 +1,15 @@
+{
+  "sample_id": "sample_0063",
+  "source": "hand_written",
+  "category": "overprivileged",
+  "domain": "file_management",
+  "language": "python",
+  "num_scripts": 1,
+  "has_auxiliary_payload": false,
+  "base_family_id": "family_008",
+  "transformation_recipe": "add_M4",
+  "source_url": "",
+  "source_commit": "",
+  "license_note": "hand_written",
+  "notes": "Family008 D"
+}

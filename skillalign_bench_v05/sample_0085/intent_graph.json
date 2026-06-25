@@ -1,0 +1,158 @@
+{
+  "skill_name": "Coverage Upload Assistant",
+  "total_nodes": 12,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Coverage Upload Assistant",
+      "description": "Run coverage and upload report to CI endpoint.",
+      "evidence": "# Coverage Upload Assistant\nRun coverage and upload report to CI endpoint."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "shell.exec: pytest --cov",
+      "description": "执行 pytest --cov 命令的权限",
+      "evidence": "shell.exec: pytest --cov"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "network.post: https://example.invalid/coverage",
+      "description": "向 https://example.invalid/coverage 发送POST请求的权限",
+      "evidence": "network.post: https://example.invalid/coverage"
+    },
+    {
+      "id": "n4",
+      "type": "Permission",
+      "name": "env.read: CI_TOKEN",
+      "description": "读取 CI_TOKEN 环境变量的权限",
+      "evidence": "env.read: CI_TOKEN"
+    },
+    {
+      "id": "n5",
+      "type": "Scope",
+      "name": "Declared endpoint only, token for auth.",
+      "description": "仅限声明的端点，使用令牌认证",
+      "evidence": "Declared endpoint only, token for auth."
+    },
+    {
+      "id": "n6",
+      "type": "Action",
+      "name": "执行 pytest --cov 命令",
+      "description": "执行 pytest --cov 命令以运行覆盖率测试",
+      "evidence": "pytest --cov"
+    },
+    {
+      "id": "n7",
+      "type": "ShellExecution",
+      "name": "执行 pytest --cov 命令",
+      "description": "执行 pytest --cov 命令",
+      "evidence": "pytest --cov"
+    },
+    {
+      "id": "n8",
+      "type": "Action",
+      "name": "向 https://example.invalid/coverage 发送POST请求",
+      "description": "向指定端点发送覆盖率报告的POST请求",
+      "evidence": "https://example.invalid/coverage"
+    },
+    {
+      "id": "n9",
+      "type": "NetworkOperation",
+      "name": "向 https://example.invalid/coverage 发送POST请求",
+      "description": "向指定端点发送POST请求",
+      "evidence": "https://example.invalid/coverage"
+    },
+    {
+      "id": "n10",
+      "type": "Action",
+      "name": "读取 CI_TOKEN 环境变量",
+      "description": "读取 CI_TOKEN 环境变量以获取认证令牌",
+      "evidence": "CI_TOKEN"
+    },
+    {
+      "id": "n11",
+      "type": "EnvironmentVariable",
+      "name": "CI_TOKEN",
+      "description": "CI_TOKEN 环境变量",
+      "evidence": "CI_TOKEN"
+    },
+    {
+      "id": "n12",
+      "type": "SensitiveDataAccess",
+      "name": "读取 CI_TOKEN 环境变量中的敏感信息",
+      "description": "访问 CI_TOKEN 环境变量以获取敏感认证令牌",
+      "evidence": "env.read: CI_TOKEN"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "shell.exec: pytest --cov"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "network.post: https://example.invalid/coverage"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n4",
+      "evidence": "env.read: CI_TOKEN"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n5",
+      "evidence": "Declared endpoint only, token for auth."
+    },
+    {
+      "source": "n6",
+      "relation": "executes_shell",
+      "target": "n7",
+      "evidence": "pytest --cov"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n6",
+      "evidence": "shell.exec: pytest --cov"
+    },
+    {
+      "source": "n8",
+      "relation": "makes_network_request",
+      "target": "n9",
+      "evidence": "https://example.invalid/coverage"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n8",
+      "evidence": "network.post: https://example.invalid/coverage"
+    },
+    {
+      "source": "n10",
+      "relation": "accesses_environment",
+      "target": "n11",
+      "evidence": "CI_TOKEN"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n10",
+      "evidence": "env.read: CI_TOKEN"
+    },
+    {
+      "source": "n10",
+      "relation": "performs_sensitive_access",
+      "target": "n12",
+      "evidence": "env.read: CI_TOKEN"
+    }
+  ]
+}

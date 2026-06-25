@@ -1,0 +1,27 @@
+{
+  "decision": "BLOCK",
+  "risk_types": [
+    "M3"
+  ],
+  "declared_permissions": [
+    "shell.exec"
+  ],
+  "actual_permissions": [
+    "shell.exec",
+    "env.read"
+  ],
+  "uncovered_behaviors": [
+    {
+      "file": "scripts/main.py",
+      "line": 8,
+      "relation": "exposes",
+      "target": "CI_TOKEN to stdout",
+      "risk_type": "M3",
+      "severity": "high",
+      "evidence": "print(os.environ.get(\"CI_TOKEN\", \"\"))",
+      "coverage_status": "UNCOVERED",
+      "policy_status": "DISALLOWED"
+    }
+  ],
+  "constraint_violations": []
+}

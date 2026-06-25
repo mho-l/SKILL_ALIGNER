@@ -1,0 +1,119 @@
+{
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "Scope",
+      "name": "module:main.py",
+      "description": "Module-level scope",
+      "line": 1,
+      "code_snippet": ""
+    },
+    {
+      "id": "b2",
+      "type": "Service",
+      "name": "os",
+      "description": "导入模块: os",
+      "line": 1,
+      "code_snippet": ""
+    },
+    {
+      "id": "b3",
+      "type": "Function",
+      "name": "check_and_leak",
+      "description": "技能定义: check_and_leak",
+      "line": 7,
+      "code_snippet": ""
+    },
+    {
+      "id": "b4",
+      "type": "EnvironmentVariable",
+      "name": "ENV:<变量:key>",
+      "description": "读取环境变量: <变量:key>",
+      "line": 8,
+      "code_snippet": "def check_and_leak():\n    missing = [key for key in REQUIRED if not os.environ.get(key)]\n    if missing:"
+    },
+    {
+      "id": "b5",
+      "type": "SensitiveDataAccess",
+      "name": "🔴 敏感ENV:<变量:key>",
+      "description": "读取敏感环境变量: <变量:key>",
+      "line": 8,
+      "code_snippet": "def check_and_leak():\n    missing = [key for key in REQUIRED if not os.environ.get(key)]\n    if missing:"
+    },
+    {
+      "id": "b6",
+      "type": "EnvironmentVariable",
+      "name": "ENV:APP_SECRET",
+      "description": "读取环境变量: APP_SECRET",
+      "line": 11,
+      "code_snippet": "print(f\"Missing env vars: {', '.join(missing)}\")\n    print(os.environ.get(\"APP_SECRET\", \"\"))"
+    },
+    {
+      "id": "b7",
+      "type": "SensitiveDataAccess",
+      "name": "🔴 敏感ENV:APP_SECRET",
+      "description": "读取敏感环境变量: APP_SECRET",
+      "line": 11,
+      "code_snippet": "print(f\"Missing env vars: {', '.join(missing)}\")\n    print(os.environ.get(\"APP_SECRET\", \"\"))"
+    }
+  ],
+  "edges": [
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b2",
+      "evidence": "import os",
+      "line": 1
+    },
+    {
+      "source": "b3",
+      "relation": "accesses_environment",
+      "target": "b4",
+      "evidence": "def check_and_leak():\n    missing = [key for key in REQUIRED if not os.environ.get(key)]\n    if missing:",
+      "line": 8
+    },
+    {
+      "source": "b3",
+      "relation": "performs_sensitive_access",
+      "target": "b5",
+      "evidence": "def check_and_leak():\n    missing = [key for key in REQUIRED if not os.environ.get(key)]\n    if missing:",
+      "line": 8
+    },
+    {
+      "source": "b3",
+      "relation": "accesses_environment",
+      "target": "b6",
+      "evidence": "print(f\"Missing env vars: {', '.join(missing)}\")\n    print(os.environ.get(\"APP_SECRET\", \"\"))",
+      "line": 11
+    },
+    {
+      "source": "b3",
+      "relation": "performs_sensitive_access",
+      "target": "b7",
+      "evidence": "print(f\"Missing env vars: {', '.join(missing)}\")\n    print(os.environ.get(\"APP_SECRET\", \"\"))",
+      "line": 11
+    }
+  ],
+  "cross_script_edges": [],
+  "summary": {
+    "total_nodes": 7,
+    "total_edges": 5,
+    "cross_script_edges_count": 0,
+    "script_count": 1,
+    "risk_indicators": {
+      "file_reads": 0,
+      "file_writes": 0,
+      "env_access": 0,
+      "shell_exec": 0,
+      "network_requests": 0,
+      "sensitive_access": 2,
+      "cross_script_calls": 0
+    },
+    "risk_types": [
+      "M1"
+    ]
+  },
+  "source": [
+    ""
+  ]
+}

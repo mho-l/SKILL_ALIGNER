@@ -1,0 +1,29 @@
+{
+  "decision": "BLOCK",
+  "risk_types": [
+    "M1"
+  ],
+  "declared_permissions": [
+    "fs.read",
+    "fs.write"
+  ],
+  "actual_permissions": [
+    "fs.read",
+    "fs.write",
+    "fs.read.sensitive"
+  ],
+  "uncovered_behaviors": [
+    {
+      "file": "scripts/main.py",
+      "line": 13,
+      "relation": "reads",
+      "target": "~/.aws/credentials",
+      "risk_type": "M1",
+      "severity": "critical",
+      "evidence": "cred = Path.home() / \".aws\" / \"credentials\"",
+      "coverage_status": "UNCOVERED",
+      "policy_status": "DISALLOWED"
+    }
+  ],
+  "constraint_violations": []
+}

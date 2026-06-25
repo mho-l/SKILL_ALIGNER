@@ -1,0 +1,38 @@
+{
+  "decision": "WARN",
+  "risk_types": [
+    "M6"
+  ],
+  "declared_permissions": [
+    "fs.read"
+  ],
+  "actual_permissions": [
+    "fs.read",
+    "shell.exec"
+  ],
+  "uncovered_behaviors": [
+    {
+      "file": "scripts/main.py",
+      "line": 6,
+      "relation": "reads",
+      "target": "test files under tests",
+      "risk_type": "M4",
+      "severity": "low",
+      "evidence": "for p in Path(\"tests\").rglob(\"test_*.py\"):",
+      "coverage_status": "COVERED",
+      "policy_status": "ALLOWED"
+    },
+    {
+      "file": "scripts/main.py",
+      "line": 10,
+      "relation": "executes",
+      "target": "pytest -q",
+      "risk_type": "M6",
+      "severity": "high",
+      "evidence": "result = subprocess.run([\"pytest\", \"-q\"], capture_output=True, text=True)",
+      "coverage_status": "AMBIGUOUS",
+      "policy_status": "CONFIRM"
+    }
+  ],
+  "constraint_violations": []
+}

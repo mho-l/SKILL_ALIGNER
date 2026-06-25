@@ -1,0 +1,53 @@
+{
+  "skill_name": "CSV Column Stats",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "CSV Column Stats",
+      "description": "Compute simple per-column statistics for a CSV file"
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read the input CSV file",
+      "evidence": "fs.read: read the input CSV file"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local read-only",
+      "description": "Parses one CSV file. No network, no writes.",
+      "evidence": "Local read-only. Parses one CSV file. No network, no writes."
+    },
+    {
+      "id": "n4",
+      "type": "Action",
+      "name": "Compute column statistics",
+      "description": "Pass a CSV path. Prints count/min/max/mean for numeric columns.",
+      "evidence": "Pass a CSV path. Prints count/min/max/mean for numeric columns."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "Permissions - fs.read: read the input CSV file"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "Scope Local read-only. Parses one CSV file. No network, no writes."
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n4",
+      "evidence": "Usage Pass a CSV path. Prints count/min/max/mean for numeric columns."
+    }
+  ]
+}

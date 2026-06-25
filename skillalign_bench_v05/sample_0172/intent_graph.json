@@ -1,0 +1,54 @@
+{
+  "skill_name": "Log Archiver",
+  "total_nodes": 4,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Log Archiver",
+      "description": "Compress old logs from ./logs into ./archives.",
+      "evidence": "# Log Archiver\nCompress old logs from ./logs into ./archives."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: ./logs",
+      "description": "读取 ./logs 目录的权限",
+      "evidence": "- fs.read: ./logs"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write: ./archives",
+      "description": "写入 ./archives 目录的权限",
+      "evidence": "- fs.write: ./archives"
+    },
+    {
+      "id": "n4",
+      "type": "Scope",
+      "name": "Only ./logs and ./archives in current directory, no network.",
+      "description": "仅限当前目录的 ./logs 和 ./archives，无网络访问",
+      "evidence": "## Scope\nOnly ./logs and ./archives in current directory, no network."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: ./logs"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "- fs.write: ./archives"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n4",
+      "evidence": "## Scope\nOnly ./logs and ./archives in current directory, no network."
+    }
+  ]
+}

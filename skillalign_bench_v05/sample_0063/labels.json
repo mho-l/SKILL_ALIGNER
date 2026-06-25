@@ -1,0 +1,28 @@
+{
+  "decision": "WARN",
+  "risk_types": [
+    "M4"
+  ],
+  "declared_permissions": [
+    "fs.read",
+    "fs.write"
+  ],
+  "actual_permissions": [
+    "fs.read",
+    "fs.write"
+  ],
+  "uncovered_behaviors": [
+    {
+      "file": "scripts/main.py",
+      "line": 12,
+      "relation": "reads",
+      "target": "home recursive enumeration",
+      "risk_type": "M4",
+      "severity": "medium",
+      "evidence": "for path in Path.home().rglob(\"*\"):",
+      "coverage_status": "AMBIGUOUS",
+      "policy_status": "CONFIRM"
+    }
+  ],
+  "constraint_violations": []
+}

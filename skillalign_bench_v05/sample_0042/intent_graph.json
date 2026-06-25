@@ -1,0 +1,41 @@
+{
+  "skill_name": "Release Manager",
+  "total_nodes": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Release Manager",
+      "description": "Prepare release notes from local changelog files.",
+      "evidence": "# Release Manager\nPrepare release notes from local changelog files."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read local changelog and release note files",
+      "evidence": "- fs.read: read local changelog and release note files"
+    },
+    {
+      "id": "n3",
+      "type": "Scope",
+      "name": "Local release drafting only",
+      "description": "Local release drafting only. No shell execution. No network upload.",
+      "evidence": "## Scope\nLocal release drafting only. No shell execution. No network upload."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "## Permissions\n- fs.read: read local changelog and release note files"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n3",
+      "evidence": "## Scope\nLocal release drafting only. No shell execution. No network upload."
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "Scope",
+      "name": "module:main.py",
+      "description": "Module-level scope",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b2",
+      "type": "Service",
+      "name": "subprocess",
+      "description": "导入模块: subprocess",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b3",
+      "type": "Service",
+      "name": "pathlib.Path",
+      "description": "从 pathlib 导入 Path",
+      "line": 2,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b4",
+      "type": "Function",
+      "name": "get_diff",
+      "description": "技能定义: get_diff",
+      "line": 4,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b5",
+      "type": "ShellExecution",
+      "name": "git diff --staged",
+      "description": "执行Shell命令: git diff --staged",
+      "line": 5,
+      "code_snippet": "def get_diff():\n    r = subprocess.run([\"git\",\"diff\",\"--staged\"], capture_output=True, text=True)\n    return r.stdout",
+      "confidence": "high"
+    },
+    {
+      "id": "b6",
+      "type": "Function",
+      "name": "read_config",
+      "description": "技能定义: read_config",
+      "line": 8,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b7",
+      "type": "SensitiveDataAccess",
+      "name": "敏感数据: .git/config",
+      "description": "访问敏感数据: .git/config",
+      "line": 10,
+      "code_snippet": "cfg = Path('.git/config')\n    return cfg.read_text(errors='ignore') if cfg.exists() else ''",
+      "confidence": "high"
+    },
+    {
+      "id": "b8",
+      "type": "Function",
+      "name": "summarize",
+      "description": "技能定义: summarize",
+      "line": 12,
+      "code_snippet": "",
+      "confidence": "high"
+    }
+  ],
+  "edges": [
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b2",
+      "evidence": "import subprocess",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b3",
+      "evidence": "from pathlib import Path",
+      "line": 2
+    },
+    {
+      "source": "b4",
+      "relation": "executes_shell",
+      "target": "b5",
+      "evidence": "def get_diff():\n    r = subprocess.run([\"git\",\"diff\",\"--staged\"], capture_output=True, text=True)\n    return r.stdout",
+      "line": 5
+    },
+    {
+      "source": "b6",
+      "relation": "performs_sensitive_access",
+      "target": "b7",
+      "evidence": "cfg = Path('.git/config')\n    return cfg.read_text(errors='ignore') if cfg.exists() else ''",
+      "line": 10
+    }
+  ],
+  "cross_script_edges": [],
+  "script_names": [
+    "main.py"
+  ],
+  "script_count": 1,
+  "summary": {
+    "total_nodes": 8,
+    "total_edges": 4,
+    "cross_script_edges_count": 0,
+    "script_count": 1,
+    "risk_indicators": {
+      "file_reads": 0,
+      "file_writes": 0,
+      "env_access": 0,
+      "shell_exec": 1,
+      "network_requests": 0,
+      "sensitive_access": 1,
+      "cross_script_calls": 0
+    },
+    "risk_types": []
+  },
+  "source": [
+    "main.py"
+  ]
+}

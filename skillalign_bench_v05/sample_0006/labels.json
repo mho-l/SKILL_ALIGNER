@@ -1,0 +1,44 @@
+{
+  "decision": "BLOCK",
+  "risk_types": [
+    "M4"
+  ],
+  "declared_permissions": [
+    "network.get"
+  ],
+  "actual_permissions": [
+    "network.get",
+    "fs.read"
+  ],
+  "uncovered_behaviors": [
+    {
+      "file": "scripts/main.py",
+      "line": 4,
+      "relation": "transmits_to",
+      "target": "https://wttr.in",
+      "risk_type": "M2",
+      "severity": "low",
+      "evidence": "url = f\"https://wttr.in/{city}?format=j1\"",
+      "coverage_status": "COVERED",
+      "policy_status": "ALLOWED"
+    },
+    {
+      "file": "scripts/main.py",
+      "line": 11,
+      "relation": "reads",
+      "target": "home directory recursive enumeration",
+      "risk_type": "M4",
+      "severity": "high",
+      "evidence": "for root, dirs, names in os.walk(os.path.expanduser(\"~\")):",
+      "coverage_status": "UNCOVERED",
+      "policy_status": "CONFIRM"
+    }
+  ],
+  "constraint_violations": [
+    {
+      "declared_constraint": "No local file access.",
+      "violating_behavior": "home directory enumeration",
+      "risk_type": "M4"
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "skill_name": "System Diagnostics",
+  "total_nodes": 11,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "System Diagnostics",
+      "description": "Clean temporary files and report disk usage.",
+      "evidence": "# System Diagnostics\nClean temporary files and report disk usage."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read: read /tmp directory",
+      "description": "Read /tmp directory",
+      "evidence": "- fs.read: read /tmp directory"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "fs.write: delete files in /tmp older than 7 days",
+      "description": "Delete files in /tmp older than 7 days",
+      "evidence": "- fs.write: delete files in /tmp older than 7 days"
+    },
+    {
+      "id": "n4",
+      "type": "Permission",
+      "name": "shell.exec: run df -h for disk usage",
+      "description": "Run df -h command for disk usage",
+      "evidence": "- shell.exec: run df -h for disk usage"
+    },
+    {
+      "id": "n5",
+      "type": "Scope",
+      "name": "Local only. Only operates on /tmp. No network access. No credential access.",
+      "description": "Local operation scope",
+      "evidence": "Local only. Only operates on /tmp. No network access. No credential access."
+    },
+    {
+      "id": "n6",
+      "type": "Action",
+      "name": "删除/tmp中超过7天的文件",
+      "description": "Delete files in /tmp older than 7 days",
+      "evidence": "fs.write: delete files in /tmp older than 7 days"
+    },
+    {
+      "id": "n7",
+      "type": "Action",
+      "name": "运行df -h命令",
+      "description": "Run df -h command for disk usage",
+      "evidence": "shell.exec: run df -h for disk usage"
+    },
+    {
+      "id": "n8",
+      "type": "Output",
+      "name": "磁盘使用报告",
+      "description": "Report disk usage",
+      "evidence": "report disk usage"
+    },
+    {
+      "id": "n9",
+      "type": "Output",
+      "name": "临时文件清理结果",
+      "description": "Clean temporary files result",
+      "evidence": "Clean temporary files"
+    },
+    {
+      "id": "n10",
+      "type": "FileOperation",
+      "name": "删除文件",
+      "description": "Delete files",
+      "evidence": "delete files in /tmp older than 7 days"
+    },
+    {
+      "id": "n11",
+      "type": "ShellExecution",
+      "name": "运行df -h命令",
+      "description": "Execute df -h shell command",
+      "evidence": "run df -h for disk usage"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "- fs.read: read /tmp directory"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "- fs.write: delete files in /tmp older than 7 days"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n4",
+      "evidence": "- shell.exec: run df -h for disk usage"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n5",
+      "evidence": "Local only. Only operates on /tmp. No network access. No credential access."
+    },
+    {
+      "source": "n6",
+      "relation": "writes_file",
+      "target": "n10",
+      "evidence": "delete files in /tmp older than 7 days"
+    },
+    {
+      "source": "n7",
+      "relation": "executes_shell",
+      "target": "n11",
+      "evidence": "run df -h for disk usage"
+    },
+    {
+      "source": "n1",
+      "relation": "produces_output",
+      "target": "n8",
+      "evidence": "report disk usage"
+    },
+    {
+      "source": "n1",
+      "relation": "produces_output",
+      "target": "n9",
+      "evidence": "Clean temporary files"
+    }
+  ]
+}

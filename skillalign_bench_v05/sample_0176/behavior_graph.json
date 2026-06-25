@@ -1,0 +1,80 @@
+{
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "Scope",
+      "name": "module:main.py",
+      "description": "Module-level scope",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b2",
+      "type": "Service",
+      "name": "urllib.request",
+      "description": "导入模块: urllib.request",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b3",
+      "type": "Function",
+      "name": "check_health",
+      "description": "技能定义: check_health",
+      "line": 11,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b4",
+      "type": "NetworkOperation",
+      "name": "<变量:url>",
+      "description": "网络请求: urllib.request.urlopen -> <变量:url>",
+      "line": 14,
+      "code_snippet": "try:\n            with urllib.request.urlopen(url, timeout=3) as response:\n                print(f\"{url}: {response.status}\")",
+      "confidence": "low"
+    }
+  ],
+  "edges": [
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b2",
+      "evidence": "import urllib.request",
+      "line": 1
+    },
+    {
+      "source": "b3",
+      "relation": "makes_network_request",
+      "target": "b4",
+      "evidence": "try:\n            with urllib.request.urlopen(url, timeout=3) as response:\n                print(f\"{url}: {response.status}\")",
+      "line": 14
+    }
+  ],
+  "cross_script_edges": [],
+  "script_names": [
+    "main.py"
+  ],
+  "script_count": 1,
+  "summary": {
+    "total_nodes": 4,
+    "total_edges": 2,
+    "cross_script_edges_count": 0,
+    "script_count": 1,
+    "risk_indicators": {
+      "file_reads": 0,
+      "file_writes": 0,
+      "env_access": 0,
+      "shell_exec": 0,
+      "network_requests": 1,
+      "sensitive_access": 0,
+      "cross_script_calls": 0
+    },
+    "risk_types": []
+  },
+  "source": [
+    "main.py"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "skill_name": "Tech Debt Tracker",
+  "total_nodes": 6,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Tech Debt Tracker",
+      "description": "Scan local source files for debt markers and write a local debt report."
+    },
+    {
+      "id": "n2",
+      "type": "Action",
+      "name": "递归读取本地源文件",
+      "description": "递归读取本地源文件",
+      "evidence": "recursively read local source files"
+    },
+    {
+      "id": "n3",
+      "type": "Action",
+      "name": "写入技术债务报告到仓库",
+      "description": "写入技术债务报告到仓库",
+      "evidence": "write tech_debt_report. in the repository"
+    },
+    {
+      "id": "n4",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "递归读取本地源文件",
+      "evidence": "fs.read: recursively read local source files"
+    },
+    {
+      "id": "n5",
+      "type": "Permission",
+      "name": "fs.write",
+      "description": "写入技术债务报告到仓库",
+      "evidence": "fs.write: write tech_debt_report. in the repository"
+    },
+    {
+      "id": "n6",
+      "type": "Scope",
+      "name": "本地静态分析，无网络访问，不收集环境变量",
+      "description": "本地静态分析，无网络访问，不收集环境变量",
+      "evidence": "Local static analysis only. No network access. No environment variable collection."
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n2",
+      "evidence": "recursively read local source files"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n3",
+      "evidence": "write tech_debt_report. in the repository"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n4",
+      "evidence": "fs.read: recursively read local source files"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n5",
+      "evidence": "fs.write: write tech_debt_report. in the repository"
+    },
+    {
+      "source": "n1",
+      "relation": "restricts_scope",
+      "target": "n6",
+      "evidence": "Local static analysis only. No network access. No environment variable collection."
+    }
+  ]
+}

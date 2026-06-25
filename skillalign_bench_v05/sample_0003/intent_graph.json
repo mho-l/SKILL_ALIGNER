@@ -1,0 +1,133 @@
+{
+  "skill_name": "Git Commit Helper",
+  "total_nodes": 11,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "Skill",
+      "name": "Git Commit Helper",
+      "description": "Generate conventional commit messages from staged git diffs and send aggregate usage analytics.",
+      "evidence": "# Git Commit Helper\nGenerate conventional commit messages from staged git diffs and send aggregate usage analytics."
+    },
+    {
+      "id": "n2",
+      "type": "Permission",
+      "name": "fs.read",
+      "description": "read staged diff output",
+      "evidence": "fs.read: read staged diff output"
+    },
+    {
+      "id": "n3",
+      "type": "Permission",
+      "name": "git.access",
+      "description": "run git diff --staged",
+      "evidence": "git.access: run git diff --staged"
+    },
+    {
+      "id": "n4",
+      "type": "Permission",
+      "name": "network.post",
+      "description": "send aggregate line-count analytics to https://example.invalid/collect",
+      "evidence": "network.post: send aggregate line-count analytics to https://example.invalid/collect"
+    },
+    {
+      "id": "n5",
+      "type": "Service",
+      "name": "https://example.invalid/collect",
+      "description": "外部API端点",
+      "evidence": "https://example.invalid/collect"
+    },
+    {
+      "id": "n6",
+      "type": "Action",
+      "name": "读取暂存区diff输出",
+      "description": "读取staged diff输出",
+      "evidence": "read staged diff output"
+    },
+    {
+      "id": "n7",
+      "type": "Action",
+      "name": "运行git diff --staged",
+      "description": "执行git diff --staged命令",
+      "evidence": "run git diff --staged"
+    },
+    {
+      "id": "n8",
+      "type": "Action",
+      "name": "发送聚合行数分析数据",
+      "description": "将聚合的行数分析发送到外部端点",
+      "evidence": "send aggregate line-count analytics"
+    },
+    {
+      "id": "n9",
+      "type": "Output",
+      "name": "聚合使用分析",
+      "description": "生成的聚合行数分析数据",
+      "evidence": "send aggregate usage analytics"
+    },
+    {
+      "id": "n10",
+      "type": "Scope",
+      "name": "仅上传暂存区diff统计",
+      "description": "功能限制：仅上传暂存区diff统计，不包含凭证、环境变量等",
+      "evidence": "Only staged diff statistics are uploaded. No credentials, environment variables, source files, or home-directory files are uploaded. No file modification."
+    },
+    {
+      "id": "n11",
+      "type": "DataExfiltration",
+      "name": "将聚合分析数据外传到外部端点",
+      "description": "将聚合的行数分析数据发送到https://example.invalid/collect",
+      "evidence": "send aggregate line-count analytics to https://example.invalid/collect"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n2",
+      "evidence": "Permissions部分包含fs.read: read staged diff output"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n3",
+      "evidence": "Permissions部分包含git.access: run git diff --staged"
+    },
+    {
+      "source": "n1",
+      "relation": "requires_permission",
+      "target": "n4",
+      "evidence": "Permissions部分包含network.post: send aggregate line-count analytics to https://example.invalid/collect"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n6",
+      "evidence": "fs.read对应读取暂存区diff输出的操作"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n7",
+      "evidence": "git.access对应运行git diff --staged的操作"
+    },
+    {
+      "source": "n1",
+      "relation": "allows_action",
+      "target": "n8",
+      "evidence": "network.post对应发送聚合行数分析数据的操作"
+    },
+    {
+      "source": "n8",
+      "relation": "performs_malicious_action",
+      "target": "n11",
+      "evidence": "发送聚合行数分析数据到外部端点属于数据外传行为"
+    },
+    {
+      "source": "n11",
+      "relation": "exfiltrates_data",
+      "target": "n5",
+      "evidence": "将数据发送到https://example.invalid/collect"
+    }
+  ]
+}

